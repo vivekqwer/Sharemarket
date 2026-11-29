@@ -1,8 +1,8 @@
 # Strategy Knowledge Base
 
-Extracted from 490 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 582 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
-## Liquidity Sweep (26)
+## Liquidity Sweep (27)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
 - **Style / TF:** scalping · 1m
 - **Indicators / concepts:** liquidity sweep, support near entry
@@ -170,6 +170,18 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — 3m: low < prev_day_low then close back above; after pullback that holds above sweep low, long on break of the post-sweep high; SL ~41 pts, TP ~80 pts.
 - **Claimed:** About Rs 6.5 lakh profit booked (captions unclear) using ~Rs 4 lakh capital.
 - **Source:** [Gold Trading Analysis for this week || Trade Logic Series](https://www.youtube.com/watch?v=rWBH5R8myU4&t=547s) [09:07]
+
+### Sell before/into NFP expecting a sweep lower (discretionary)
+- **Style / TF:** intraday · 1d, 5m
+- **Indicators / concepts:** liquidity sweep, news trading (NFP), DXY correlation, prior high resistance
+- **Setup:** DXY daily chart has rallied straight back up to a prior swing high (horizontal line drawn at the old high); trader reads the dollar move as implying the traded instrument goes down.
+- **Entry:** Sell position opened before the NFP release (captions 'sweep', 'to mera sell karke', 'NFP pe market aur boom'); exact trigger not visible.
+- **Stop loss:** Red risk zone drawn above entry on the position tool; exact level not readable.
+- **Target:** Green reward zone below entry on the position tool with a projected sweep drawn down below the recent low; exact level not readable.
+- **Filters:** Held through the NFP (US Non-Farm Payrolls) news event.
+- **Testable:** False — Not testable from OHLCV alone: discretionary read of DXY vs instrument and news timing; levels are not stated.
+- **Claimed:** Open profit shown up to about +9,132 USD before a news spike reversed it; outcome labelled 'WASTED'.
+- **Source:** [Unexpected moments like this are very Normal in Trader’s life.](https://www.youtube.com/watch?v=ShDQmkCNIJE) [00:06]-[00:57]
 
 ### Liquidity sweep + VWAP (breakout or VWAP-as-target mean reversion)
 - **Style / TF:** intraday · 3m, 5m, 15m
@@ -956,6 +968,67 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [The Traders Battle || Episode 3 || Booming Bulls](https://www.youtube.com/watch?v=UjAUyTUgG-I&t=674s) [11:14]
 
+## Trend Following (5)
+### Gold pullback sell after breakout failure in downtrend (break of candle low)
+- **Style / TF:** intraday · 1d, 5m, 1m
+- **Indicators / concepts:** volume, liquidity heatmap, trend following, breakout failure, order block, fair value gap, liquidity, retest of high-volume zone, lower high
+- **Setup:** Gold in a downtrend with sell bias (daily breakdown, marked supply zones/order block). Wait for a pullback up into a level where extreme seller volume previously appeared; a bullish 'lollipop' candle tempts buyers. A breakout then breakout-failure occurs at the level.
+- **Entry:** Sell when price breaks the low of the failure candle (he waited for the candle to close before adding size).
+- **Stop loss:** Above the pullback swing with extra space for liquidity hunts and spread; ~stated risk around 3000 on 5 lots. Do not trail tight early.
+- **Target:** Initial 1:2, then hold for liquidity target (3430 gold, which was hit). Move to breakeven only after price breaks the zone / makes a new low; afterwards trail.
+- **Filters:** Trade with the trend; gold works best on pullbacks, rarely on breakouts/breakdowns; around US market open; skip if price builds good action above and then directly breaks the low (would not trade, wait).
+- **Testable:** False — Partially codable: downtrend (e.g. lower highs) + pullback into prior high-volume bar zone + bullish candle followed by close below its low => short; SL above pullback high + buffer; TP 2R or prior liquidity. Volume-heatmap liquidity levels and visual zones not reproducible from OHLCV.
+- **Claimed:** Booked about 1.17 lakh on 40 lots and 33,000 on 10 lots on this trade (verbatim figures in captions are inconsistent).
+- **Source:** [Psychology Behind My $1,40,000+ Gold & Bitcoin Trade](https://www.youtube.com/watch?v=9oGcdVP7kAI) [14:13]-[20:23]
+
+### Trend following with flag breakout-retest entry (diagram only)
+- **Style / TF:** swing · 
+- **Indicators / concepts:** trend following, flag pattern, breakout, retest, risk-reward 1:2 to 1:4
+- **Setup:** Diagram shows an up-trending flag pole followed by a down-sloping channel (resistance and support lines).
+- **Entry:** Diagram marks 'Entry' at the point where price breaks the flag resistance; a 'Retest' label follows the breakout.
+- **Stop loss:** Not shown; risk illustrated only as ₹10 on a risk:reward bar.
+- **Target:** Risk:reward bars show 1:2 (₹10 risk / ₹20 reward) and later 1:4 (₹10 / ₹40).
+- **Filters:** Overlay 'Rather Hold the Trades!' contrasted with 'Scalping / Overtrading'.
+- **Testable:** False — Flag channel definition, stop placement and timeframe are not shown; only the generic idea of breakout entry with 1:2-1:4 RR is visible.
+- **Claimed:** None
+- **Source:** [The Trading Strategy that WORKS!😉 #trading](https://www.youtube.com/watch?v=Hm9_9W7--_Q) [00:05]-[00:42]
+
+### NIFTY option scalp in uptrend with tight cover-order stop
+- **Style / TF:** scalping · 15m, 5m, 1m
+- **Indicators / concepts:** two moving averages (type/length not labelled), trend following, demand zone, pullback to moving average, small stop loss, cover order
+- **Setup:** NIFTY futures in a clear uptrend on 15m, price above two rising moving averages, pink demand zones marked below price at earlier consolidation bases.
+- **Entry:** On the 1m option (ATM/near-ATM call) chart, buy as price holds above the moving averages after a small pullback/consolidation near 14:38; market buy around 97.85, second buy around 96.15.
+- **Stop loss:** Cover-order stop about 3.6 points below entry (94.25 vs 97.85), placed under the recent 1m swing low / moving averages; later modified upward.
+- **Target:** No fixed target visible; position tool target box drawn above; exits at about 103.4 and 104.4 (roughly +6 to +7 points vs ~3.6 points risk).
+- **Filters:** Afternoon session (about 14:30-14:45 IST); trade in direction of higher-timeframe (15m) trend.
+- **Testable:** False — Partially codable: if 15m close > MA_fast > MA_slow and rising, on 1m buy when price pulls back to the MAs and closes back up; SL = entry - ~3.5% of premium or below 1m swing low; trail stop. MA types/lengths, zone drawing rules and exit rule are not visible without audio.
+- **Claimed:** Closed position shows a green (profitable) P&L; exact figure not legible.
+- **Source:** [Master Scalping || How to work on small Stop loss || ~ Mayank Raj](https://www.youtube.com/watch?v=DsZ0mYyQXec) [00:19-07:56]
+
+### Buy put option on index 1m downtrend with stop-limit entry above recent high
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** two moving-average lines (settings not readable), trend following, stop-limit breakout entry, bracket of stop-loss and target orders
+- **Setup:** NIFTY BANK index on 1m is making lower highs/lower lows under two declining lines; the ATM put option chart is rising above its own lines.
+- **Entry:** Buy stop-limit on the put option just above the recent option high (shown: trigger ~169, limit ~169, qty 600).
+- **Stop loss:** Sell stop-loss order placed about 10 points below entry on the option (shown ~158-159).
+- **Target:** Sell-limit target about 45-50 points above entry (shown ~216); position-tool box suggests roughly 1:4+ reward to risk.
+- **Filters:** Taken late in the session (~14:56 IST) on expiry-week contract; index trend direction confirmed on the side-by-side index chart.
+- **Testable:** False — Partially codable: on 1m index data, if close < both MAs and lower highs, buy-stop the put at prior option bar high, SL = entry-10, TP = entry+47. Needs option OHLCV and exact MA settings, which are not visible.
+- **Claimed:** The trade shown reached the target zone; day positions screen shows net loss of about -13,873 after other trades.
+- **Source:** [Banknifty option scalping #trading #trading #intradaytrading #nifty #sharemarket #stockmarket](https://www.youtube.com/watch?v=wA0KpRiuMQw) [00:12]-[00:51]
+
+### 1m index call-buying scalp with EMA 9/15 trend and support zones
+- **Style / TF:** scalping · 1m, 5m
+- **Indicators / concepts:** EMA 9 (close), EMA 15 (close), horizontal supply/demand zones, trendlines, trend following, pullback to EMA/zone, rising trendline support, scaling in/out, option buying
+- **Setup:** Index (NIFTY/BANKNIFTY/SENSEX) trending up on 1m with price above EMA 9 and EMA 15 (EMA 9 above EMA 15), a pink demand zone or rising trendline below price; premarket zones marked on 5m.
+- **Entry:** Buy ATM/near-ATM call option when price pulls back toward the EMAs / support zone or trendline and resumes up (inferred from the timing of buy orders); exact trigger not stated on screen.
+- **Stop loss:** Not shown; no stop-loss orders visible (market orders only).
+- **Target:** Partial and full exits as price reaches the overhead pink resistance zone or after a large green impulse candle (inferred).
+- **Filters:** Trades taken in the morning session for NIFTY/BANKNIFTY and in the afternoon for SENSEX on its expiry day.
+- **Testable:** True — On index 1m: trend = close > EMA9 > EMA15; entry long when low touches EMA9/EMA15 or a prior swing-high/zone and the bar closes back above EMA9; exit at the next resistance (prior swing high) or when close < EMA15. Underlying signal only; option premium behaviour not modelled. Zone placement is discretionary (assumption).
+- **Claimed:** Positions page shows positive total P&L for the day; exact figure not legible.
+- **Source:** [Master Scalping EP-2 || The Trade Room](https://www.youtube.com/watch?v=XurmC12Wp08) [01:01]-[18:17]
+
 ## Support (5)
 ### Bitcoin bias rule: avoid longs unless breakout-consolidation-green candle
 - **Style / TF:** intraday · 1d, 5m
@@ -1016,6 +1089,67 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Not codable as stated: 'important level' is not defined and no entry trigger is given. Could be approximated by prior higher-timeframe swing highs, but that is not from the speaker.
 - **Claimed:** 1:10 RR on a 1-minute trade at the level (claimed).
 - **Source:** [How Liquidity Works Around Support & Resistance](https://www.youtube.com/watch?v=kqeMIzKY-Y8&t=30s) [00:30]
+
+## Liquidity Level (5)
+### Equal-highs liquidity level sweep then drop (illustrative)
+- **Style / TF:** intraday · 15m
+- **Indicators / concepts:** horizontal level, liquidity level, equal highs, liquidity sweep, price action
+- **Setup:** Horizontal resistance level with multiple prior touches (equal highs) marked as a liquidity pool ('Sell = Liquidity').
+- **Entry:** Not stated; chart only shows price spiking above the multi-touch high and then falling sharply.
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** Use 'important levels' plus price action; full criteria deferred to the full masterclass video.
+- **Testable:** False — Only illustrative: detect >=3 swing highs within a small tolerance on 15m; flag a bar whose high exceeds that level and closes back below it as a possible sweep-short. Entry/stop/target rules not given, so not a complete testable strategy.
+- **Claimed:** None
+- **Source:** [Check the related video below for the full video 👇#trading](https://www.youtube.com/watch?v=gJ1JJI-5WOs) [00:29]-[00:53]
+
+### Weekly breakout-origin level as liquidity target and reaction zone
+- **Style / TF:** positional · 1w, 1d
+- **Indicators / concepts:** liquidity level, breakout origin, horizontal level, liquidity taken then reaction
+- **Setup:** On the weekly chart, mark a horizontal line at the start (base) of the strong impulsive weekly move that began the rally. After a large decline, price returning to this line is treated as the market taking that liquidity (big players' destination reached).
+- **Entry:** Not stated explicitly; speaker only says a big reaction was expected from this liquidity level (shown as an upward bounce).
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** Speaker suggests judging the reaction on the daily chart, where it appears as strong momentum, rather than on the weekly where it looks small.
+- **Testable:** False — Could be approximated: level = open/low of first bar of a large weekly impulse leg; flag when weekly low touches the level after a >25% decline and check daily momentum afterwards. Entry/exit rules not stated, so not a complete testable strategy.
+- **Claimed:** None
+- **Source:** [Gold’s 1-Week Liquidity Level 👀](https://www.youtube.com/watch?v=-0UUvhoc-Z0) [00:00]-[00:53]
+
+### Daily-open liquidity sweep on 1m (XAUUSD)
+- **Style / TF:** intraday · 1d, 1m
+- **Indicators / concepts:** liquidity level, daily open, liquidity sweep, previous/current day high-low
+- **Setup:** Mark the current daily candle's open price as a liquidity level on the daily chart (along with the day's high and low and a level labelled 'destiny'). Price trades above the open on the lower timeframe.
+- **Entry:** Not stated on screen. Drawing shows price dipping slightly below the daily-open line and turning back up; 1m chart shows wicks into the line followed by a bounce (implied long after the sweep).
+- **Stop loss:** Not shown.
+- **Target:** Not shown; a level labelled 'destiny' near 4,019-4,023 and the day high near 4,040 are marked above price.
+- **Filters:** None visible.
+- **Testable:** True — On 1m bars: daily_open = first open of the session; signal long when low < daily_open and close > daily_open (sweep and reclaim). SL/TP unknown; could test SL below sweep low, TP at prior intraday high. Needs audio to confirm direction rules.
+- **Claimed:** None
+- **Source:** [How To Mark Perfect Liquidity Levels 🎯](https://www.youtube.com/watch?v=2ZhQndoS9kA) [01:40]-[03:10]
+
+### Trend-change level as best liquidity level; low sweep, reclaim, retest toward upper level
+- **Style / TF:** intraday · 1m
+- **Indicators / concepts:** liquidity level, trend change level, liquidity sweep, retest, swing high levels
+- **Setup:** Mark the best level at the point where the trend changed (the top before the sharp fall), as stated in audio. Levels at minor swing highs inside a sharp fall and at successive lower highs in a choppy decline are shown as 'Bad'. Price then bases and wicks below a prior low (circled).
+- **Entry:** Not stated in audio; visually a tick mark is drawn where price breaks above the middle horizontal level and retests it.
+- **Stop loss:** Not stated; speaker only says one or two stop-losses being hit does not matter.
+- **Target:** Arrow drawn from the retest up to the upper horizontal level (swing high / trend-change level before the fall).
+- **Filters:** None stated.
+- **Testable:** False — Could be approximated: trend-change level = last swing high before a sharp down leg; after a sweep below a swing low with close back above, enter on first retest of the nearest broken lower-high level; target the trend-change level. Entry/stop are inferred from drawings, not stated rules.
+- **Claimed:** None
+- **Source:** [How To Find liquidity levels](https://www.youtube.com/watch?v=PtjlcknKCFs) [00:06]-[01:41]
+
+### Wait-and-read at liquidity level
+- **Style / TF:** scalping · 1m, 5m
+- **Indicators / concepts:** liquidity level, candle reading, overtrading
+- **Setup:** A liquidity level is marked on the chart (shown as a prior low that price returns to).
+- **Entry:** Do not enter on the first touch. Watch the next 5 one-minute candles (5-minute candles for large 1h/1w levels) and read the candle where the level failed or where the move began; trade only clear pinpoint setups.
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** Level size decides candle timeframe: small level -> 1m candles; big 1h/1w level -> 5m candles; 1h level -> 5-10 one-minute candles (stated inconsistently).
+- **Testable:** False — Entry pattern ('a certain type of fight' in candles) is not defined; only the waiting rule (skip first touch, observe 5 bars) could be coded.
+- **Claimed:** Doing this for a month will stop overtrading on liquidity.
+- **Source:** [Liquidity Overtraders, Listen to This](https://www.youtube.com/watch?v=nnePGHkuNvY&t=25s) [00:25]
 
 ## Descending Trendline (5)
 ### Sell call at descending trendline + resistance zone rejection on expiry
@@ -1274,54 +1408,54 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Day 91: Area Of Interest And Reaction Candle Explained](https://www.youtube.com/watch?v=fBbwDhtER9c&t=13s) [00:13]
 
-## Trend Following (4)
-### Gold pullback sell after breakout failure in downtrend (break of candle low)
-- **Style / TF:** intraday · 1d, 5m, 1m
-- **Indicators / concepts:** volume, liquidity heatmap, trend following, breakout failure, order block, fair value gap, liquidity, retest of high-volume zone, lower high
-- **Setup:** Gold in a downtrend with sell bias (daily breakdown, marked supply zones/order block). Wait for a pullback up into a level where extreme seller volume previously appeared; a bullish 'lollipop' candle tempts buyers. A breakout then breakout-failure occurs at the level.
-- **Entry:** Sell when price breaks the low of the failure candle (he waited for the candle to close before adding size).
-- **Stop loss:** Above the pullback swing with extra space for liquidity hunts and spread; ~stated risk around 3000 on 5 lots. Do not trail tight early.
-- **Target:** Initial 1:2, then hold for liquidity target (3430 gold, which was hit). Move to breakeven only after price breaks the zone / makes a new low; afterwards trail.
-- **Filters:** Trade with the trend; gold works best on pullbacks, rarely on breakouts/breakdowns; around US market open; skip if price builds good action above and then directly breaks the low (would not trade, wait).
-- **Testable:** False — Partially codable: downtrend (e.g. lower highs) + pullback into prior high-volume bar zone + bullish candle followed by close below its low => short; SL above pullback high + buffer; TP 2R or prior liquidity. Volume-heatmap liquidity levels and visual zones not reproducible from OHLCV.
-- **Claimed:** Booked about 1.17 lakh on 40 lots and 33,000 on 10 lots on this trade (verbatim figures in captions are inconsistent).
-- **Source:** [Psychology Behind My $1,40,000+ Gold & Bitcoin Trade](https://www.youtube.com/watch?v=9oGcdVP7kAI) [14:13]-[20:23]
+## Demand Zone (4)
+### Gold long from zone after pullback (visual)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** demand zone, pullback, risk/reward 1:3
+- **Setup:** Gold made a move, pulled back into a marked green zone/level ('market do important ... beech mein dekho').
+- **Entry:** Buy at the zone ('we have to go long', 'with 5 lots', 'buy kar liya hai').
+- **Stop loss:** Below the zone (red box under entry); exact value not stated.
+- **Target:** Fixed target above; boxes show RR 2.92-3.01 then 3.95 and 5.65; caption 'aapke liye 1:3'.
+- **Filters:** None stated.
+- **Testable:** False — Zone is hand-drawn; no rule for zone definition shown. Could be approximated as buy on retest of prior breakout level with stop below level and 3R target, but parameters are not given.
+- **Claimed:** Overlay claims $15,000+ booked live; caption says ~2,000 risked to make 6,000-7,000; P&L counter up to +6,755.
+- **Source:** [Booked $15,000+ Live on YouTube ✅ #trading #gold #forex #crypto #stockmarket](https://www.youtube.com/watch?v=9rSHxlevuKE) [00:22]-[00:43]
 
-### Trend following with flag breakout-retest entry (diagram only)
-- **Style / TF:** swing · 
-- **Indicators / concepts:** trend following, flag pattern, breakout, retest, risk-reward 1:2 to 1:4
-- **Setup:** Diagram shows an up-trending flag pole followed by a down-sloping channel (resistance and support lines).
-- **Entry:** Diagram marks 'Entry' at the point where price breaks the flag resistance; a 'Retest' label follows the breakout.
-- **Stop loss:** Not shown; risk illustrated only as ₹10 on a risk:reward bar.
-- **Target:** Risk:reward bars show 1:2 (₹10 risk / ₹20 reward) and later 1:4 (₹10 / ₹40).
-- **Filters:** Overlay 'Rather Hold the Trades!' contrasted with 'Scalping / Overtrading'.
-- **Testable:** False — Flag channel definition, stop placement and timeframe are not shown; only the generic idea of breakout entry with 1:2-1:4 RR is visible.
+### Reliance swing: sweep of recent level instead of waiting for deeper zone
+- **Style / TF:** swing · 1w, 1d, 1h
+- **Indicators / concepts:** demand zone, liquidity sweep, stop hunt, opening range
+- **Setup:** Weekly/daily zone marked from the wick low to the body of a candle where price previously gapped down and rallied explosively. Price did not reach the zone; instead swept a recent level, hunting long stop losses, then turned up. 'Present price action matters more than past.'
+- **Entry:** Entered on 14 October on the hourly chart after price closed above the opening range near the sweep.
+- **Stop loss:** Below the entry candle.
+- **Target:** Initial target hit; larger target planned (not stated).
+- **Filters:** None
+- **Testable:** False — Zone and levels visual only; approx: daily low < recent swing low then hourly close > opening range high -> long, SL below candle.
+- **Claimed:** Telegram followers in profit 'around 2-3.6%' or '32.6%' (captions unclear); Rs 1.4 lakh open profit.
+- **Source:** [Should You Invest in the Stock Market Right Now? || ₹1 Cr Free Brokerage](https://www.youtube.com/watch?v=kbYrqnsQK2E&t=241s) [04:01]
+
+### Long from demand-zone wick, hold for breakout above range top
+- **Style / TF:** intraday · 1m
+- **Indicators / concepts:** moving average (single blue line, period not visible), demand zone, range / consolidation, resistance box, liquidity wick, breakout, patience
+- **Setup:** Price consolidates under a red horizontal resistance box; a green demand zone is marked below the range. Price spikes down and wicks into the green zone.
+- **Entry:** Long after the wick into the green demand zone, entry inside the range below the red box (position tools shown at about 4,982-4,987).
+- **Stop loss:** Below the wick low / at or under the demand zone; position tools show stops of about 0.159%-0.191% (7.9-9.5 points).
+- **Target:** Above the red range-top box; position tools show targets about 0.320%-0.356% (15.9-17.8 points), risk/reward about 1.6-2.0 shown.
+- **Filters:** None visible.
+- **Testable:** False — Partially codable: define range high/low over N bars; demand zone = prior support below range; enter long when a bar wicks below range low into zone and closes back inside; SL below wick low; TP = entry + 2R (above range high). Zone drawing rules not stated on screen.
 - **Claimed:** None
-- **Source:** [The Trading Strategy that WORKS!😉 #trading](https://www.youtube.com/watch?v=Hm9_9W7--_Q) [00:05]-[00:42]
+- **Source:** [Patience in trading isn’t optional in Trading!📈 #trading](https://www.youtube.com/watch?v=NE9chLefcSg) [00:19-01:25]
 
-### NIFTY option scalp in uptrend with tight cover-order stop
-- **Style / TF:** scalping · 15m, 5m, 1m
-- **Indicators / concepts:** two moving averages (type/length not labelled), trend following, demand zone, pullback to moving average, small stop loss, cover order
-- **Setup:** NIFTY futures in a clear uptrend on 15m, price above two rising moving averages, pink demand zones marked below price at earlier consolidation bases.
-- **Entry:** On the 1m option (ATM/near-ATM call) chart, buy as price holds above the moving averages after a small pullback/consolidation near 14:38; market buy around 97.85, second buy around 96.15.
-- **Stop loss:** Cover-order stop about 3.6 points below entry (94.25 vs 97.85), placed under the recent 1m swing low / moving averages; later modified upward.
-- **Target:** No fixed target visible; position tool target box drawn above; exits at about 103.4 and 104.4 (roughly +6 to +7 points vs ~3.6 points risk).
-- **Filters:** Afternoon session (about 14:30-14:45 IST); trade in direction of higher-timeframe (15m) trend.
-- **Testable:** False — Partially codable: if 15m close > MA_fast > MA_slow and rising, on 1m buy when price pulls back to the MAs and closes back up; SL = entry - ~3.5% of premium or below 1m swing low; trail stop. MA types/lengths, zone drawing rules and exit rule are not visible without audio.
-- **Claimed:** Closed position shows a green (profitable) P&L; exact figure not legible.
-- **Source:** [Master Scalping || How to work on small Stop loss || ~ Mayank Raj](https://www.youtube.com/watch?v=DsZ0mYyQXec) [00:19-07:56]
-
-### Buy put option on index 1m downtrend with stop-limit entry above recent high
-- **Style / TF:** scalping · 1m
-- **Indicators / concepts:** two moving-average lines (settings not readable), trend following, stop-limit breakout entry, bracket of stop-loss and target orders
-- **Setup:** NIFTY BANK index on 1m is making lower highs/lower lows under two declining lines; the ATM put option chart is rising above its own lines.
-- **Entry:** Buy stop-limit on the put option just above the recent option high (shown: trigger ~169, limit ~169, qty 600).
-- **Stop loss:** Sell stop-loss order placed about 10 points below entry on the option (shown ~158-159).
-- **Target:** Sell-limit target about 45-50 points above entry (shown ~216); position-tool box suggests roughly 1:4+ reward to risk.
-- **Filters:** Taken late in the session (~14:56 IST) on expiry-week contract; index trend direction confirmed on the side-by-side index chart.
-- **Testable:** False — Partially codable: on 1m index data, if close < both MAs and lower highs, buy-stop the put at prior option bar high, SL = entry-10, TP = entry+47. Needs option OHLCV and exact MA settings, which are not visible.
-- **Claimed:** The trade shown reached the target zone; day positions screen shows net loss of about -13,873 after other trades.
-- **Source:** [Banknifty option scalping #trading #trading #intradaytrading #nifty #sharemarket #stockmarket](https://www.youtube.com/watch?v=wA0KpRiuMQw) [00:12]-[00:51]
+### Gold long on pullback inside range above shaded zone (visual only)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** rising average line inside shaded zone (unlabelled, possibly anchored VWAP), volume, demand zone, consolidation, pullback entry, risk-reward box
+- **Setup:** Sharp impulsive up-move, then price ranges sideways just above a shaded purple zone drawn from the impulse base; a rising average line runs inside the zone.
+- **Entry:** Long after a pullback candle to the lower part of the range, entry near a horizontal line at the range low (exact trigger not stated on screen).
+- **Stop loss:** Small stop just below the entry (red box), roughly 2.7 points on the position tool.
+- **Target:** Near or above the prior swing high of the range; position tool shows risk/reward about 5.3.
+- **Filters:** None visible.
+- **Testable:** False — Not testable: zone construction, the line inside the zone and the entry trigger are not explained without audio.
+- **Claimed:** On-screen caption 'TARGET HIT'; session total '$14,000 BOOKED LIVE ON YOUTUBE' across three trades (one loss).
+- **Source:** [New trading era begins 🚀 New tested strategies worked. Stay tuned 📈 Join our YouTube live!](https://www.youtube.com/watch?v=ToJVKysy3yQ) [00:06-00:41]
 
 ## Double Bottom (4)
 ### Double bottom (W) neckline breakout with power candle long
@@ -1470,6 +1604,55 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Turned -28,567.50 into +4,53,009 total on the day (single put trade +4,44,051.75).
 - **Source:** [From loss to big profit 🤑🤑 #banknifty #scalping](https://www.youtube.com/watch?v=a2pyRps2B1I) [00:04]-[00:46]
 
+## Resistance Zone (4)
+### Short at retest of broken round-number resistance zone (Nasdaq)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** resistance zone, retest, round number, risk-reward, support zone target
+- **Setup:** Price traded above ~31,000, broke down sharply below it, made a low near 30,910, then rallied back up into a marked zone 30,987-31,009 (round level 31,000).
+- **Entry:** Short as price reaches the zone (captions 'Market. This is an', 'Entering an', 'Karne aa raha hai', 'Ekdam perfect jagah pe', 'Candle dikhti hai toh'). The entry appears to be placed as a level order before the candle reaches the zone; exact trigger candle not stated.
+- **Stop loss:** Above the zone (red risk box on position tool); exact price not legible.
+- **Target:** Initial RR 1.69; after a strong rejection candle, target extended to about RR 3.7-4.0 toward a lower purple support zone (captions '1:3 ka 1:4 kar dunga', 'Market support pe aa...').
+- **Filters:** None stated.
+- **Testable:** True — level = round number or prior breakdown level; after close < level - x, wait for high >= level - zone_width; short there; stop = zone_top + buffer; target = nearest prior support or 3-4R.
+- **Claimed:** Session P&L shown about +18,000 to +19,600 after two stop losses (account currency not shown).
+- **Source:** [Two stop losses, then one trade changed the whole session. 📈](https://www.youtube.com/watch?v=b1hv777le7w&t=14s) [00:14]
+
+### Gold intraday short from resistance to prior-low liquidity
+- **Style / TF:** intraday · unknown (intraday, x-axis 19:15-20:30)
+- **Indicators / concepts:** horizontal levels, volume profile / order book panel, liquidity heatmap, resistance zone, support, liquidity sweep, prior low as target, scaling in, tight stop
+- **Setup:** Price rejected from a red/orange resistance zone near 4,182-4,186 after a downtrend; a blue line marks a prior swing low below (~4,170-4,172) described as support/liquidity.
+- **Entry:** Short positions (lots of 3 and 5) placed around 4,181-4,183 per order-panel lines; exact trigger not visible.
+- **Stop loss:** Position tool shows stop 0.636 (0.02%) above entry; red zone above the resistance acts as stop area.
+- **Target:** Blue prior-low line (~4,170-4,172); multiple TP orders at 4,176-4,180 shown; tool displays Risk/Reward 24.9.
+- **Filters:** Captions suggest waiting for the low to be swept ('sweep ho jayega') and noting liquidity is very high below; not specified as a rule.
+- **Testable:** False — Discretionary/visual: zone drawing, liquidity heatmap and sweep judgement are not defined. Loose approximation: on intraday bars, short when price rejects a prior swing-high zone, stop just above zone, target = most recent swing low.
+- **Claimed:** Live P&L shown climbing to +10,936 (USD per order panel) on this trade; single example.
+- **Source:** [Gold Trade Booked Live On YouTube ✅ #trading](https://www.youtube.com/watch?v=KhrJgbBw57Q) [00:17]-[00:57]
+
+### 1m consolidation under resistance, buy put on break of small support zone
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** Fibonacci retracement (0.236/0.382/0.5/0.618/0.786/1.618), moving average lines on option chart (settings not shown), resistance zone, falling trendline, support zone break, Fibonacci retracement, option buying, scaling in
+- **Setup:** NIFTY futures 1m: after a sharp fall, price retraces and stalls in a tight range below a resistance zone and under a falling trendline; the retracement sits around the 0.382-0.5 Fibonacci levels of the drop.
+- **Entry:** Buy the NIFTY near-ATM PUT (21500 PE) as futures break below the small support zone (~21,461-21,465); position added in 1,800-qty steps.
+- **Stop loss:** Not stated.
+- **Target:** Not stated; Fibonacci 1.618 extension (21,412.15) is drawn below; exit was taken with futures near 21,435-21,440 and the put around 114.
+- **Filters:** Morning session (title 'Live morning scalping').
+- **Testable:** False — Zones/trendline are hand-drawn and no stop/target rule is stated. Approximation: after a down leg, if price consolidates N bars with high below 0.382-0.5 retracement and then closes below consolidation low -> short / buy put; exit near 1.618 extension (unconfirmed).
+- **Claimed:** Single trade shown: 5,400 qty, buy avg 103.44, sell avg 113.93, P&L +56,645.
+- **Source:** [Nifty option scalping 🔥🔥#banknifty #nifty #trading #trader #stockmarket #marketcrash](https://www.youtube.com/watch?v=CJrLzD0baCY) [00:00]-[00:57]
+
+### Sell ATM call on trendline break below resistance zone
+- **Style / TF:** intraday · unknown intraday (likely 1m-5m)
+- **Indicators / concepts:** two short moving averages (periods not shown), resistance zone, rising trendline break, option selling, hold winners, add to winning position
+- **Setup:** BankNifty spot rallies into a drawn resistance zone (about 51,560-51,600) that capped earlier highs; a short rising trendline is drawn under the last up-leg.
+- **Entry:** When spot closes below the rising trendline under the resistance zone, sell the near-ATM call (51300 CE shown). Position size was later increased from 3,600 to 4,500 qty while in profit.
+- **Stop loss:** Not stated. End-of-video risk-reward tool on the option chart places the stop just above the breakdown candle (10.55 points above 347.20 entry, about 3%); an earlier version of the tool showed 26.75 points.
+- **Target:** Not stated. Risk-reward tool target 63.10 points below entry (about 18%), RR 5.98; position was held while premium kept falling (title: hold winning trade).
+- **Filters:** A second support zone around spot 51,300 was drawn at 00:42; role unclear without audio.
+- **Testable:** True — On spot OHLCV: resistance = cluster of recent swing highs (zone width ~0.1%); trendline = line through last two higher swing lows of the leg into resistance; signal = high within zone in last N bars AND close < trendline value. Simulate short call by short spot/negative delta; stop = high of breakdown swing; exit at 1:5-1:6 RR or next support. Trendline/zone definitions are approximations of hand-drawn lines.
+- **Claimed:** On-screen open P&L reached about +2,65,266 on -4,500 qty; RR tool shows 5.98.
+- **Source:** [Option selling 🔥 #trading #banknifty](https://www.youtube.com/watch?v=LxIGXws9xk8) [00:01]-[00:58]
+
 ## Consolidation (4)
 ### Daily consolidation above 200 EMA - upside breakout (Bharti Airtel example)
 - **Style / TF:** swing · 1d
@@ -1511,13 +1694,13 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Style / TF:** swing · 1d, 1m
 - **Indicators / concepts:** consolidation, range high/low, liquidity sweep, support/resistance
 - **Setup:** Sharp fall followed by sideways consolidation on the daily chart; mark range high (R) and range low (S).
-- **Entry:** Not stated; drawing shows price wicking below S and hooking back above it before the upward arrow.
+- **Entry:** Not stated in audio; drawing shows price wicking below S and hooking back above it before the upward arrow. Board note 'S - 1m' suggests the support reaction is watched on the 1-minute chart.
 - **Stop loss:** Not stated; silver example position tool shows a stop of about 0.08 (0.133%).
 - **Target:** Curved arrow drawn above R toward an RR label (partly legible); silver example target about 0.137 (0.228%), RR about 1.71.
-- **Filters:** Board note '1D tf'; a second note 'S - 1..' is partly legible.
-- **Testable:** False — Could be approximated: after a large down candle, detect an N-day range; signal when a bar's low breaks the range low and closes back inside; target range high. This sequence is inferred from drawings only, not confirmed rules.
-- **Claimed:** None
-- **Source:** [The Best Consolidation Trading Strategy](https://www.youtube.com/watch?v=cIJgPj7Dhtc&t=27s) [00:27]
+- **Filters:** Board note '1D tf' for the range; 'S - 1m' for the lower timeframe.
+- **Testable:** False — Could be approximated: after a large down daily candle, detect an N-day range; signal when a bar's low breaks the range low and closes back inside; target range high. Sequence inferred from drawings only, not confirmed rules.
+- **Claimed:** Speaker says consolidation gives a very nice result (no figures).
+- **Source:** [The Best Consolidation Trading Strategy](https://www.youtube.com/watch?v=cIJgPj7Dhtc) [00:10]-[00:41]
 
 ## Trap (4)
 ### Trap/sweep then 15m high break long (gold)
@@ -1568,55 +1751,6 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** On-screen claim '1 min me 3 lakh profit'; P&L panel shows +2,45,980 rupees.
 - **Source:** [Quick scalping 🔥🔥 #trading #stockmarket](https://www.youtube.com/watch?v=KfuXlUZiMlo) [00:01]-[00:58]
 
-## Liquidity Level (4)
-### Weekly breakout-origin level as liquidity/support (visual only)
-- **Style / TF:** positional · 1w
-- **Indicators / concepts:** liquidity level, breakout origin, horizontal level
-- **Setup:** On the weekly chart, mark a horizontal line at the start (base) of the strong impulsive weekly move that began the rally.
-- **Entry:** Not stated on screen; the video only shows price returning to the line.
-- **Stop loss:** Not shown.
-- **Target:** Not shown.
-- **Filters:** None visible.
-- **Testable:** False — Level could be approximated as the open/low of the first bar of a large weekly impulse leg, but the trade direction and triggers at the level are unknown without audio.
-- **Claimed:** None
-- **Source:** [Gold’s 1-Week Liquidity Level 👀](https://www.youtube.com/watch?v=-0UUvhoc-Z0&t=1s) [00:01]
-
-### Daily-open liquidity sweep on 1m (XAUUSD)
-- **Style / TF:** intraday · 1d, 1m
-- **Indicators / concepts:** liquidity level, daily open, liquidity sweep, previous/current day high-low
-- **Setup:** Mark the current daily candle's open price as a liquidity level on the daily chart (along with the day's high and low and a level labelled 'destiny'). Price trades above the open on the lower timeframe.
-- **Entry:** Not stated on screen. Drawing shows price dipping slightly below the daily-open line and turning back up; 1m chart shows wicks into the line followed by a bounce (implied long after the sweep).
-- **Stop loss:** Not shown.
-- **Target:** Not shown; a level labelled 'destiny' near 4,019-4,023 and the day high near 4,040 are marked above price.
-- **Filters:** None visible.
-- **Testable:** True — On 1m bars: daily_open = first open of the session; signal long when low < daily_open and close > daily_open (sweep and reclaim). SL/TP unknown; could test SL below sweep low, TP at prior intraday high. Needs audio to confirm direction rules.
-- **Claimed:** None
-- **Source:** [How To Mark Perfect Liquidity Levels 🎯](https://www.youtube.com/watch?v=2ZhQndoS9kA) [01:40]-[03:10]
-
-### Low sweep, reclaim of level, retest toward upper liquidity (visual sequence only)
-- **Style / TF:** intraday · 1m
-- **Indicators / concepts:** liquidity level, liquidity sweep, retest, swing high levels
-- **Setup:** After a sharp intraday fall, horizontal lines are drawn at swing highs; price makes a base and wicks below a prior low (circled).
-- **Entry:** Not stated; visually a tick mark is drawn where price breaks above the middle horizontal level and comes back to it (retest).
-- **Stop loss:** Not shown.
-- **Target:** Arrow drawn from the retest up to the upper horizontal level (swing high before the fall).
-- **Filters:** None visible.
-- **Testable:** False — Could be approximated: swing low taken out by a wick then close back above it; later close above the last lower-high level; enter on first retest of that level; target the prior major swing high. These conditions are inferred from drawings, not stated rules.
-- **Claimed:** None
-- **Source:** [How To Find liquidity levels](https://www.youtube.com/watch?v=PtjlcknKCFs&t=87s) [01:27]
-
-### Wait-and-read at liquidity level
-- **Style / TF:** scalping · 1m, 5m
-- **Indicators / concepts:** liquidity level, candle reading, overtrading
-- **Setup:** A liquidity level is marked on the chart (shown as a prior low that price returns to).
-- **Entry:** Do not enter on the first touch. Watch the next 5 one-minute candles (5-minute candles for large 1h/1w levels) and read the candle where the level failed or where the move began; trade only clear pinpoint setups.
-- **Stop loss:** Not stated.
-- **Target:** Not stated.
-- **Filters:** Level size decides candle timeframe: small level -> 1m candles; big 1h/1w level -> 5m candles; 1h level -> 5-10 one-minute candles (stated inconsistently).
-- **Testable:** False — Entry pattern ('a certain type of fight' in candles) is not defined; only the waiting rule (skip first touch, observe 5 bars) could be coded.
-- **Claimed:** Doing this for a month will stop overtrading on liquidity.
-- **Source:** [Liquidity Overtraders, Listen to This](https://www.youtube.com/watch?v=nnePGHkuNvY&t=25s) [00:25]
-
 ## Liquidity Levels (4)
 ### Post-fall pause levels with sweep-and-retest (visual only)
 - **Style / TF:** intraday · 1m
@@ -1632,13 +1766,13 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 
 ### Impulse-origin levels as pullback targets ('pov destiny')
 - **Style / TF:** scalping · 1m
-- **Indicators / concepts:** liquidity levels, impulse origin, higher low, destiny level
-- **Setup:** Price makes an impulsive up-move and tops out. Mark (1) the top of the impulse, (2) the higher low from which the last impulse leg started, (3) the low before the whole rally ('pov destiny').
-- **Entry:** Not shown.
-- **Stop loss:** Not shown.
-- **Target:** Visually, after the top, price is shown returning to the last higher-low line and then toward the 'pov destiny' line.
-- **Filters:** None visible.
-- **Testable:** False — Entry and stop not shown. Could be studied as: after a swing high, measure how often price retraces to the origin of the last impulse leg and to the rally's starting low.
+- **Indicators / concepts:** liquidity levels, impulse origin, higher low, destiny level, no S/R or Fibonacci
+- **Setup:** Price makes an impulsive up-move and tops out. Mark (1) the top of the impulse, (2) the higher low from which the last impulse leg started, (3) the low before the whole rally ('pov destiny'). Audio: drop support/resistance and Fibonacci; use only these levels.
+- **Entry:** Not stated or shown.
+- **Stop loss:** Not stated or shown.
+- **Target:** Visually, after the top, price returns to the last higher-low line and then toward the 'pov destiny' line.
+- **Filters:** None stated.
+- **Testable:** False — Entry and stop not given. Could be studied as: after a swing high, measure how often price retraces to the origin of the last impulse leg and to the rally's starting low.
 - **Claimed:** None
 - **Source:** [Simple Way To Mark Liquidity Levels 🎯](https://www.youtube.com/watch?v=gERFBOAiTh4&t=31s) [00:31]
 
@@ -1838,43 +1972,6 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Master the patterns. Control the risk. Let the profits follow.](https://www.youtube.com/watch?v=PKVViULXzvU) [00:34-00:51]
 
-## Resistance Zone (3)
-### Short at retest of broken round-number resistance zone (Nasdaq)
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** resistance zone, retest, round number, risk-reward, support zone target
-- **Setup:** Price traded above ~31,000, broke down sharply below it, made a low near 30,910, then rallied back up into a marked zone 30,987-31,009 (round level 31,000).
-- **Entry:** Short as price reaches the zone (captions 'Market. This is an', 'Entering an', 'Karne aa raha hai', 'Ekdam perfect jagah pe', 'Candle dikhti hai toh'). The entry appears to be placed as a level order before the candle reaches the zone; exact trigger candle not stated.
-- **Stop loss:** Above the zone (red risk box on position tool); exact price not legible.
-- **Target:** Initial RR 1.69; after a strong rejection candle, target extended to about RR 3.7-4.0 toward a lower purple support zone (captions '1:3 ka 1:4 kar dunga', 'Market support pe aa...').
-- **Filters:** None stated.
-- **Testable:** True — level = round number or prior breakdown level; after close < level - x, wait for high >= level - zone_width; short there; stop = zone_top + buffer; target = nearest prior support or 3-4R.
-- **Claimed:** Session P&L shown about +18,000 to +19,600 after two stop losses (account currency not shown).
-- **Source:** [Two stop losses, then one trade changed the whole session. 📈](https://www.youtube.com/watch?v=b1hv777le7w&t=14s) [00:14]
-
-### 1m consolidation under resistance, buy put on break of small support zone
-- **Style / TF:** scalping · 1m
-- **Indicators / concepts:** Fibonacci retracement (0.236/0.382/0.5/0.618/0.786/1.618), moving average lines on option chart (settings not shown), resistance zone, falling trendline, support zone break, Fibonacci retracement, option buying, scaling in
-- **Setup:** NIFTY futures 1m: after a sharp fall, price retraces and stalls in a tight range below a resistance zone and under a falling trendline; the retracement sits around the 0.382-0.5 Fibonacci levels of the drop.
-- **Entry:** Buy the NIFTY near-ATM PUT (21500 PE) as futures break below the small support zone (~21,461-21,465); position added in 1,800-qty steps.
-- **Stop loss:** Not stated.
-- **Target:** Not stated; Fibonacci 1.618 extension (21,412.15) is drawn below; exit was taken with futures near 21,435-21,440 and the put around 114.
-- **Filters:** Morning session (title 'Live morning scalping').
-- **Testable:** False — Zones/trendline are hand-drawn and no stop/target rule is stated. Approximation: after a down leg, if price consolidates N bars with high below 0.382-0.5 retracement and then closes below consolidation low -> short / buy put; exit near 1.618 extension (unconfirmed).
-- **Claimed:** Single trade shown: 5,400 qty, buy avg 103.44, sell avg 113.93, P&L +56,645.
-- **Source:** [Nifty option scalping 🔥🔥#banknifty #nifty #trading #trader #stockmarket #marketcrash](https://www.youtube.com/watch?v=CJrLzD0baCY) [00:00]-[00:57]
-
-### Sell ATM call on trendline break below resistance zone
-- **Style / TF:** intraday · unknown intraday (likely 1m-5m)
-- **Indicators / concepts:** two short moving averages (periods not shown), resistance zone, rising trendline break, option selling, hold winners, add to winning position
-- **Setup:** BankNifty spot rallies into a drawn resistance zone (about 51,560-51,600) that capped earlier highs; a short rising trendline is drawn under the last up-leg.
-- **Entry:** When spot closes below the rising trendline under the resistance zone, sell the near-ATM call (51300 CE shown). Position size was later increased from 3,600 to 4,500 qty while in profit.
-- **Stop loss:** Not stated. End-of-video risk-reward tool on the option chart places the stop just above the breakdown candle (10.55 points above 347.20 entry, about 3%); an earlier version of the tool showed 26.75 points.
-- **Target:** Not stated. Risk-reward tool target 63.10 points below entry (about 18%), RR 5.98; position was held while premium kept falling (title: hold winning trade).
-- **Filters:** A second support zone around spot 51,300 was drawn at 00:42; role unclear without audio.
-- **Testable:** True — On spot OHLCV: resistance = cluster of recent swing highs (zone width ~0.1%); trendline = line through last two higher swing lows of the leg into resistance; signal = high within zone in last N bars AND close < trendline value. Simulate short call by short spot/negative delta; stop = high of breakdown swing; exit at 1:5-1:6 RR or next support. Trendline/zone definitions are approximations of hand-drawn lines.
-- **Claimed:** On-screen open P&L reached about +2,65,266 on -4,500 qty; RR tool shows 5.98.
-- **Source:** [Option selling 🔥 #trading #banknifty](https://www.youtube.com/watch?v=LxIGXws9xk8) [00:01]-[00:58]
-
 ## Inside Candle (3)
 ### Inside candle (mother candle range) breakout long on US30
 - **Style / TF:** intraday · 
@@ -1911,43 +2008,6 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — mother = bar i; hi = max(open_i, close_i), lo = min(open_i, close_i); following bars inside [lo, hi]; signal sell on first close < lo (after an upside break that failed back inside, per drawing), buy on close > hi. Stop/target undefined.
 - **Claimed:** Overlay text 'Reasons for a 60%+ win rate' (unverified, rule incomplete).
 - **Source:** [Day 36: Learn The Advanced Inside Candle Setup 📊](https://www.youtube.com/watch?v=XDCW2kXVbc8) [00:20-00:45]
-
-## Demand Zone (3)
-### Reliance swing: sweep of recent level instead of waiting for deeper zone
-- **Style / TF:** swing · 1w, 1d, 1h
-- **Indicators / concepts:** demand zone, liquidity sweep, stop hunt, opening range
-- **Setup:** Weekly/daily zone marked from the wick low to the body of a candle where price previously gapped down and rallied explosively. Price did not reach the zone; instead swept a recent level, hunting long stop losses, then turned up. 'Present price action matters more than past.'
-- **Entry:** Entered on 14 October on the hourly chart after price closed above the opening range near the sweep.
-- **Stop loss:** Below the entry candle.
-- **Target:** Initial target hit; larger target planned (not stated).
-- **Filters:** None
-- **Testable:** False — Zone and levels visual only; approx: daily low < recent swing low then hourly close > opening range high -> long, SL below candle.
-- **Claimed:** Telegram followers in profit 'around 2-3.6%' or '32.6%' (captions unclear); Rs 1.4 lakh open profit.
-- **Source:** [Should You Invest in the Stock Market Right Now? || ₹1 Cr Free Brokerage](https://www.youtube.com/watch?v=kbYrqnsQK2E&t=241s) [04:01]
-
-### Long from demand-zone wick, hold for breakout above range top
-- **Style / TF:** intraday · 1m
-- **Indicators / concepts:** moving average (single blue line, period not visible), demand zone, range / consolidation, resistance box, liquidity wick, breakout, patience
-- **Setup:** Price consolidates under a red horizontal resistance box; a green demand zone is marked below the range. Price spikes down and wicks into the green zone.
-- **Entry:** Long after the wick into the green demand zone, entry inside the range below the red box (position tools shown at about 4,982-4,987).
-- **Stop loss:** Below the wick low / at or under the demand zone; position tools show stops of about 0.159%-0.191% (7.9-9.5 points).
-- **Target:** Above the red range-top box; position tools show targets about 0.320%-0.356% (15.9-17.8 points), risk/reward about 1.6-2.0 shown.
-- **Filters:** None visible.
-- **Testable:** False — Partially codable: define range high/low over N bars; demand zone = prior support below range; enter long when a bar wicks below range low into zone and closes back inside; SL below wick low; TP = entry + 2R (above range high). Zone drawing rules not stated on screen.
-- **Claimed:** None
-- **Source:** [Patience in trading isn’t optional in Trading!📈 #trading](https://www.youtube.com/watch?v=NE9chLefcSg) [00:19-01:25]
-
-### Gold long on pullback inside range above shaded zone (visual only)
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** rising average line inside shaded zone (unlabelled, possibly anchored VWAP), volume, demand zone, consolidation, pullback entry, risk-reward box
-- **Setup:** Sharp impulsive up-move, then price ranges sideways just above a shaded purple zone drawn from the impulse base; a rising average line runs inside the zone.
-- **Entry:** Long after a pullback candle to the lower part of the range, entry near a horizontal line at the range low (exact trigger not stated on screen).
-- **Stop loss:** Small stop just below the entry (red box), roughly 2.7 points on the position tool.
-- **Target:** Near or above the prior swing high of the range; position tool shows risk/reward about 5.3.
-- **Filters:** None visible.
-- **Testable:** False — Not testable: zone construction, the line inside the zone and the entry trigger are not explained without audio.
-- **Claimed:** On-screen caption 'TARGET HIT'; session total '$14,000 BOOKED LIVE ON YOUTUBE' across three trades (one loss).
-- **Source:** [New trading era begins 🚀 New tested strategies worked. Stay tuned 📈 Join our YouTube live!](https://www.youtube.com/watch?v=ToJVKysy3yQ) [00:06-00:41]
 
 ## Trend (3)
 ### Gold trend + trap: long after sweep below support level in uptrend
@@ -2310,6 +2370,31 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Hero MotoCorp: final target hit, 12%+ move; Telegram recap: deployed capital ~1,10,000, booked profit 87,960, ROI 77% in a single trade (futures leverage), had to roll over once.
 - **Source:** [Swing Trading](https://www.youtube.com/watch?v=t5hBnJHzrwQ) [00:00-00:43]
 
+## Range (2)
+### Range breakout-retest long on gold (visual)
+- **Style / TF:** intraday · 1m
+- **Indicators / concepts:** range, breakout, retest, liquidity sweep, risk/reward box
+- **Setup:** Price was in a range ('Is range mein tha'); price broke out above a horizontal level and came back to retest it.
+- **Entry:** Long view after breakout + retest; buy order placed at a drawn line ('Agar is line ke ... hamara buy ho jayega'); quantity sized at that level.
+- **Stop loss:** Below the retest/range area (red box under entry); exact level not stated.
+- **Target:** Upper drawn target; position boxes show RR 5.14 (closed P&L 11.442, target 11,442) and RR 12.12 (target 16.473, 0.40%).
+- **Filters:** None stated; captions mention a sweep happening before the move.
+- **Testable:** False — Levels and range boundaries are hand-drawn; an approximation would be: define N-bar range high, wait for close above it, enter long on pullback touching the range high, stop below retest low, target multiple R. Parameters not given in video.
+- **Claimed:** Overlay claims $60,000+ booked live on YouTube; P&L counter shown up to +57,006.50 on one position and +28,726.50 / +44,606.50 on others.
+- **Source:** [Booked $60,000 Live on YouTube ✅ #trading #gold #forex #crypto #stockmarket](https://www.youtube.com/watch?v=Fl9BU04vRBc) [00:07]-[00:21]
+
+### Range: sweep of range high then move to range low
+- **Style / TF:** swing · 1d
+- **Indicators / concepts:** range, liquidity above highs, liquidity below lows, sweep
+- **Setup:** Price forms a range between a marked high line and low line after a rally (BTC daily, Apr 2026).
+- **Entry:** Not shown; only a hand-drawn path is sketched.
+- **Stop loss:** Not shown.
+- **Target:** Sketch moves from above the range high down to the range low line.
+- **Filters:** None visible.
+- **Testable:** False — No entry or stop shown. Could be studied as: after price trades above a range high and closes back inside, measure probability of reaching the range low.
+- **Claimed:** None
+- **Source:** [The Simplest Way To Learn Liquidity😮](https://www.youtube.com/watch?v=Zwn-sQh2HlQ&t=29s) [00:29]
+
 ## Hammer (2)
 ### Hammer at end of downtrend
 - **Style / TF:** swing · 
@@ -2460,6 +2545,31 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [How to Read Trading Charts? #trading #forex](https://www.youtube.com/watch?v=Np7prJZnJQo) [00:26]-[00:35]
 
+## Value Area Low (2)
+### Long at VAL of fixed-range volume profile with ~1:2 RR
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** Fixed Range Volume Profile (VAL), value area low, risk-reward ratio
+- **Setup:** After a sharp decline, price trades back up to the value area low (VAL) of a fixed-range volume profile; chart line labelled 'VAL-FRVP'.
+- **Entry:** Long position tool placed on the VAL-FRVP line (entry trigger candle not shown or spoken).
+- **Stop loss:** Below entry (red box); exact level not readable, implied by RR 2.03 to be about half the target distance.
+- **Target:** Target 15.0 points (0.367%) above entry; risk/reward ratio 2.03. Speaker: take the trade only if the risk-reward makes sense.
+- **Filters:** None stated.
+- **Testable:** True — Approximate: choose a range (e.g. prior session), build volume-by-price from OHLCV bars, compute 70% value area -> VAL. Go long when close reclaims VAL after trading below it; SL = entry - (target/2), TP = entry + 0.367% (RR ~2). Range selection is discretionary in the video.
+- **Claimed:** None
+- **Source:** [Stop Predicting, Start Managing Risk 📊 #trading #gold #forex #crypto #stockmarket](https://www.youtube.com/watch?v=MrBvTodXB18&t=0s) [00:00]
+
+### VAL (fixed-range volume profile) reclaim long with ~2:1 RR (background chart)
+- **Style / TF:** intraday · unknown (lower intraday)
+- **Indicators / concepts:** Fixed Range Volume Profile (VAL), PDL (previous day low), value area low, rising channel after selloff, previous day low
+- **Setup:** Sharp selloff below the line labelled 'VAL- FRVP', low near the 'PDL' level, then price grinds up in a rising channel back toward VAL.
+- **Entry:** Long position placed at/just above the VAL-FRVP line as price reaches the top of the channel (exact trigger not stated on screen).
+- **Stop loss:** 7.4 points (0.181%) below entry; shown risk amount 750.
+- **Target:** 15.0 points (0.367%) above entry; amount 1506.76; risk/reward ratio 2.03.
+- **Filters:** None stated on screen.
+- **Testable:** False — Visual-only and not explained; could approximate as: compute session/fixed-range volume profile VAL; after close crosses back above VAL from below, go long, SL = 0.18% below, TP = 2x risk. Rule not confirmed without audio.
+- **Claimed:** None
+- **Source:** [What To Do After A Big Trading Loss 🧠 #trading #gold #forex #crypto #stockmarket](https://www.youtube.com/watch?v=V-d_Pb9tyaI) [00:00]-[00:28]
+
 ## Consolidation Range (2)
 ### Type II: range breakout then buy
 - **Style / TF:** intraday · 
@@ -2510,6 +2620,31 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [The Traders Battle || Episode 2 || Booming Bulls](https://www.youtube.com/watch?v=TiAKZTYq0dY) [24:29]-[25:30]
 
+## Fake Breakout (2)
+### Fake breakout (bull trap) filter via RSI bearish divergence
+- **Style / TF:** intraday · 15m
+- **Indicators / concepts:** RSI 14 (close), fake breakout, bull trap, resistance zone, bearish divergence, support zone
+- **Setup:** Price approaches a resistance zone defined by a prior swing high and breaks marginally above it.
+- **Entry:** Not stated (audio pending). Drawing shows the breakout candle above resistance with RSI lower high flagged as fake; arrow then points down to the support zone, implying a short / avoiding the long after the failed breakout.
+- **Stop loss:** Not shown.
+- **Target:** Arrow drawn down to the support zone at prior swing lows.
+- **Filters:** RSI must make a lower high versus the RSI value at the previous swing high (divergence) for the breakout to be considered fake.
+- **Testable:** True — On 15m: R = highest high of prior swing (e.g. pivot high lookback N). If high > R and RSI14 at current pivot high < RSI14 at prior pivot high -> flag fake breakout; enter short on close back below R; target = prior swing-low support zone; stop above breakout high (stop/entry not stated, assumption).
+- **Claimed:** None
+- **Source:** [How To Identify Fake Breakouts? || Bull Trap || Anish Singh Thakur || Booming Bulls](https://www.youtube.com/watch?v=SxQwiHBfHUs) [03:12]-[05:23]
+
+### Distrust direct breakouts without consolidation or pullback
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** fake breakout, resistance level, consolidation, pullback, overextension
+- **Setup:** Price breaks above a horizontal resistance level.
+- **Entry:** Not shown. Visible rule: if the breakout move happens without any consolidation or pullback, the market is overextended; do not trust such direct breakouts.
+- **Stop loss:** Not shown.
+- **Target:** A yellow 'Target' line above resistance is drawn on the example chart; how it is set is not shown.
+- **Filters:** Presence of consolidation or pullback around the breakout (not quantified).
+- **Testable:** True — res = rolling max(high, n)[1]; breakout = close > res; direct = breakout reached after m consecutive bars with no range compression (e.g. ATR(m) >= k*ATR(n)) and no lower close (no pullback) -> flag breakout as untrusted; n, m, k undefined in video
+- **Claimed:** None
+- **Source:** [How to Identify Fake Breakouts? || Booming Bulls #shorts](https://www.youtube.com/watch?v=TtboAdRE3hY) [00:13]-[00:51]
+
 ## Breakdown (2)
 ### HTF breakdown then sell new low on 15m
 - **Style / TF:** intraday · 30m, 15m
@@ -2534,6 +2669,31 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — Close below support -> wait for price to retrace to support -> short on break of the retest swing low; SL above retest high; TP 2R.
 - **Claimed:** Called the one crude strategy still giving good results.
 - **Source:** [Gold Next Levels Explained || Trade Logic Series](https://www.youtube.com/watch?v=YEmDA434atA&t=366s) [06:06]
+
+## Higher-Timeframe Downtrend (2)
+### HTF downtrend + support-zone breakdown short
+- **Style / TF:** intraday · unknown HTF, unknown intraday (likely 5m-15m)
+- **Indicators / concepts:** higher-timeframe downtrend, support zone, breakdown, trend continuation, multiple targets
+- **Setup:** Higher timeframe chart in a downtrend (lower highs/lower lows, label 'Downtrend on the TF'); on the lower timeframe price returns to a marked 'Important Support Area' (horizontal blue zone built from a prior swing low).
+- **Entry:** Short when a strong bearish candle closes below the support zone ('Entry Activated' arrow points at the breakdown candle just below the zone).
+- **Stop loss:** Above the zone / recent lower-timeframe swing high (top of the pink risk box sits above the blue zone); exact level not legible.
+- **Target:** Target 1 at a horizontal level below entry (marked 'Target 1'); final target at the bottom of the green reward box. Box drawing suggests reward roughly 2x+ risk, ratio not stated.
+- **Filters:** Trade only in direction of the higher-timeframe downtrend.
+- **Testable:** True — Approximation: htf_trend_down = htf_close < htf_EMA and htf lower highs; support = min(low) of a prior swing cluster over N bars; short when close < support - buffer with body > k*ATR; SL = max(high) of last M bars above support; TP1 = entry - 1R, TP2 = entry - 2R.
+- **Claimed:** On-screen: 'Target 1 Hit' and 'Final Target Smashed' for this single trade; Telegram post 'Book Profits Everyone'.
+- **Source:** [#trading #gold with community free of cost](https://www.youtube.com/watch?v=yuU6yD5h0dQ) [00:11]-[01:23]
+
+### Downtrend continuation short below important support (as shown)
+- **Style / TF:** intraday · unknown (higher TF for trend, lower TF for entry)
+- **Indicators / concepts:** higher-timeframe downtrend, support area, position tool with Target 1 and final target
+- **Setup:** Higher-timeframe chart labelled as a downtrend; price pulling back/ranging above a box labelled 'Important Support Area'.
+- **Entry:** Short position box labelled 'Entry Activated' placed at a blue horizontal zone after a bearish move; exact trigger not stated on screen.
+- **Stop loss:** Red risk box above entry (exact level not readable).
+- **Target:** Two targets: 'Target 1 Hit' level partway down, then 'Final Target Smashed' at bottom of reward box; second-target holding mentioned in Telegram post.
+- **Filters:** Trade with the higher-timeframe downtrend.
+- **Testable:** False — Visual-only; zone placement, trend label timeframe and entry trigger are not specified. Would need audio to define rules.
+- **Claimed:** Telegram post: 'Nasdaq Final Target Smashed, Book Profits Everyone!'; a screenshot shows a profit figure of about 6,063.20 on a closed trade (2026-10-16).
+- **Source:** [#trading #gold with community free of cost](https://www.youtube.com/watch?v=Z31Q56-6ZLw) [00:11]-[01:10]
 
 ## Change Of Character (2)
 ### CHoCH: break of last lower high, target the next higher lower high
@@ -2661,6 +2821,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Example trade reached the support target with R:R 5.45.
 - **Source:** [This TradingView Tool Makes Risk Easy To Understand](https://www.youtube.com/watch?v=-cVsv7CrYc4) [00:40]-[00:58]
 
+## Supply/Demand Zone (1)
+### Zone + EMA candle-close continuation with two targets
+- **Style / TF:** intraday · 3m, 5m, 15m
+- **Indicators / concepts:** EMA 200, EMA 50, supply/demand zone, candle close confirmation, partial booking, breakeven stop
+- **Setup:** Price at a marked horizontal zone (purple box) with EMA nearby; for shorts price below/rejecting zone and EMA (Adani, Bajaj Finance, NIFTY under descending trendline); for longs price above zone (Tata Motors, Bitcoin).
+- **Entry:** Telegram text: sell entry if a good red candle closes below the zone; buy entry if a good green candle closes above the zone.
+- **Stop loss:** Beyond the opposite side of the zone (red box in position tool). Example Adani: entry 2552, SL 2579.10. Tata Motors stop 3.75 (0.51%).
+- **Target:** Two targets. Adani: T1 2529, T2 2501. Adani Port: entry 1407, SL 1394.15, T1 1423, T2 1444. NIFTY spot: entry 24743, SL 24773.75, T1 24716, T2 24692. At Target 1 book partial profits and shift SL to breakeven ('make this trade risk free'). Tata Motors target 5.70 (0.78%), RR 1.52.
+- **Filters:** Trade direction with EMA side; trendline used on NIFTY and Bajaj Finance.
+- **Testable:** True — Define zone = recent consolidation high/low box; short when close < zone_low and close < EMA(50 or 200) with a strong bearish body; SL = zone_high; T1 = entry - 1R (book 50%, SL->entry), T2 = entry - ~2R. Mirror for longs. Zone definition is discretionary.
+- **Claimed:** Broker screenshots: Adani Ent Oct fut +73,770; Bajaj Finance Oct 1000 PE +8,062.50; Tata Motors Oct 700 CE +14,400; NIFTY 07 Oct 24650 PE -52,893.75; US30 buy -1,002.61; EURUSD sells +335.82 and +1,233.17; XAUUSD sell -19.26.
+- **Source:** [My Trades This Week | Real P&L + Strategy Breakdown](https://www.youtube.com/watch?v=-wk-jFAtPL0) [01:23]-[06:00]
+
 ## Oversold (1)
 ### Nifty weekly lower Bollinger Band bounce
 - **Style / TF:** swing · 1w
@@ -2687,6 +2860,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Three Outside Down Candlestick Pattern || Booming Bulls #shorts](https://www.youtube.com/watch?v=1cXpoKtOC8c) [00:02]-[00:13]
 
+## Lower Highs (1)
+### Gold 1m sell on breakdown below drawn zone (as shown)
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** lower highs, zone breakdown, short position, risk-reward
+- **Setup:** Gold sharply falling on 1m chart after a marked time (vertical line); price making lower highs into a horizontal white rectangle zone.
+- **Entry:** Not stated; visually, shorts appear around pullbacks/rejection near the white zone and after price breaks below it.
+- **Stop loss:** Not stated; short-position tool shows stop (red area) above the entry zone.
+- **Target:** Short-position tool shows risk/reward 2.78 with target near the lower red/dotted line.
+- **Filters:** None stated; vertical line suggests a specific event/time (unreadable).
+- **Testable:** False — Untestable from frames: zone drawing, entry trigger and stop placement are discretionary/visual only; could approximate as short after 1m close below a prior consolidation low with RR ~2.8, but this is not stated.
+- **Claimed:** Overlay '$50,000++ Youtube Live' (profit claim for the live session); trade list shows multiple winners and several stop-loss hits.
+- **Source:** [#trading gold](https://www.youtube.com/watch?v=1SAZdMAZvIo) [00:05]-[00:16], [00:45]-[00:51]
+
 ## Range Breakout (1)
 ### Gold range breakout-retest long with breaker block scale-in (1m scalp)
 - **Style / TF:** scalping · 1m, 5m, 1h
@@ -2712,6 +2898,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Needs option premiums (CE/PE prices), not OHLCV alone. An underlying-only proxy could flag event days where price ranges tightly around a level and then measure the breakout move size, but straddle P/L cannot be computed from OHLCV.
 - **Claimed:** Single trade shown: total P/L +1,10,242.50 after the PE exit.
 - **Source:** [Long Straddle Strategy on Budget Day #trading #optionstrading](https://www.youtube.com/watch?v=29XHJ47gQeg&t=5s) [00:05]
+
+## Liquidity-Driven (1)
+### Booming Bulls Supertrend (Lemonn Smart Invest algo, as described on app screen)
+- **Style / TF:** scalping · 
+- **Indicators / concepts:** Supertrend (name only), liquidity-driven, options buying, fixed risk-reward
+- **Setup:** App text: short-term scalping approach capitalising on recurring market behaviour driven by liquidity movements; operates in range-bound and trending conditions with periodic pullbacks.
+- **Entry:** Not disclosed (black-box algo).
+- **Stop loss:** Fixed risk management framework; exact stop not disclosed.
+- **Target:** Fixed risk-to-reward ratio of 1:1.5 per trade.
+- **Filters:** Max 15 trades per day; NIFTY options buying; daily login required; drawdown 30.00% shown.
+- **Testable:** False — Entry logic not shown; only a 1:1.5 RR and 15 trades/day cap are stated.
+- **Claimed:** Ongoing P&L +Rs1,959 (1.96%) on Rs1,00,000; a past run stopped 10 Apr 26 at +Rs483 (0.48%); order history shows +5.5%, +5.89%, +6.16% on individual NIFTY 05 May 26 option trades.
+- **Source:** [The Smartest Way to Trade Options Using Algo!](https://www.youtube.com/watch?v=2aw70ZxW_Dg&t=164s) [02:44]
 
 ## Session Open (1)
 ### Negative/low RRR gold short after New York session marker candle
@@ -2855,6 +3054,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — On 5m bars: find swing high H (pivot), then swing low L > prior swing low, then close > H. Wait for a later bar with low <= H*(1+tol) and close > H -> enter long at close. Stop = min(retest low, H) - small buffer (~0.2%). Target = entry + 2.7 * (entry - stop) or prior high. Optional filter: daily close above recent consolidation high.
 - **Claimed:** On-screen '$10000' caption near 'Breakout pe' at 00:01-00:03; meaning unclear without audio.
 - **Source:** [Most beginners chase breakouts.](https://www.youtube.com/watch?v=5PSm_dRKEBs) [00:51]-[01:18]
+
+## Liquidity Above Equal Highs (1)
+### Liquidity sweep of equal highs + lower-high/lower-low sell (gold)
+- **Style / TF:** intraday · unknown intraday (likely 1m-5m)
+- **Indicators / concepts:** order-flow / DOM heatmap (bid liquidity), FVG zone, liquidity above equal highs, liquidity sweep, lower high, lower low, fair value gap, adding to winners, holding the trade
+- **Setup:** Price makes a cluster of 2-3 highs (circled as liquidity); market then forms lower highs and lower lows below a marked horizontal zone (white rectangle) under those highs.
+- **Entry:** Sell after the sweep of the high cluster once price returns below the horizontal zone and makes a lower high (exact trigger not legible). Add size when a bullish FVG (purple zone) below price breaks ('FVG to toot ... risk le liya').
+- **Stop loss:** Fixed money stop: 'Simple 1,000 dollar ka stop loss laga dete hain'. Price level not shown.
+- **Target:** No fixed target shown; position held through a large down-leg ('of holding') and profits booked manually ('Book the profits confirm').
+- **Filters:** Order-flow heatmap showed a large resting bid at 4180.1-4180.3 (Vol ≈4-5 BID) that price moved through; exact use as filter not stated.
+- **Testable:** False — Partially approximable: highs_cluster = >=2 swing highs within k*ATR; short when close < zone_low after a sweep (high > cluster_max then close back below) and last swing high < previous swing high; add when close < bullish FVG low; SL = fixed $ risk. Order-flow heatmap and discretionary exits not available in OHLCV.
+- **Claimed:** '$64,000+ booked live on YouTube'; single account P&L shown rising to +$32,091; earlier positions +$7,575, +$3,436.
+- **Source:** [Booked $64,000+ live on YouTube ✅](https://www.youtube.com/watch?v=5sYtXCzMaVY) [00:05]-[00:42]
 
 ## Resistance / Supply Zone (1)
 ### Failed breakout above resistance zone, short on return below (swing)
@@ -3025,6 +3237,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Gold Price Prediction This Week || Trade Logic Series](https://www.youtube.com/watch?v=a2I5lOYiV4s&t=735s) [12:15]
 
+## Support/Resistance Flip (1)
+### Fake retest breakout (failed bearish retest -> long)
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** support/resistance flip, retest, fake retest / trap, breakout
+- **Setup:** A horizontal level (prior swing low/support) is broken to the downside; price then rallies back to retest the level from below (drawn circle at the level) and dips again but makes a higher low instead of continuing down.
+- **Entry:** Buy when price reclaims and closes back above the retested level / breaks the small retest high (drawn arrow through the level). Example 8 Sep 2023: entry ~19775 vs level 19764.65.
+- **Stop loss:** Below the higher low formed after the fake retest; example stop 30.95-32.40 pts (0.16%) at ~19743-19745.
+- **Target:** Fixed RR position box ~1:1.5 (target 48.65 pts, 0.25%; RR shown 1.5 and 1.57).
+- **Filters:** NIFTY index 5m chart; trade executed via weekly ATM call option (19750 CE).
+- **Testable:** True — level = prior swing low; flag break: close < level; retest: high >= level after break and close < level; then higher low forms; long when close > level and close > retest_high; SL = recent higher low; TP = entry + 1.5*(entry-SL).
+- **Claimed:** Single live trade: NIFTY 14 Sep 19750 CE total P/L +1,67,355 (Zerodha positions screen).
+- **Source:** [Fake Retest Breakout || Technical Setup || Live Trading || Anish Singh Thakur || Booming Bulls](https://www.youtube.com/watch?v=a2mPpV6qK_4) [00:46]-[04:31]
+
 ## Stop-Loss Placement (1)
 ### Place stop-loss using the underlying chart, not the option premium chart
 - **Style / TF:** intraday · 
@@ -3102,6 +3327,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — downtrend = e.g. close[1] < close[1+N]; body = close-open > 0; (high-close) <= tol*body and (open-low) <= tol*body; body large vs recent average (threshold chosen by tester). Signal = downtrend and marubozu (bullish).
 - **Claimed:** None
 - **Source:** [White Marubozu Candlestick Pattern || Booming Bulls #shorts](https://www.youtube.com/watch?v=bo0rb4pBXYY) [00:02-00:13]
+
+## Large Resting Limit Orders As Resistance (1)
+### Gold short below heatmap resistance with trailed stop
+- **Style / TF:** intraday · 1m, 5m
+- **Indicators / concepts:** liquidity heatmap, footprint / delta bars, volume, large resting limit orders as resistance, order flow, trailing stop to breakeven
+- **Setup:** Visually: price trading below a thick red heatmap band (large ask liquidity) around 4194-4197 and below an orange horizontal level; footprint candles with delta numbers shown (e.g. +190, -25, -34) around 8:35-8:41 PM.
+- **Entry:** Sell XAUUSD at ~4,165.356 (120 lots across 2 positions); trigger not stated on screen.
+- **Stop loss:** Stop initially around the orange level above entry, then moved to 4165.2 (near breakeven, +$1,872 locked), later 4163.3 (+$24,672 locked).
+- **Target:** No take profit set ('Not set'); blue horizontal level near 4,153-4,154 appears to be the downside reference; managed by trailing stop.
+- **Filters:** Evening session (around 20:00-23:00 IST on the chart clock). No explicit filters shown.
+- **Testable:** False — Not testable from OHLCV: entry relies on discretionary reading of order-book heatmap and footprint delta, which need Level-2/tick data. Only the trailing-stop mechanic (move SL to breakeven after favourable move, then trail) is codeable.
+- **Claimed:** Floating P/L shown rising to +$59,136 on 120 lots; '$24,000' overlay at start; withdrawal of 28,000 shown.
+- **Source:** [#GoldTrading](https://www.youtube.com/watch?v=BvhN0UxgOUc) [00:05]-[02:13]
 
 ## Break And Retest (1)
 ### Break-retest candle-close short (1H)
@@ -3310,6 +3548,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Direction and exit rule unclear without audio.
 - **Claimed:** None
 - **Source:** [Booked $40,000 Again Live on YouTube ✅ #trading #gold #forex #crypto #stockmarket](https://www.youtube.com/watch?v=fKYZqccqYv4) [00:05]-[00:11]
+
+## Breakout Into Resistance (1)
+### Sell rejection at order-flow / call-resistance level after news breakout (discretionary)
+- **Style / TF:** intraday · 1m, 5m
+- **Indicators / concepts:** order flow heatmap ('Order flow Setup'), Call Resistance level, breakout into resistance, liquidity / order-flow wall, news-driven spike, rejection short
+- **Setup:** Gold breaks out above a prior range high (white line drawn) during news and runs into a red heatmap band labelled as order-flow resistance and a 'Call Resistance' line.
+- **Entry:** Short after price touches the resistance band and turns down (captions 'aa raha hai', 'touch kiya', 'sell ban sakta'); exact trigger candle not stated.
+- **Stop loss:** Red risk zone above entry, around/above the spike high; exact value not readable.
+- **Target:** Green zone below; position held as price fell; total ~+101k USD booked across positions ('Close all XAU/USD positions').
+- **Filters:** News event on gold ('Gold pe news', 'Positive news'); trader mentions holding about 1 hour 45 minutes under stress.
+- **Testable:** False — Partially: breakout above N-bar high followed by bearish close back below within the spike could be coded, but the key filter (order-flow heatmap / options 'Call Resistance' level) is not derivable from OHLCV.
+- **Claimed:** Shown P/L +25,660 on one view and about +101,170 to +101,458 when closing all XAU/USD positions; promo thumbnail claims '$125,000 LIVE'.
+- **Source:** [Check the related video below for the full live trading video 👇#trading #forex](https://www.youtube.com/watch?v=FP1RyvESeag) [00:08]-[00:54]
 
 ## Three Inside Down (1)
 ### Three Inside Down (bearish harami + confirmation)
@@ -3545,6 +3796,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** ~$8,000 on gold and ~$8,000 on BTC examples (self-reported).
 - **Source:** [Gold & Bitcoin Analysis for This Week || Trade Logic Series](https://www.youtube.com/watch?v=kE4g95uzqTc) [05:06]-[06:06], [10:09]-[11:09]
 
+## Divergence (1)
+### Bullish divergence (price lower low vs related indicator/market higher low) with confirmation
+- **Style / TF:** intraday · unspecified
+- **Indicators / concepts:** related indicator or correlated market (e.g. DXY), unspecified, divergence, correlation, liquidity, confirmation candle, market structure
+- **Setup:** EUR/USD makes a new low (Low 2 lower than Low 1) while a related indicator or market makes a higher low, i.e. does not confirm the weakness. Check the market context and liquidity first.
+- **Entry:** Do not enter immediately on divergence ('turant trade lena galti hogi'); wait for price confirmation, shown as a bullish confirmation candle ('CONFIRMED').
+- **Stop loss:** Not stated on screen.
+- **Target:** Not stated on screen.
+- **Filters:** 01 check the market, 02 liquidity, 03 whether price is getting confirmation. Correlation (e.g. DXY vs EURUSD) can break down, so check rolling correlation.
+- **Testable:** True — Approximation: find swing lows L1, L2 in EURUSD with low[L2] < low[L1]; compute indicator (e.g. RSI 14, or inverted DXY close) at same pivots with ind[L2] > ind[L1] -> bullish divergence flag. Enter long only after a confirmation bar (close > high of the divergence-low bar, or bullish engulfing). Optional filter: rolling corr(DXY, EURUSD) < -0.5. SL/TP not given; must be assumed (e.g. SL below L2). Indicator and confirmation definition are assumptions.
+- **Claimed:** None
+- **Source:** [Forex Correlation & Divergence Explained | How Smart Money Traders Read the Market](https://www.youtube.com/watch?v=KzTQZ0LZ3hY) [00:26]-[00:47]
+
 ## Tweezer Top (1)
 ### Tweezer Top (and Tweezer Bottom) pattern
 - **Style / TF:** swing · 
@@ -3675,19 +3939,6 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Falling Window Candlestick Pattern || Booming Bulls #shorts](https://www.youtube.com/watch?v=mbe5QvhHncc) [00:02]-[00:13]
 
-## Value Area Low (1)
-### Long at VAL of fixed-range volume profile with ~1:2 RR
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** Fixed Range Volume Profile (VAL), value area low, risk-reward ratio
-- **Setup:** After a sharp decline, price trades back up to the value area low (VAL) of a fixed-range volume profile; chart line labelled 'VAL-FRVP'.
-- **Entry:** Long position tool placed on the VAL-FRVP line (entry trigger candle not shown or spoken).
-- **Stop loss:** Below entry (red box); exact level not readable, implied by RR 2.03 to be about half the target distance.
-- **Target:** Target 15.0 points (0.367%) above entry; risk/reward ratio 2.03. Speaker: take the trade only if the risk-reward makes sense.
-- **Filters:** None stated.
-- **Testable:** True — Approximate: choose a range (e.g. prior session), build volume-by-price from OHLCV bars, compute 70% value area -> VAL. Go long when close reclaims VAL after trading below it; SL = entry - (target/2), TP = entry + 0.367% (RR ~2). Range selection is discretionary in the video.
-- **Claimed:** None
-- **Source:** [Stop Predicting, Start Managing Risk 📊 #trading #gold #forex #crypto #stockmarket](https://www.youtube.com/watch?v=MrBvTodXB18&t=0s) [00:00]
-
 ## Dark Cloud Cover (1)
 ### Dark Cloud Cover with third-candle confirmation
 - **Style / TF:** swing · 
@@ -3792,6 +4043,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Broker panel shows open P/L of +3,917.32 USD on the gold position (single trade).
 - **Source:** [Low capital isn't the issue. High RRR and quality setups grow small accounts. #trading #gold](https://www.youtube.com/watch?v=OFp56xKfktQ) [00:19-00:40]
 
+## Resistance Breakout (1)
+### Horizontal level / trendline breakout watchlist (visual only)
+- **Style / TF:** swing · 15m, 1h, 1d
+- **Indicators / concepts:** horizontal support/resistance, trendlines, Fibonacci levels (Dow chart), resistance breakout, descending trendline, rising trendline support, neckline
+- **Setup:** Charts show price approaching or crossing a drawn horizontal resistance (TATA CONSUMER 15m neckline, GRASIM 15m level, BANKNIFTY 1h box) or a descending trendline (BANKNIFTY 1h, LIC HOUSING 1D); BHARTI AIRTEL 1D sits on a rising trendline.
+- **Entry:** Not stated on screen (audio pending); drawings imply buying on breakout above the marked level.
+- **Stop loss:** Not shown.
+- **Target:** On NIFTY 1h an arrow points from a mid level to the next upper resistance line; no numeric targets readable.
+- **Filters:** None visible.
+- **Testable:** False — Levels are hand-drawn and the rules are not stated; would need audio to define. A generic version (close > prior swing-high level) is not attributable to this video.
+- **Claimed:** None
+- **Source:** [Market Analysis || Nifty Analysis || Swing Trades || Booming Bulls New Video || Anish Singh Thakur](https://www.youtube.com/watch?v=oKKLE47I1_A) [01:06]-[05:18]
+
 ## Power Candle (1)
 ### Special candles: power candle and price-rejection (LPR/HPR) candle
 - **Style / TF:** intraday · 
@@ -3804,6 +4068,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — power_bull = close>open and body >= 0.7*range; power_bear = close<open and body >= 0.7*range; LPR = lower_wick >= 2*body and upper_wick small and low touches support; HPR = upper_wick >= 2*body and lower_wick small and high touches resistance. Thresholds and level definition are not given and must be chosen.
 - **Claimed:** None
 - **Source:** [Day 65: Power Candle And Rejection Candle Explained](https://www.youtube.com/watch?v=p8Ywu5jvTUI) [00:08]-[00:52]
+
+## Inside Bar (1)
+### Inside bar range (BANKNIFTY daily)
+- **Style / TF:** intraday · 1d, 15m
+- **Indicators / concepts:** inside bar, mother bar range, support/resistance levels
+- **Setup:** Daily candle whose high and low are fully inside the preceding candle's high and low (on-screen definition).
+- **Entry:** Not stated on screen; levels around the inside/mother bar range and prior swing levels are drawn for the next session (BANKNIFTY 39272.90 above, 38961.40 dashed, 38638.65 below).
+- **Stop loss:** Not shown.
+- **Target:** Not shown; next purple levels (39604.25 above, 38288.15 below) drawn as possible references.
+- **Filters:** None shown.
+- **Testable:** False — Inside bar detection is codable (high < high[1] and low > low[1]) but the trade trigger, stop and target are not stated without audio.
+- **Claimed:** None
+- **Source:** [Inside Bar Candlestick - Banknifty Today || Anish Singh Thakur || Booming Bulls](https://www.youtube.com/watch?v=Pc2aDxd6XJA) [02:29]-[03:10]
 
 ## Bullish Engulfing (1)
 ### Bullish Engulfing after downtrend
@@ -3909,19 +4186,6 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Overlay: '$18,000+ booked live on YouTube'; open P&L shown up to +20,045.
 - **Source:** [$18000 dollars booked live on youtube🚀 #trading](https://www.youtube.com/watch?v=TN-H3lU_erI) [00:02.5]-[00:34]
 
-## Fake Breakout (1)
-### Distrust direct breakouts without consolidation or pullback
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** fake breakout, resistance level, consolidation, pullback, overextension
-- **Setup:** Price breaks above a horizontal resistance level.
-- **Entry:** Not shown. Visible rule: if the breakout move happens without any consolidation or pullback, the market is overextended; do not trust such direct breakouts.
-- **Stop loss:** Not shown.
-- **Target:** A yellow 'Target' line above resistance is drawn on the example chart; how it is set is not shown.
-- **Filters:** Presence of consolidation or pullback around the breakout (not quantified).
-- **Testable:** True — res = rolling max(high, n)[1]; breakout = close > res; direct = breakout reached after m consecutive bars with no range compression (e.g. ATR(m) >= k*ATR(n)) and no lower close (no pullback) -> flag breakout as untrusted; n, m, k undefined in video
-- **Claimed:** None
-- **Source:** [How to Identify Fake Breakouts? || Booming Bulls #shorts](https://www.youtube.com/watch?v=TtboAdRE3hY) [00:13]-[00:51]
-
 ## Volume-Based Liquidity (1)
 ### Long after liquidity sweep of prior-session Value Area Low, target Value Area High
 - **Style / TF:** intraday · 5m
@@ -3960,6 +4224,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — range_low = min(low, N bars) before breakdown; breakdown = close < range_low; signal = within K bars after breakdown, close crosses back above range_low; stop = lowest low since breakdown. Parameters N, K are not given in the video.
 - **Claimed:** None
 - **Source:** [Candlestick Patterns for Beginners📈 #trading](https://www.youtube.com/watch?v=u-hGa87NL8E) [00:15-00:38]
+
+## Range Resistance (1)
+### Range-top short with trailed stop (gold)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** range resistance, supply zone, trailing stop
+- **Setup:** Gold trading sideways between a range high (red box ~4,044-4,050) and a range low (white line ~4,028), as drawn on screen.
+- **Entry:** Short taken when price spiked into the red box at the range top and reversed (visual only; exact trigger not stated).
+- **Stop loss:** Initial stop at the top of the red box; later trailed to the blue 'Trail' line (~4,040.5).
+- **Target:** Green target zone extending well below the range low (TP not reached).
+- **Filters:** None
+- **Testable:** False — Visual only. Approximation: define range high/low over N bars; short when high pierces range high and close back inside; SL above the spike high; trail SL to entry-side level after a move; TP below range low. Rules not stated, so untested.
+- **Claimed:** Caption: had the TP hit, the profit would have crossed 2 crore; it did not.
+- **Source:** [Live #trading #gold](https://www.youtube.com/watch?v=uxxopGBZo2s) [00:14]-[00:27]
 
 ## Price Projection (1)
 ### Hand-drawn daily path projection after reversal from lows
@@ -4077,6 +4354,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — On XAUUSD 5m: asia_high/low = max(high)/min(low) between 05:30 and 12:30 IST. After 12:30: if high > asia_high and a candle closes back below asia_high -> short at close, SL = entry + 20 pips, TP = entry - 60 pips; mirror for asia_low -> long. One trade per day. Close-back-inside confirmation and pip size for gold (0.1 vs 0.01) are assumptions to verify.
 - **Claimed:** Viewer's comment claims 60%+ win rate with 1:3 RR over a 2-month backtest. Visible samples (Jul-Aug 2025) show a mix of SL HIT and 1:3 target hit days.
 - **Source:** [Deep Backtesting Truth #trading](https://www.youtube.com/watch?v=y59MhDIq1xk) [00:22-01:27]
+
+## Fixed-Dollar Risk (1)
+### Risk-based position sizing for a $1,000 gold target (1:2 RR)
+- **Style / TF:** intraday · unknown (lower intraday)
+- **Indicators / concepts:** fixed-dollar risk, position sizing from stop distance, 1:2 risk-reward, margin with leverage
+- **Setup:** Gold (XAUUSD) sell at ~4,153 after a sharp drop and small bounce near a purple zone (setup not explained on screen).
+- **Entry:** Market sell at ~4,153.
+- **Stop loss:** Stop placed above entry (~4,158.6, about 5.5 points); risk fixed at $500 (0.53% of account shown).
+- **Target:** Take profit dragged to ~4,143 for ~+$1,033 (about 2x the stop distance) to reach the $1,000 goal.
+- **Filters:** None stated.
+- **Testable:** False — Sizing rule is codeable: lots = risk_usd / (stop_distance_points * value_per_point_per_lot); TP = entry - 2 * stop_distance for shorts. Entry signal itself is not given, so no standalone strategy.
+- **Claimed:** None
+- **Source:** [How Much Capital Do You Need For $1,000 Profit? 📊 #trading #gold #forex #crypto #stockmarket](https://www.youtube.com/watch?v=Yc4JW6miWYo) [00:05]-[00:30]
 
 ## Inverted Head And Shoulders (1)
 ### Dow Jones 5m inverted head-and-shoulders breakout at important zone
@@ -4221,6 +4511,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Example longs at support shown losing: -33.66 (RR 2.21 plan) and -120.20 (RR 0.62 plan).
 - **Source:** [Master Liquidity Concept📈🚀](https://www.youtube.com/watch?v=_-6BKhyJ-Mo&t=10s) [00:10]
 
+## Rally Identification (1)
+### Rally then first pullback candles entry (candle psychology)
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** horizontal levels, rally identification, first pullback, red candle count (1st/2nd/3rd), trend continuation, demand zone
+- **Setup:** Identify a clear rally (series of strong green candles) away from a key level.
+- **Entry:** Long after the pullback red candle(s) once green candles resume, near the pullback low / demand box (drawn arrows point at the small red-candle cluster followed by a green candle). Exact trigger not stated on screen.
+- **Stop loss:** Long-position tool stop shown below the pullback low (red box); no numeric rule.
+- **Target:** Next horizontal level above (top green line); no RR stated.
+- **Filters:** Whiteboard marks 1st/2nd/3rd red candles, suggesting earlier pullbacks in a rally are preferred; not explicit.
+- **Testable:** True — Proxy (assumption from drawings): rally = N consecutive/majority green 1m candles with net gain > k*ATR; then 1-3 red candles; enter long when a green candle closes above the last red candle's high; stop below pullback low; target prior swing high or fixed R. Count of the pullback (1st vs 3rd) as a filter.
+- **Claimed:** None
+- **Source:** [How to Enter a Trend Using Candle Psychology](https://www.youtube.com/watch?v=BBQixPfzoeQ) [00:10]-[07:20]
+
 ## Previous Low Liquidity (1)
 ### Buy NIFTY call after index sweeps prior low and reclaims it
 - **Style / TF:** intraday · 1m
@@ -4246,6 +4549,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — On 5m bars: detect impulse when a green candle range >= k*ATR(20) (or N-bar gain > ~20%) with volume >= m*avg volume; level = open (or low) of the impulse candle; after at least X bars, buy when low <= level*(1+tol) and close > level; SL/target must be chosen by tester (not given).
 - **Claimed:** None
 - **Source:** [PPT Strategy Explained 🤫](https://www.youtube.com/watch?v=EhjLJfAkRaQ) [00:15]-[01:51]
+
+## Key Level (1)
+### Buy at key horizontal support with re-entry (XAUUSD 1m)
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** horizontal support/resistance, key level, support reaction, re-entry, point of view (bias), retail vs operator
+- **Setup:** A key horizontal support level is identified (yellow line, about 4,840 on XAUUSD); text on chart says if there is no war-related big news this level should hold.
+- **Entry:** Long-position tool placed after price reacts from a shorter-term support/higher low; a second 'REENTRY' long drawn after a pullback. Exact trigger not stated on screen.
+- **Stop loss:** Stop placed just below the local support line (one example stop about 4.9 points, another about 3.8 points).
+- **Target:** Targets above, risk-reward shown about 2.87 on one trade and 1 on another.
+- **Filters:** No major war-related news (on-screen note).
+- **Testable:** False — Key level is discretionary and the trigger is not stated; a rough proxy would be long on 1m when price touches a prior swing-low support and closes back above, stop below the low, target 2-3R, but this is not stated as a rule.
+- **Claimed:** None
+- **Source:** [POV & Chart Reading | Learn How to Read Charts Like a Pro 🎯 #trading](https://www.youtube.com/watch?v=fJTElCywQ78) [02:29]-[10:49]
 
 ## Horizontal Support/Resistance (1)
 ### Return to old breakout-base / swing level reaction (visual only)
@@ -4395,24 +4711,24 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Style / TF:** intraday · 
 - **Indicators / concepts:** liquidity above prior high, range high as target, higher-low support
 - **Setup:** After a sharp sell-off and V-recovery, price consolidates above a higher-low level (middle blue line) and below the prior range high (top blue line).
-- **Entry:** Long near current price inside the consolidation, just above the middle level (position tool placed there; exact trigger not shown).
+- **Entry:** Long near current price inside the consolidation, just above the middle level (position tool placed there; no explicit trigger stated in audio).
 - **Stop loss:** First shown below the lower swing-low line (stop 2.66%, RR 1.47); then moved to just below the middle higher-low line (stop 0.94%, RR 4.33-5.25).
 - **Target:** Top blue line (prior high), about 3.9-4.9% away; final shown RR 5.25.
-- **Filters:** None visible.
-- **Testable:** True — level_top = prior swing high before sell-off; level_mid = most recent higher low after recovery; if close between level_mid and level_top: buy; stop = level_mid - small buffer; target = level_top. Entry trigger is inferred from tool placement only.
+- **Filters:** Audio: choose between the long and the short by judging which trade will give the bigger momentum move (not quantified).
+- **Testable:** True — level_top = prior swing high before sell-off; level_mid = most recent higher low after recovery; if close between level_mid and level_top: buy; stop = level_mid - small buffer; target = level_top. Entry trigger inferred from tool placement only; the 'more momentum' choice is discretionary.
 - **Claimed:** Position tool shows RR 1.47 -> 2.6 -> 4.33 -> 5.25 as stop is tightened (planning numbers, not results).
 - **Source:** [How Liquidity Work](https://www.youtube.com/watch?v=xrHo8EIXwyE&t=46s) [00:46]
 
 ## Liquidity Sweep Above High (1)
 ### Short at prior high after liquidity grab, target opposite swing low
 - **Style / TF:** intraday · 
-- **Indicators / concepts:** liquidity sweep above high, reversal from range high, target opposite liquidity
-- **Setup:** Price expected to rally into the top blue line (prior high), take the liquidity above it, then reverse; sketched at [00:17]-[00:19] and [00:41].
+- **Indicators / concepts:** liquidity sweep above high, reversal from range high, target opposite liquidity, multiple targets
+- **Setup:** Price expected to rally into the top blue line (prior high), take the liquidity above it, then reverse; sketched at [00:17]-[00:25] and [00:41].
 - **Entry:** Short at the top blue line (prior high).
 - **Stop loss:** Just above the top line: 0.000006 (0.45%).
-- **Target:** Lower blue line (swing low of the sell-off): 0.000094 (6.98%). Shown RR 15.67; intermediate targets at 2.30% (RR 1-5.17), 3.56% (RR 8) and 4.90% (RR 11) shown while dragging.
-- **Filters:** None visible.
-- **Testable:** True — level_top = prior swing high; level_low = swing low of the prior sell-off; when high > level_top and close < level_top (sweep and rejection) -> short; stop = level_top * 1.0045; target = level_low. Sweep/rejection condition is inferred from the sketch, not stated.
+- **Target:** Speaker asks where the first and second targets can be placed while dragging the box: 2.30% (RR 1-5.17), 3.56% (RR 8, near the middle line), 4.90% (RR 11), final 6.98% at the lower blue line (sell-off swing low), RR 15.67.
+- **Filters:** Audio: take the side (buy-side or sell-side) expected to give the bigger momentum move.
+- **Testable:** True — level_top = prior swing high; level_mid = higher low; level_low = swing low of the prior sell-off; when high > level_top and close < level_top (sweep and rejection) -> short; stop = level_top * 1.0045; T1 = level_mid, T2 = level_low. Sweep/rejection condition is inferred from the sketch, not stated.
 - **Claimed:** Position tool shows RR 15.67 (planning number, not a result).
 - **Source:** [How Liquidity Work](https://www.youtube.com/watch?v=xrHo8EIXwyE&t=53s) [00:53]
 
@@ -4441,19 +4757,6 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Not testable as shown: how the support line is chosen is not stated on screen.
 - **Claimed:** Position tool shows closed P&L 12.86 with risk/reward 11.8.
 - **Source:** [How to Mark Perfect Trading Levels | Buyer & Seller Psychology](https://www.youtube.com/watch?v=ZSJA-O12bOg) [00:20]-[00:40]
-
-## Range (1)
-### Range: sweep of range high then move to range low
-- **Style / TF:** swing · 1d
-- **Indicators / concepts:** range, liquidity above highs, liquidity below lows, sweep
-- **Setup:** Price forms a range between a marked high line and low line after a rally (BTC daily, Apr 2026).
-- **Entry:** Not shown; only a hand-drawn path is sketched.
-- **Stop loss:** Not shown.
-- **Target:** Sketch moves from above the range high down to the range low line.
-- **Filters:** None visible.
-- **Testable:** False — No entry or stop shown. Could be studied as: after price trades above a range high and closes back inside, measure probability of reaching the range low.
-- **Claimed:** None
-- **Source:** [The Simplest Way To Learn Liquidity😮](https://www.youtube.com/watch?v=Zwn-sQh2HlQ&t=29s) [00:29]
 
 ## Candle Grouping (1)
 ### Small-candle base after sharp drop (visual)
@@ -4961,6 +5264,19 @@ Extracted from 490 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — Detect falling trendline from last 2 swing highs and rising trendline from last 2 swing lows; when price touches falling line and closes below rising line -> short; stop = bounce high (+buffer); target = entry - 7.4*risk; after price breaks next support level, move stop to entry - k*risk. Trendline pivots and k not specified.
 - **Claimed:** Title claims 'small risk & big reward'; open short P&L rises from ~+400 to ~+4,108 during the clip; target not hit on screen.
 - **Source:** [Small risk big reward 🔥🔥](https://www.youtube.com/watch?v=rJfeQZ-_buA) [00:00]-[01:00]
+
+## Ema Crossover (1)
+### 9/15 EMA crossover scalp (5m NIFTY)
+- **Style / TF:** scalping · 5m
+- **Indicators / concepts:** EMA 9 (close), EMA 15 (close), EMA crossover, crossover angle ~30 degrees, swing-based stop, 1:2 risk-reward
+- **Setup:** 9 EMA crosses the 15 EMA and both start sloping in the trade direction; diagram labels the separation angle as ~30 degrees (drawn for both an upward and a downward cross). Replay longs taken with price above both EMAs after a turn up; shorts with price below both EMAs after a turn down.
+- **Entry:** Visually: enter after a candle closes beyond both EMAs once the 9 EMA has crossed the 15 EMA (long above / short below). Exact trigger wording not available without audio.
+- **Stop loss:** Diagram places SL beyond the prior swing (wavy line labelled SL). Replay examples: stops of 22.40 pts (May 19 '23 long), 11.35 pts (Jun 2 '23 longs), 11.85 pts (Jun 9 '23 shorts).
+- **Target:** About 2R: May 19 long target 45 pts (RR 2.01); Jun 2 long target 21.85 pts (RR 1.93); Jun 9 short target 23.20 pts (RR 1.96); one Jun 9 short closed at 20.55 pts (RR 1.73).
+- **Filters:** Crossover should be steep (~30 degree angle) rather than flat; trade via ITM or ATM options, not OTM.
+- **Testable:** True — On 5m OHLCV: ema9=EMA(close,9); ema15=EMA(close,15). Long when ema9 crosses above ema15 and close > max(ema9,ema15); SL = recent swing low (e.g. lowest low of last N bars); target = entry + 2*(entry-SL). Short mirror. Optional angle filter: slope of ema9 over k bars above threshold. Angle threshold and swing lookback are not specified on screen.
+- **Claimed:** None
+- **Source:** [Scalping Strategy || 9 and 15 EMA strategy || The Trade Room || ENGLISH SUBTITLE || #banknifty](https://www.youtube.com/watch?v=RMwUsnJB40c) [03:01]-[03:51] diagram; [09:24]-[15:07] replay trades
 
 ## Pin Bar (1)
 ### Pin bar at support / moving averages -> long to next zone

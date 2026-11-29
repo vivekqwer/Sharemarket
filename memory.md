@@ -67,6 +67,8 @@
 - Frames worker: ALL 2,053 Shorts, no daily cap (~1.5 MB each, ~3 GB total on mobile data).
   User then chose: keep 3 Shorts helpers (pause 8 s) + 1 long-video helper (video_long: --priority --tier 2,
   frame every 10 s at 480p, 30 s pause, ~20-60 MB per video). Long videos still lack audio (captions blocked).
+- Caveat: make_rounds.py marks videos as claimed when it writes round files. If a session stops before launching
+  helpers, those rounds (e.g. 92-94 on 2026-11-29) must be launched manually — the monitor won't flag them again.
 - Caption fetcher order: long videos first (Shorts are covered by frames + Whisper), then Shorts.
 - Learning loop in session: Monitor polls interpret_queue every 5 min; at >= 24 frames-only Shorts, launch a round.
 - Long videos (1,469, ~880 h) need captions; blocked on this shared Airtel IP. Free fix: run the PC on any other
