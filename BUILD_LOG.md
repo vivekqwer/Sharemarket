@@ -86,6 +86,22 @@
 **Pending (user order: knowledge first, dashboard after)**
 - Keep learning batches as audio arrives; Picks/Research/Track-record UI pages; ROADMAP.md + Dockerfile; gate backtest re-run.
 
+## 2026-11-29 — Phase 5: Zero-cost learning at scale
+**Done**
+- Paid Claude API built then disabled at the user's request (key removed, cap $0, $0 spent). `learning/auto_learn.py`
+  (Batch API, budget cap) kept for the future.
+- Free path: helper agents inside the Claude Code session (user's plan, no extra $). Shorts whose audio is blocked are
+  learned from frames now (`method: frames only (audio pending)`, `audio_pending: true`) and re-learned when audio arrives.
+- `interpret_queue.py` writes `visual_only.json`; rounds of 6 videos per agent in `data/knowledge/rounds/`.
+- Round 1-2: 18 agents, 107 Shorts. Round 3: 13 Shorts (running).
+- Knowledge now: 155 videos learned (boomingbulls 62, gautammjhaa 32, learner_gautammm 30, thetraderoomsss 30),
+  216 rules (154 testable). Usefulness: 52 videos >= 3, 48 videos with no real content (promo/face-cam).
+
+**Findings**
+- Local Whisper at below-normal priority is starved by the user's other projects (CPU 100%): ~0 Shorts/hour.
+- Startup task returns result 15 when restarted right after `--stop`; at a fresh logon it starts fine. Manual start:
+  `Start-Process .venv\Scripts\pythonw.exe workers\supervisor.py -WindowStyle Hidden`.
+
 **Run**: `cd frontend; npm run build` then `.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --port 8000` → http://localhost:8000
 
 **Pending / known gaps**

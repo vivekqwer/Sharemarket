@@ -43,7 +43,7 @@ def frames_ok() -> set:
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     learned, frames = learned_ids(), frames_ok()
-    ready, summary = [], {}
+    ready, summary, visual_only = [], {}, []
     for vf in sorted(YT.glob("*/videos.json")):
         ch = vf.parent.name
         s = summary.setdefault(ch, {"videos": 0, "learned": 0, "ready": 0, "waiting_audio": 0, "waiting_frames": 0})
@@ -60,6 +60,11 @@ def main():
             has_frames = vid in frames
             if not has_audio:
                 s["waiting_audio"] += 1
+                if short and has_frames:     # audio blocked: learn from the picture now, upgrade when audio arrives
+                    visual_only.append({"channel": ch, "id": vid, "title": v.get("title"), "short": True,
+                                        "strategy_title": bool(v.get("title") and STRATEGY_KW.search(v["title"])),
+                                        "duration": v.get("duration"), "captions": None, "speech": None,
+                                        "frames_dir": str(VDIR / vid)})
                 continue
             if short and not has_frames:
                 s["waiting_frames"] += 1
@@ -72,6 +77,9 @@ def main():
                           "frames_dir": str(VDIR / vid) if has_frames else None})
     ready.sort(key=lambda r: (not r["strategy_title"], r["short"], -(r["duration"] or 0)))
     (K / "ready.json").write_text(json.dumps(ready, ensure_ascii=False, indent=1), encoding="utf-8")
+    visual_only.sort(key=lambda r: (not r["strategy_title"], r["channel"]))
+    (K / "visual_only.json").write_text(json.dumps(visual_only, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Shorts learnable from frames only (audio pending): {len(visual_only)}")
     for ch, s in summary.items():
         print(f"{ch:18s} {s}")
     print(f"ready to learn now: {len(ready)}")

@@ -59,6 +59,9 @@
   learning/auto_learn.py stays in code but skips without a key. Never re-enable without the user's explicit OK.
 - Free path: learn ready videos with helper agents inside a Claude Code session (uses the user's plan, no extra $).
   Audio for Shorts comes from local Whisper (learning/audio_shorts.py, supervisor service).
+- Workflow per round: `python learning/interpret_queue.py` -> split visual_only.json / ready.json into
+  data/knowledge/rounds/round_NN.json (6 per agent) -> helper agents follow SCHEMA.md -> `python learning/merge.py`.
+- User says: use as many tokens as needed, but no extra money.
 
 ## Status
 - Phase 1 data pipeline built (see BUILD_LOG.md, README.md). Data in D:\Sharemarket\data (gitignored).
