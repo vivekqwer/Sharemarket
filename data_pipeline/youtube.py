@@ -5,6 +5,7 @@ Resumable: already-fetched transcripts are skipped. Videos without captions are 
 """
 import json
 import random
+import re
 import sys
 import time
 
@@ -19,6 +20,8 @@ from config import YOUTUBE_DIR, YOUTUBE_CHANNELS, get_logger
 log = get_logger("youtube")
 LANGS = ["hi", "en", "en-IN", "hi-IN"]
 TABS = ["videos", "streams", "shorts"]
+COOLDOWN_MIN = 30
+MAX_COOLDOWNS = 6
 
 
 def list_videos(channel_url: str) -> list[dict]:
@@ -49,6 +52,7 @@ def fetch_transcripts(channel_dir, videos: list[dict]) -> dict:
     api = YouTubeTranscriptApi()
     stats = {"fetched": 0, "skipped": 0, "none": 0, "error": 0}
     consecutive_errors = 0
+    cooldowns = 0
 
     for i, v in enumerate(videos):
         vid = v["id"]
@@ -76,31 +80,58 @@ def fetch_transcripts(channel_dir, videos: list[dict]) -> dict:
             stats["error"] += 1
             consecutive_errors += 1
             log.warning("%s: %s", vid, str(e)[:200])
-            if consecutive_errors >= 5:
-                log.error("5 consecutive errors (likely IP rate-limit). Stopping; rerun later to resume.")
-                break
-            time.sleep(30)
+            if consecutive_errors >= 3:
+                cooldowns += 1
+                if cooldowns > MAX_COOLDOWNS:
+                    log.error("Still blocked after %d cooldowns. Stopping; rerun later to resume.", MAX_COOLDOWNS)
+                    break
+                log.warning("Likely IP block. Cooldown %d/%d for %d min.", cooldowns, MAX_COOLDOWNS, COOLDOWN_MIN)
+                time.sleep(COOLDOWN_MIN * 60)
+                consecutive_errors = 0
+            else:
+                time.sleep(30)
         if i % 25 == 0:
             missing_file.write_text(json.dumps(missing))
             log.info("%s: %d/%d %s", channel_dir.name, i + 1, len(videos), stats)
-        time.sleep(random.uniform(1.5, 3.5))
+        time.sleep(random.uniform(8, 15))
 
     missing_file.write_text(json.dumps(missing))
     return stats
 
 
-def run(list_only: bool = False):
+STRATEGY_KW = re.compile(
+    r"strateg|setup|indicator|price action|candle|pattern|support|resistance|breakout|option|scalp|"
+    r"intraday|swing|trend|rsi|macd|ema|vwap|fibonacci|smc|order block|liquidity|chart|technical|"
+    r"risk|stop ?loss|psycholog|backtest", re.I)
+
+
+def priority(v: dict) -> tuple:
+    """Strategy-titled long videos first, then other long videos/streams, shorts last."""
+    strat = bool(v.get("title") and STRATEGY_KW.search(v["title"]))
+    return (v.get("tab") == "shorts", not strat, -(v.get("duration") or 0))
+
+
+def run(list_only: bool = False, relist: bool = False):
+    channels = []
     for url in YOUTUBE_CHANNELS:
         name = url.rstrip("/").split("@")[-1]
         cdir = YOUTUBE_DIR / name
         cdir.mkdir(exist_ok=True)
-        videos = list_videos(url)
-        (cdir / "videos.json").write_text(json.dumps(videos, ensure_ascii=False, indent=1), encoding="utf-8")
-        log.info("%s: %d videos listed", name, len(videos))
-        if not list_only:
-            stats = fetch_transcripts(cdir, videos)
-            log.info("%s transcripts: %s", name, stats)
+        vfile = cdir / "videos.json"
+        if relist or not vfile.exists():
+            videos = list_videos(url)
+            vfile.write_text(json.dumps(videos, ensure_ascii=False, indent=1), encoding="utf-8")
+        else:
+            videos = json.loads(vfile.read_text(encoding="utf-8"))
+        log.info("%s: %d videos", name, len(videos))
+        channels.append((cdir, sorted(videos, key=priority)))
+    if list_only:
+        return
+    # Small channels first so they complete; big channel after.
+    for cdir, videos in sorted(channels, key=lambda c: len(c[1])):
+        stats = fetch_transcripts(cdir, videos)
+        log.info("%s transcripts: %s", cdir.name, stats)
 
 
 if __name__ == "__main__":
-    run(list_only="--list-only" in sys.argv)
+    run(list_only="--list-only" in sys.argv, relist="--relist" in sys.argv)

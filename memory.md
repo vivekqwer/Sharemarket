@@ -27,6 +27,15 @@
 - YouTube channels: @boomingbulls, @learner_gautammm, @thetraderoomsss (in data_pipeline/config.py)
 - Decision: paid APIs later; first acquire all free data.
 
+## Admin
+- Admin email set in D:\Sharemarket\.env (ADMIN_EMAILS, gitignored). First-user-admin rule removed.
+
+## YouTube learning (FAQ)
+- 3275 videos, ~871 h. ~675 strategy-titled. No GPU → local Whisper not practical.
+- Transcript API IP-blocks fast; fetcher uses cooldowns. Plan in LEARNING_PLAN.md.
+- User wants thorough learning from all videos and improvements applied to the system.
+
 ## Status
 - Phase 1 data pipeline built (see BUILD_LOG.md, README.md). Data in D:\Sharemarket\data (gitignored).
-- Next: strategy extraction from transcripts, backtests, dashboard.
+- Phase 2 dashboard MVP built (backend/, frontend/). Run steps in BUILD_LOG.md.
+- Next: transcript knowledge extraction → backtest → strategy signals; scheduler; payments.

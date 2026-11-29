@@ -5,3 +5,6 @@ data/
 logs/
 .env
 *.env
+node_modules/
+frontend/dist/
+.claude/settings.local.json
