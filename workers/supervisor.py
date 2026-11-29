@@ -93,6 +93,14 @@ def job_ledger():
     return str(ledger.resolve_open())
 
 
+def job_auto_learn():
+    """Claude API video understanding (Batch API, hard budget cap in data/knowledge/api_state.json)."""
+    r = subprocess.run([PY, "-W", "ignore", str(ROOT / "learning" / "auto_learn.py")], capture_output=True, text=True,
+                       timeout=3600, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    lines = [l for l in (r.stdout or "").splitlines() if l.strip()]
+    return lines[-1][:250] if lines else f"exit {r.returncode}"
+
+
 def job_backtests():
     """Weekly: refresh backtests so newly learned strategies are enabled/disabled by evidence."""
     codes = []
@@ -107,6 +115,7 @@ def job_backtests():
 JOBS = [
     ("news_feed", 20 * 60, job_news_feed, False, 5),
     ("ledger_resolve", 60 * 60, job_ledger, False, 30),
+    ("auto_learn", 30 * 60, job_auto_learn, False, 120),
     ("prices_daily", 12 * 3600, job_prices_daily, True, 60),
     ("signals", 12 * 3600, job_signals, True, 3 * 3600 // 4),          # after prices_daily
     ("research_batch", 6 * 3600, job_research, True, 90 * 60),
@@ -126,6 +135,9 @@ SERVICES = [
     ("video_frames", [PY, "-W", "ignore", str(ROOT / "learning" / "video_pipeline.py"), "--priority", "--tier", "1",
                       "--no-audio", "--limit", VIDEOS_PER_DAY], "video_worker.log",
      str(ROOT / "learning" / "video_pipeline.py"), 24),
+    # local Whisper for priority Shorts whose captions are blocked (tiny audio downloads)
+    ("shorts_audio", [PY, "-W", "ignore", str(ROOT / "learning" / "audio_shorts.py")], "audio_worker.log",
+     str(ROOT / "learning" / "audio_shorts.py"), 6),
 ]
 
 
@@ -207,7 +219,8 @@ def ensure_services(children: dict) -> None:
             s["restarts"] = s.get("restarts", 0) + 1
             s["backoff_until"] = time.time() + 120          # crash: no restart loop faster than every 2 min
         out = open(LOGS / logname, "a", encoding="utf-8")
-        flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+        # below-normal CPU priority: the user's other projects on this PC keep precedence
+        flags = (subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS) if os.name == "nt" else 0
         children[name] = subprocess.Popen(argv, cwd=str(ROOT), stdout=out, stderr=subprocess.STDOUT, creationflags=flags,
                                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         s.update(running=True, pid=children[name].pid, started=datetime.now(timezone.utc).isoformat())
@@ -240,6 +253,10 @@ def main():
     if not single_instance():
         print("supervisor already running")
         return
+    try:   # scheduled jobs (prices, research...) also run at below-normal priority
+        psutil.Process().nice(psutil.BELOW_NORMAL_PRIORITY_CLASS if os.name == "nt" else 10)
+    except Exception:
+        pass
     log(f"supervisor up pid={os.getpid()} helpers={HELPERS} heavy={HEAVY_SLOTS}")
     now = time.time()
     for name, interval, fn, heavy, delay in JOBS:
