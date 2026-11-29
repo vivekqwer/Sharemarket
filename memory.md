@@ -54,6 +54,12 @@
 - User order (2026-11-29): learn ALL videos first, then build dashboard. Picks/Research UI pages deferred.
 - Research engine in research/ (gated verdicts + ledger). Conviction ≠ probability; accuracy judged by ledger.
 
+## Video understanding cost (FAQ)
+- User does NOT want to spend money on the Claude API (2026-11-29). Key removed from .env, api_state cap = $0, $0 spent.
+  learning/auto_learn.py stays in code but skips without a key. Never re-enable without the user's explicit OK.
+- Free path: learn ready videos with helper agents inside a Claude Code session (uses the user's plan, no extra $).
+  Audio for Shorts comes from local Whisper (learning/audio_shorts.py, supervisor service).
+
 ## Status
 - Phase 1 data pipeline built (see BUILD_LOG.md, README.md). Data in D:\Sharemarket\data (gitignored).
 - Phase 2 dashboard MVP built (backend/, frontend/). Run steps in BUILD_LOG.md.
