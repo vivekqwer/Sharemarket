@@ -590,6 +590,32 @@
   "usefulness": 3
  },
  {
+  "name": "Failed breakout above resistance zone, short on return below (swing)",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [
+   "curved average line under the zone (unlabelled)"
+  ],
+  "concepts": [
+   "resistance / supply zone",
+   "false breakout wick",
+   "rejection",
+   "multiple targets"
+  ],
+  "setup": "Price trends up into a horizontal shaded zone and ranges along it; then one push spikes above the zone leaving long upper wicks (circled on chart).",
+  "entry": "Short once price falls back below the zone and down to the curved line beneath it (NIFTY signal: entry 25688).",
+  "stop_loss": "Above the zone / above the spike (NIFTY signal: SL 25795.60, about 108 points above entry).",
+  "target": "Three fixed targets below (NIFTY signal: T1 25536, T2 25439, T3 25306; roughly 1.4R, 2.3R and 3.5R from the shown levels).",
+  "filters": "None visible; signals are labelled 'Swing'.",
+  "testable": false,
+  "code_hint": "Not directly testable: the zone is hand-drawn and the line under it is unlabelled; entry trigger is inferred from the chart, not stated.",
+  "claimed_performance": "Positions screen shows NIFTY MAR FUT short (qty -4030, avg 25,844.96) at +11,34,315 and total P&L +14,24,689.15; chart frames show price reaching the targets.",
+  "timestamp": "[00:13-00:48]",
+  "source": "boomingbulls__6EaGJoDm26c",
+  "source_title": "Best technical setup for Indian Market🚀 #trading #nifty",
+  "usefulness": 3
+ },
+ {
   "name": "Fade news-driven breakout at extreme top: engulf the bullish engulfing",
   "style": "intraday",
   "timeframes": [
@@ -2888,15 +2914,15 @@
    "weekly change",
    "crowded positioning"
   ],
-  "setup": "Large speculators' longs rising and shorts falling over consecutive weeks (example W1-W6) on a currency = increasing bullish bias for that currency; mirror implied for bearish but not shown.",
-  "entry": "Not an entry signal ('Entry signal nahi', 'entry ke liye nahi'); use price action for entry, COT for bigger picture. No trigger shown.",
-  "stop_loss": "Not shown.",
-  "target": "Not shown.",
-  "filters": "Analyse three together: net positioning, weekly change, price action. Extreme one-sided positioning (example 88% long / 12% short, 'heavily positioned') is a warning of possible reversal.",
+  "setup": "Large speculators' long positions rising continuously and short positions falling (weekly bars W1-W6 on screen) on a currency = increasing bullish positioning for that currency (spoken: 'can be' a signal). Bearish mirror not stated.",
+  "entry": "Not an entry signal (screen: 'COT Report real-time Entry Signal Nahi', 'entry ke liye nahi' -> 'Bigger Picture'). No entry trigger given.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "Spoken: do not look only at long/short numbers; analyse net positioning, the change over previous weeks, and price action together. If most big traders are already heavily positioned in one direction, price need not continue and an opposite move can occur (screen example: 88% long / 12% short, 'heavily positioned').",
   "testable": false,
-  "code_hint": "Needs weekly CFTC COT data (non-commercial long/short) aligned to Friday release with Tuesday data date; not derivable from OHLCV. Could be tested as a bias filter if COT data is added: netSpec rising N weeks -> long-only bias; netSpec share > ~85% -> crowded flag.",
+  "code_hint": "Needs weekly CFTC COT data (non-commercial long/short) aligned to Friday release with Tuesday data date; not derivable from OHLCV. Could be tested as a bias filter if COT data is added: netSpec rising N weeks -> long-only bias; netSpec share above a crowded threshold -> crowded flag.",
   "claimed_performance": "None; screen says 'a signal - not a guarantee'.",
-  "timestamp": "[00:27]",
+  "timestamp": "[00:22]-[00:52]",
   "source": "boomingbulls__nMtuWBHI1I8",
   "source_title": "COT Report Explained 🔥 How to Track Big Traders in Forex Market | Smart Money Strategy",
   "usefulness": 2
@@ -3524,6 +3550,33 @@
   "source": "boomingbulls__TiAKZTYq0dY",
   "source_title": "The Traders Battle || Episode 2 || Booming Bulls",
   "usefulness": 1
+ },
+ {
+  "name": "Gold long on pullback inside range above shaded zone (visual only)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [
+   "rising average line inside shaded zone (unlabelled, possibly anchored VWAP)",
+   "volume"
+  ],
+  "concepts": [
+   "demand zone",
+   "consolidation",
+   "pullback entry",
+   "risk-reward box"
+  ],
+  "setup": "Sharp impulsive up-move, then price ranges sideways just above a shaded purple zone drawn from the impulse base; a rising average line runs inside the zone.",
+  "entry": "Long after a pullback candle to the lower part of the range, entry near a horizontal line at the range low (exact trigger not stated on screen).",
+  "stop_loss": "Small stop just below the entry (red box), roughly 2.7 points on the position tool.",
+  "target": "Near or above the prior swing high of the range; position tool shows risk/reward about 5.3.",
+  "filters": "None visible.",
+  "testable": false,
+  "code_hint": "Not testable: zone construction, the line inside the zone and the entry trigger are not explained without audio.",
+  "claimed_performance": "On-screen caption 'TARGET HIT'; session total '$14,000 BOOKED LIVE ON YOUTUBE' across three trades (one loss).",
+  "timestamp": "[00:06-00:41]",
+  "source": "boomingbulls__ToJVKysy3yQ",
+  "source_title": "New trading era begins 🚀 New tested strategies worked. Stay tuned 📈 Join our YouTube live!",
+  "usefulness": 2
  },
  {
   "name": "Long after liquidity sweep of prior-session Value Area Low, target Value Area High",

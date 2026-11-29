@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 245 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 255 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (23)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
@@ -1713,6 +1713,31 @@ Extracted from 245 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [The Traders Battle || Episode 2 || Booming Bulls](https://www.youtube.com/watch?v=TiAKZTYq0dY&t=1348s) [22:28]
 
+## Demand Zone (2)
+### Reliance swing: sweep of recent level instead of waiting for deeper zone
+- **Style / TF:** swing · 1w, 1d, 1h
+- **Indicators / concepts:** demand zone, liquidity sweep, stop hunt, opening range
+- **Setup:** Weekly/daily zone marked from the wick low to the body of a candle where price previously gapped down and rallied explosively. Price did not reach the zone; instead swept a recent level, hunting long stop losses, then turned up. 'Present price action matters more than past.'
+- **Entry:** Entered on 14 October on the hourly chart after price closed above the opening range near the sweep.
+- **Stop loss:** Below the entry candle.
+- **Target:** Initial target hit; larger target planned (not stated).
+- **Filters:** None
+- **Testable:** False — Zone and levels visual only; approx: daily low < recent swing low then hourly close > opening range high -> long, SL below candle.
+- **Claimed:** Telegram followers in profit 'around 2-3.6%' or '32.6%' (captions unclear); Rs 1.4 lakh open profit.
+- **Source:** [Should You Invest in the Stock Market Right Now? || ₹1 Cr Free Brokerage](https://www.youtube.com/watch?v=kbYrqnsQK2E&t=241s) [04:01]
+
+### Gold long on pullback inside range above shaded zone (visual only)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** rising average line inside shaded zone (unlabelled, possibly anchored VWAP), volume, demand zone, consolidation, pullback entry, risk-reward box
+- **Setup:** Sharp impulsive up-move, then price ranges sideways just above a shaded purple zone drawn from the impulse base; a rising average line runs inside the zone.
+- **Entry:** Long after a pullback candle to the lower part of the range, entry near a horizontal line at the range low (exact trigger not stated on screen).
+- **Stop loss:** Small stop just below the entry (red box), roughly 2.7 points on the position tool.
+- **Target:** Near or above the prior swing high of the range; position tool shows risk/reward about 5.3.
+- **Filters:** None visible.
+- **Testable:** False — Not testable: zone construction, the line inside the zone and the entry trigger are not explained without audio.
+- **Claimed:** On-screen caption 'TARGET HIT'; session total '$14,000 BOOKED LIVE ON YOUTUBE' across three trades (one loss).
+- **Source:** [New trading era begins 🚀 New tested strategies worked. Stay tuned 📈 Join our YouTube live!](https://www.youtube.com/watch?v=ToJVKysy3yQ) [00:06-00:41]
+
 ## Pullback (2)
 ### NIFTY 5m pullback to 50/200 EMA after super-bullish candle
 - **Style / TF:** intraday · 15m, 5m
@@ -2107,6 +2132,19 @@ Extracted from 245 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** On-screen '$10000' caption near 'Breakout pe' at 00:01-00:03; meaning unclear without audio.
 - **Source:** [Most beginners chase breakouts.](https://www.youtube.com/watch?v=5PSm_dRKEBs) [00:51]-[01:18]
 
+## Resistance / Supply Zone (1)
+### Failed breakout above resistance zone, short on return below (swing)
+- **Style / TF:** swing · 
+- **Indicators / concepts:** curved average line under the zone (unlabelled), resistance / supply zone, false breakout wick, rejection, multiple targets
+- **Setup:** Price trends up into a horizontal shaded zone and ranges along it; then one push spikes above the zone leaving long upper wicks (circled on chart).
+- **Entry:** Short once price falls back below the zone and down to the curved line beneath it (NIFTY signal: entry 25688).
+- **Stop loss:** Above the zone / above the spike (NIFTY signal: SL 25795.60, about 108 points above entry).
+- **Target:** Three fixed targets below (NIFTY signal: T1 25536, T2 25439, T3 25306; roughly 1.4R, 2.3R and 3.5R from the shown levels).
+- **Filters:** None visible; signals are labelled 'Swing'.
+- **Testable:** False — Not directly testable: the zone is hand-drawn and the line under it is unlabelled; entry trigger is inferred from the chart, not stated.
+- **Claimed:** Positions screen shows NIFTY MAR FUT short (qty -4030, avg 25,844.96) at +11,34,315 and total P&L +14,24,689.15; chart frames show price reaching the targets.
+- **Source:** [Best technical setup for Indian Market🚀 #trading #nifty](https://www.youtube.com/watch?v=6EaGJoDm26c) [00:13-00:48]
+
 ## Trend Line Third Touch (1)
 ### Trend line 3rd touch + proven HTF FVG, LTF low-break short
 - **Style / TF:** intraday · 1h, 15m, 5m
@@ -2380,19 +2418,6 @@ Extracted from 245 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Over 2% move, Rs 1.42 lakh open profit.
 - **Source:** [Gold Trading Analysis for this week || Trade Logic Series](https://www.youtube.com/watch?v=kbrLS_6TmQA&t=610s) [10:10]
 
-## Demand Zone (1)
-### Reliance swing: sweep of recent level instead of waiting for deeper zone
-- **Style / TF:** swing · 1w, 1d, 1h
-- **Indicators / concepts:** demand zone, liquidity sweep, stop hunt, opening range
-- **Setup:** Weekly/daily zone marked from the wick low to the body of a candle where price previously gapped down and rallied explosively. Price did not reach the zone; instead swept a recent level, hunting long stop losses, then turned up. 'Present price action matters more than past.'
-- **Entry:** Entered on 14 October on the hourly chart after price closed above the opening range near the sweep.
-- **Stop loss:** Below the entry candle.
-- **Target:** Initial target hit; larger target planned (not stated).
-- **Filters:** None
-- **Testable:** False — Zone and levels visual only; approx: daily low < recent swing low then hourly close > opening range high -> long, SL below candle.
-- **Claimed:** Telegram followers in profit 'around 2-3.6%' or '32.6%' (captions unclear); Rs 1.4 lakh open profit.
-- **Source:** [Should You Invest in the Stock Market Right Now? || ₹1 Cr Free Brokerage](https://www.youtube.com/watch?v=kbYrqnsQK2E&t=241s) [04:01]
-
 ## Previous Day Low (1)
 ### NIFTY failed-first-breakout, buy the pullback (previous day low context)
 - **Style / TF:** intraday · 5m
@@ -2527,14 +2552,14 @@ Extracted from 245 transcripts. Claims are hypotheses until backtested (see `kno
 ### COT speculator positioning as directional bias
 - **Style / TF:** positional · 1w
 - **Indicators / concepts:** COT report (CFTC) large speculator long/short contracts, smart money positioning, net positioning, weekly change, crowded positioning
-- **Setup:** Large speculators' longs rising and shorts falling over consecutive weeks (example W1-W6) on a currency = increasing bullish bias for that currency; mirror implied for bearish but not shown.
-- **Entry:** Not an entry signal ('Entry signal nahi', 'entry ke liye nahi'); use price action for entry, COT for bigger picture. No trigger shown.
-- **Stop loss:** Not shown.
-- **Target:** Not shown.
-- **Filters:** Analyse three together: net positioning, weekly change, price action. Extreme one-sided positioning (example 88% long / 12% short, 'heavily positioned') is a warning of possible reversal.
-- **Testable:** False — Needs weekly CFTC COT data (non-commercial long/short) aligned to Friday release with Tuesday data date; not derivable from OHLCV. Could be tested as a bias filter if COT data is added: netSpec rising N weeks -> long-only bias; netSpec share > ~85% -> crowded flag.
+- **Setup:** Large speculators' long positions rising continuously and short positions falling (weekly bars W1-W6 on screen) on a currency = increasing bullish positioning for that currency (spoken: 'can be' a signal). Bearish mirror not stated.
+- **Entry:** Not an entry signal (screen: 'COT Report real-time Entry Signal Nahi', 'entry ke liye nahi' -> 'Bigger Picture'). No entry trigger given.
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** Spoken: do not look only at long/short numbers; analyse net positioning, the change over previous weeks, and price action together. If most big traders are already heavily positioned in one direction, price need not continue and an opposite move can occur (screen example: 88% long / 12% short, 'heavily positioned').
+- **Testable:** False — Needs weekly CFTC COT data (non-commercial long/short) aligned to Friday release with Tuesday data date; not derivable from OHLCV. Could be tested as a bias filter if COT data is added: netSpec rising N weeks -> long-only bias; netSpec share above a crowded threshold -> crowded flag.
 - **Claimed:** None; screen says 'a signal - not a guarantee'.
-- **Source:** [COT Report Explained 🔥 How to Track Big Traders in Forex Market | Smart Money Strategy](https://www.youtube.com/watch?v=nMtuWBHI1I8&t=27s) [00:27]
+- **Source:** [COT Report Explained 🔥 How to Track Big Traders in Forex Market | Smart Money Strategy](https://www.youtube.com/watch?v=nMtuWBHI1I8) [00:22]-[00:52]
 
 ## Consolidation Range (1)
 ### Range breakout then buy (drawn Type II)
