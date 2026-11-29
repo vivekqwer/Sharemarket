@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 269 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 282 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (24)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
@@ -2352,15 +2352,15 @@ Extracted from 269 transcripts. Claims are hypotheses until backtested (see `kno
 ## Stop Hunt (1)
 ### Liquidity sweep of obvious previous high + reversal
 - **Style / TF:** intraday · 
-- **Indicators / concepts:** Volume, stop hunt, liquidity pool, liquidity sweep, previous high, reversal, false breakout, market structure
-- **Setup:** Uptrend that made an obvious previous high, followed by consolidation below it; short sellers' stop losses cluster just above that high (liquidity pool).
-- **Entry:** Not stated explicitly. Graphic shows price spiking above the previous high (labelled 'Sweep') and then a candle closing back below it, with a red down arrow labelled 'Reversal'. Implied: treat a quick return below the swept high as a reversal signal rather than buying the breakout.
-- **Stop loss:** Not shown.
-- **Target:** Not shown; the red arrow points down toward the consolidation range below the high.
-- **Filters:** Check context before acting: market structure (HH/HL), volume, session and news. Do not immediately buy a breakout of an obvious high.
-- **Testable:** True — prev_high = rolling swing high over N bars (pivot). Signal short when high[t] > prev_high and close[t] < prev_high (wick above, close back below) after the swing high has stood for >= k bars. Entry next open; stop/target must be chosen by tester (not given).
+- **Indicators / concepts:** Volume, stop hunt, liquidity pool, liquidity sweep, smart money, previous high, reversal, false breakout, market structure
+- **Setup:** Uptrend makes an obvious previous high, then price consolidates below it; short sellers' stop losses cluster just above that high (liquidity pool). Smart money needs this liquidity to enter or exit large positions.
+- **Entry:** Not stated explicitly. Spoken: price goes above the obvious high, stops trigger, buy orders activate and the market gets liquidity; if price then immediately comes back down, you may get a liquidity sweep + reversal. Graphic shows one candle wicking above the previous high ('Sweep') and closing back below it, with a red down arrow labelled 'Reversal'. Implied: treat a quick return below the swept high as a reversal signal rather than buying the breakout.
+- **Stop loss:** Not stated or shown.
+- **Target:** Not stated; the red arrow points down below the consolidation range under the high.
+- **Filters:** Check context before acting: market structure (HH/HL), volume, session and news. Do not take an immediate breakout entry on an obvious high without asking whether it is a real breakout or liquidity collection.
+- **Testable:** True — prev_high = confirmed swing high (pivot) that has stood for >= k bars with price consolidating below it. Signal short when high[t] > prev_high and close[t] < prev_high (wick above, close back below). Entry next open; stop/target must be chosen by tester (not given). Context filters (session/news) need extra data.
 - **Claimed:** None
-- **Source:** [Gold Stop Hunt Explained 🔥 | Liquidity Sweep & Smart Money Concepts](https://www.youtube.com/watch?v=BxWVG9qlG94&t=33s) [00:33]
+- **Source:** [Gold Stop Hunt Explained 🔥 | Liquidity Sweep & Smart Money Concepts](https://www.youtube.com/watch?v=BxWVG9qlG94) [00:24]-[00:37]
 
 ## Trap Trading (1)
 ### Failed breakout (trap) reversal at a zone
@@ -2674,6 +2674,19 @@ Extracted from 269 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [How to use Reversal Candle in Trading? #trading](https://www.youtube.com/watch?v=oDAbyG_ZKjU) [00:01-00:36]
 
+## Risk/Reward Ratio (1)
+### High risk-reward long on gold after level break
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** risk/reward ratio, horizontal level, tight stop
+- **Setup:** Visible only: XAUUSD chart where price has broken above a blue horizontal level after a prior swing.
+- **Entry:** Long at/near the blue horizontal level after the breakout candle (position-tool entry line); exact trigger not stated.
+- **Stop loss:** Small red stop zone just below the entry level (label 'Stop: 2.28 ...' partly readable).
+- **Target:** Large green target zone far above entry; the RR label is not readable but the target is many times the stop distance.
+- **Filters:** None visible.
+- **Testable:** False — Not codable as shown: level selection, timeframe, entry trigger and RR value are not readable/explained without audio.
+- **Claimed:** Broker panel shows open P/L of +3,917.32 USD on the gold position (single trade).
+- **Source:** [Low capital isn't the issue. High RRR and quality setups grow small accounts. #trading #gold](https://www.youtube.com/watch?v=OFp56xKfktQ) [00:19-00:40]
+
 ## Power Candle (1)
 ### Special candles: power candle and price-rejection (LPR/HPR) candle
 - **Style / TF:** intraday · 
@@ -2739,6 +2752,19 @@ Extracted from 269 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Said to have 'a good win rate' (no number).
 - **Source:** [How to Use VWAP for Intraday Trading? || Beginner's Guide](https://www.youtube.com/watch?v=T04vDiuAG4w) [01:00]-[03:02]
 
+## Consolidation Box (1)
+### Tight consolidation range breakout (swing, stock futures)
+- **Style / TF:** swing · 1d
+- **Indicators / concepts:** moving average (unlabelled curved line on chart), consolidation box, range breakout, futures rollover
+- **Setup:** Stock moves sideways in a narrow range for about 2 months (box drawn around highs and lows of the range). In the Hero MotoCorp example the range forms after a prior downtrend and a rally.
+- **Entry:** Buy when a strong candle breaks out above the top of the consolidation box (long position box starts at the breakout candle).
+- **Stop loss:** Below the consolidation box (red SL zone extends from entry to just under the range low).
+- **Target:** Two targets marked above (Target 1, Target 2); final target reached was a 12%+ move. Exact target calculation not shown.
+- **Filters:** Not shown. Position was held across expiry by rolling July futures to August futures.
+- **Testable:** True — Daily bars: range_high = max(high, 40), range_low = min(low, 40); require (range_high - range_low)/close < X% (tight range, threshold unknown). Entry long when close > range_high. SL = range_low. Exit at +12% or two fixed targets (target logic unknown). Tightness threshold, lookback length and target rule are assumptions.
+- **Claimed:** Hero MotoCorp: final target hit, 12%+ move; Telegram recap: deployed capital ~1,10,000, booked profit 87,960, ROI 77% in a single trade (futures leverage), had to roll over once.
+- **Source:** [Swing Trading](https://www.youtube.com/watch?v=t5hBnJHzrwQ) [00:00-00:43]
+
 ## Volume-Based Liquidity (1)
 ### Long after liquidity sweep of prior-session Value Area Low, target Value Area High
 - **Style / TF:** intraday · 5m
@@ -2752,6 +2778,19 @@ Extracted from 269 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Example trade marked 'target hit', caption '45 dollars'; one drawing shows Closed P&L 17.3 at R:R 2.19.
 - **Source:** [Day 42: Learn Volume Based Liquidity Simply ✅](https://www.youtube.com/watch?v=TvWTYw5nONI) [00:44]-[01:00]
 
+## Stop Loss Hunting (1)
+### Stop-loss hunt below range support, then reclaim (visual only)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** stop loss hunting, false breakdown, support reclaim, long lower wick candle
+- **Setup:** Price trades in a range between a horizontal high and a horizontal low; sells off down to the range low.
+- **Entry:** Not stated. Visual: price breaks below the range-low line for several candles, a candle marked with an arrow forms the low, then strong green candles close back above the broken range low.
+- **Stop loss:** Not stated (visual implies the swept low below support).
+- **Target:** Not stated.
+- **Filters:** None shown.
+- **Testable:** True — range_low = min(low, N bars) before breakdown; breakdown = close < range_low; signal = within K bars after breakdown, close crosses back above range_low; stop = lowest low since breakdown. Parameters N, K are not given in the video.
+- **Claimed:** None
+- **Source:** [Candlestick Patterns for Beginners📈 #trading](https://www.youtube.com/watch?v=u-hGa87NL8E) [00:15-00:38]
+
 ## Trend (1)
 ### Contestant swing entry: 4H close below 50 EMA (EURUSD short)
 - **Style / TF:** swing · 4h
@@ -2764,6 +2803,19 @@ Extracted from 269 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — on 4h: if close crosses below EMA50 and EMA50 sloping down -> short.
 - **Claimed:** None
 - **Source:** [The Traders Battle || Episode 1 || Booming Bulls](https://www.youtube.com/watch?v=vQ33R1JwjFs&t=245s) [04:05]
+
+## Point Of Control (1)
+### Previous-day volume profile POC consolidation breakout
+- **Style / TF:** intraday · 15m
+- **Indicators / concepts:** Fixed Range Volume Profile (POC), session breaks, point of control, consolidation box, breakout, previous session volume profile
+- **Setup:** Enable session breaks. Draw Fixed Range Volume Profile over the previous day's session (Monday) and extend its POC line into the next day. Next day (Tuesday) price consolidates in a tight box at/around the POC level.
+- **Entry:** Enter long when a candle breaks out above the top of the consolidation box ('BREAKOUT' arrow at the breakout candle).
+- **Stop loss:** Below the bottom of the consolidation box (red stop zone).
+- **Target:** Target box above entry; risk-reward shown on the tool grows from 1 to about 1.5, 2.45 and 2.52 as the target is dragged up to the swing high reached. Fixed target rule not stated.
+- **Filters:** Uses previous session's POC as reference; only the example of a bullish breakout is shown.
+- **Testable:** True — On 15m bars: compute prior day's volume-at-price (bucket close or typical price weighted by volume) and take the max bucket as POC. Next day: detect a range of N bars whose high-low is small and which contains POC; long when close > range_high; SL = range_low; TP = entry + 2R (R target not stated, test 1-2.5). Forex volume is tick volume; N and range tightness are assumptions.
+- **Claimed:** On-screen text '70%+ win rate' for the 'Magic Indicator'.
+- **Source:** [Did you know about this Magic Indicator? #trading](https://www.youtube.com/watch?v=WsWla3eWV6U) [00:09-00:58]
 
 ## Break Of Structure (1)
 ### 15m BOS + 200 MA pullback, 5m liquidity sweep then buy on new high
@@ -2803,6 +2855,19 @@ Extracted from 269 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — On 5m: range_hi/lo = max(high)/min(low) of bars 04:00-10:00; require low < range_lo after 10:00; detect bullish FVG where low[i] > high[i-2] after the sweep; buy limit at FVG top (or mid), stop = FVG bottom - small buffer, target = entry + 2*(entry-stop). ATR(24, RMA) filter threshold unknown - leave as parameter.
 - **Claimed:** Single example shown hitting target (R:R 2.01-2.69); no win-rate claim.
 - **Source:** [Day 27: ATR, Bias, FVG And Risk: Full Setup Explained](https://www.youtube.com/watch?v=xWl9BZ1_uHc) [00:12-01:24]
+
+## Asian Session Range (1)
+### Asian session range liquidity sweep reversal (gold)
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** Asian session range, liquidity sweep, London session, fixed RR 1:3
+- **Setup:** Mark the high and low of the Asian session range (on-screen text: 'ASIA SESSION TIME: 5:30 IST TO 12:30 IST'; some labels read 6:30 IST). After the session ends (vertical line at ~12:25-12:30 IST) wait for the London session to break either the Asia high or Asia low.
+- **Entry:** When price sweeps above the Asia high, trade short; when price sweeps below the Asia low, trade long (box placement: red SL box beyond the swept level, teal target box back toward the range). Exact entry trigger not shown; one day is labelled 'NO CANDLE CLOSING NO SETUP FORM NO TRADE', implying a candle close condition after the sweep that is not spelled out.
+- **Stop loss:** Fixed 20 pips ('SL-20 PIPS ... FIX ALWAYS').
+- **Target:** Fixed 60 pips ('TARGET-60PIPS FIX ALWAYS'), i.e. 1:3 risk-reward.
+- **Filters:** Only after the Asian session (12:30 IST); only one trade per sweep; days where no sweep/close setup forms are skipped ('NO SETUP FORM NO TRADE TODAY').
+- **Testable:** True — On XAUUSD 5m: asia_high/low = max(high)/min(low) between 05:30 and 12:30 IST. After 12:30: if high > asia_high and a candle closes back below asia_high -> short at close, SL = entry + 20 pips, TP = entry - 60 pips; mirror for asia_low -> long. One trade per day. Close-back-inside confirmation and pip size for gold (0.1 vs 0.01) are assumptions to verify.
+- **Claimed:** Viewer's comment claims 60%+ win rate with 1:3 RR over a 2-month backtest. Visible samples (Jul-Aug 2025) show a mix of SL HIT and 1:3 target hit days.
+- **Source:** [Deep Backtesting Truth #trading](https://www.youtube.com/watch?v=y59MhDIq1xk) [00:22-01:27]
 
 ## Inverted Head And Shoulders (1)
 ### Dow Jones 5m inverted head-and-shoulders breakout at important zone
@@ -2972,6 +3037,19 @@ Extracted from 269 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — On 5m bars: detect impulse when a green candle range >= k*ATR(20) (or N-bar gain > ~20%) with volume >= m*avg volume; level = open (or low) of the impulse candle; after at least X bars, buy when low <= level*(1+tol) and close > level; SL/target must be chosen by tester (not given).
 - **Claimed:** None
 - **Source:** [PPT Strategy Explained 🤫](https://www.youtube.com/watch?v=EhjLJfAkRaQ) [00:15]-[01:51]
+
+## Horizontal Support/Resistance (1)
+### Return to old breakout-base / swing level reaction (visual only)
+- **Style / TF:** swing · 1d
+- **Indicators / concepts:** horizontal support/resistance, breakout base, retest, wick rejection
+- **Setup:** Mark a horizontal level at a prior swing/consolidation level or at the price where a strong impulsive breakout started; wait for price to come back to it later.
+- **Entry:** Not stated. Visual: lines are touched by long-wicked candles and price moves away from them.
+- **Stop loss:** Not stated.
+- **Target:** Not stated; one example measured +5.10% (179.09 pts, 15 bars) from the ~3,509 line.
+- **Filters:** None shown.
+- **Testable:** True — Identify impulsive breakout bar (e.g. large range bar leaving a consolidation); level = its open/base price. Later, when low <= level and close > level, flag a reaction; measure forward return. Thresholds are not given in the video.
+- **Claimed:** One example shown: +5.10% bounce in 15 daily bars from the 3,509 level (02:58-03:10).
+- **Source:** [How Price Action Actually Works | Deep Explanation #trading ](https://www.youtube.com/watch?v=gYD-3OP6GMw) [00:00-03:10]
 
 ## Hidden Liquidity (1)
 ### Range low sweep toward deeper 'hidden' level (visual only)
