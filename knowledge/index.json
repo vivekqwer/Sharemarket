@@ -293,6 +293,31 @@
   "usefulness": 2
  },
  {
+  "name": "Resistance-turned-support retest (role reversal)",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "resistance",
+   "support",
+   "breakout",
+   "role reversal",
+   "retest"
+  ],
+  "setup": "Price is rejected at the same level repeatedly (example Rs 1000), then breaks above it (example 1010/1050).",
+  "entry": "When price returns to the old resistance level (1000) after the breakout, that level acts as support where sellers who missed and new investors buy; captions end 'will go up'. Exact entry trigger not shown.",
+  "stop_loss": "Not shown on screen.",
+  "target": "Not shown on screen.",
+  "filters": "None visible.",
+  "testable": true,
+  "code_hint": "R = level with >=N rejections (high within x% of R, close below R); breakout = close > R; then long when low <= R*(1+tol) and close > R within M bars after breakout. N, x, tol, M, stop and target must be chosen; none given on screen.",
+  "claimed_performance": null,
+  "timestamp": "[00:01-00:56]",
+  "source": "boomingbulls__2UkFIQAesN0",
+  "source_title": "How does a Resistance become a Support? #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Bearish SMT divergence between correlated pairs (with confirmations)",
   "style": "intraday",
   "timeframes": [
@@ -1069,6 +1094,31 @@
   "usefulness": 3
  },
  {
+  "name": "BTC 1H trendline break + consolidation-box breakout long",
+  "style": "intraday",
+  "timeframes": [
+   "1h"
+  ],
+  "indicators": [],
+  "concepts": [
+   "descending trendline breakout",
+   "consolidation range breakout",
+   "horizontal level"
+  ],
+  "setup": "On BTCUSD 1H, price breaks above a drawn descending trendline, then consolidates sideways under a small horizontal box (~62,100-62,200) marked on the chart.",
+  "entry": "Long position entry price shown as 62,346, which sits just above the marked consolidation box (inferred from the position screen and chart; the exact trigger is not stated on screen).",
+  "stop_loss": "Stop loss shown on the bracket order as 61,506.5, below the consolidation lows (~61,600).",
+  "target": "No take-profit set (Take Profit field shows '-'). Position closed fully at market around 65,451 after the move through the green level at 64,077.65; implied reward about 3.7x the risk (computed from shown numbers, not stated).",
+  "filters": "None visible.",
+  "testable": true,
+  "code_hint": "1H bars: detect descending trendline (pivot highs) break; then define range high/low of the next N bars of consolidation; enter long on close above range high; stop below range low; exit discretionary (e.g., trail or fixed R multiple) since no rule is shown.",
+  "claimed_performance": "Title claims '7 Lakhs ++' booked; screen shows unrealised PnL 9,326.15 USDT, ROE 127.38%, and realised PnL notifications of 3,526.12, 2,471.16 and 1,403.45 USDT on partial fills.",
+  "timestamp": "[00:00]-[00:25]",
+  "source": "boomingbulls__8HF4zGcc-J8",
+  "source_title": "Booked 7 Lakhs ++ || BTC Breakout || BoomingBulls || Anish Singh Thakur || Shared already with you",
+  "usefulness": 2
+ },
+ {
   "name": "VWAP break and retest (dynamic support/resistance)",
   "style": "intraday",
   "timeframes": [
@@ -1608,6 +1658,30 @@
   "usefulness": 3
  },
  {
+  "name": "Place stop-loss using the underlying chart, not the option premium chart",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "stop-loss placement",
+   "stop-loss hunting",
+   "theta decay",
+   "option premium chart vs underlying"
+  ],
+  "setup": "Trading options; stop-loss repeatedly hit just before price reverses toward the target (diagram 00:11-00:15).",
+  "entry": "Not shown.",
+  "stop_loss": "Only visible guidance: 'Stop looking at the option chart' (00:42-00:47). The exact rule for where to place the stop is not shown on screen.",
+  "target": "Not shown.",
+  "filters": "None shown.",
+  "testable": false,
+  "code_hint": "Not codable from frames: the stop-placement rule itself is not stated on screen; it is only implied that stops should be based on something other than the option premium chart (glitched caption 'Follow the ...' unreadable).",
+  "claimed_performance": null,
+  "timestamp": "[00:11]-[00:54]",
+  "source": "boomingbulls__AfBRwZes5GY",
+  "source_title": "How to avoid Stop Loss in Option Trading? || Anish Singh Thakur || Booming Bulls",
+  "usefulness": 1
+ },
+ {
   "name": "Bearish flag and pole breakdown short",
   "style": "intraday",
   "timeframes": [
@@ -1712,6 +1786,28 @@
   "usefulness": 2
  },
  {
+  "name": "Beginner option strike selection: ITM only",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "option moneyness",
+   "ITM vs ATM/OTM"
+  ],
+  "setup": "Applies to beginner option traders (caption 00:05).",
+  "entry": "Never buy/trade OTM or ATM strikes; always trade in-the-money (ITM) options.",
+  "stop_loss": "Not shown on screen.",
+  "target": "Not shown on screen.",
+  "filters": "Beginners only; experienced traders told to continue their own approach.",
+  "testable": false,
+  "code_hint": "Strike-selection rule for options; needs option chain data, not underlying OHLCV. No entry trigger or exit given.",
+  "claimed_performance": null,
+  "timestamp": "[00:07]",
+  "source": "boomingbulls__AXCUy9EWMx0",
+  "source_title": "2 Tips for Beginners in Options || Booming Bulls || Anish Singh Thakur #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Long into overhead supply zone as magnet (gold)",
   "style": "scalping",
   "timeframes": [
@@ -1786,6 +1882,32 @@
   "timestamp": "[00:19]-[00:46]",
   "source": "boomingbulls__bcXd6rB8JYs",
   "source_title": "Day 84: Breakout trading explained simply",
+  "usefulness": 2
+ },
+ {
+  "name": "Double bottom long at second-bottom rejection",
+  "style": "intraday",
+  "timeframes": [
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "double bottom",
+   "W pattern",
+   "support zone",
+   "risk-reward tool"
+  ],
+  "setup": "Prior decline to a low (Bottom 1), bounce to a swing high, then a second decline back into the same horizontal zone (Bottom 2).",
+  "entry": "Long at the close of the bullish candle that bounces from Bottom 2 inside the zone (00:13-00:15). Entry is shown at the second bottom, not on a break of the middle swing high.",
+  "stop_loss": "Just below the double-bottom zone / Bottom 2 low (red box bottom, 00:15-00:17).",
+  "target": "Green box roughly twice the stop distance (visual estimate, about 1:2), ending above the middle swing high; marked 'Target hit' (00:22).",
+  "filters": "15-minute timeframe shown; no other filters visible.",
+  "testable": true,
+  "code_hint": "On 15m: find swing low L1, later swing high H between, then low L2 with abs(L2-L1) <= tol*ATR (tol undefined); trigger when a bullish candle (close > open) closes after touching the zone [min(L1,L2), max(L1,L2)]; entry = close; stop = min(L1,L2) - small buffer; target = entry + 2*(entry - stop) (approx. visual R:R).",
+  "claimed_performance": "Single example shown reaching target.",
+  "timestamp": "[00:09]-[00:22]",
+  "source": "boomingbulls__bj1KP4YzzyI",
+  "source_title": "Double Bottom || Chart Pattern || Anish Singh Thakur || Booming Bulls",
   "usefulness": 2
  },
  {
@@ -1917,6 +2039,37 @@
   "usefulness": 3
  },
  {
+  "name": "Consolidation box breakout (both directions) on EUR/USD 5m",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "rectangle (range box)",
+   "TradingView long/short position tool",
+   "horizontal dashed line"
+  ],
+  "concepts": [
+   "range / consolidation",
+   "range breakout",
+   "breakdown",
+   "previous day low as reference level",
+   "fixed RR bracket"
+  ],
+  "setup": "Price moves sideways for several hours, forming a clear range that is boxed from the highest high to the lowest low of the consolidation (first box about 09:00-13:20 IST, second box about 14:40-19:30 IST on 20 Mar 2024).",
+  "entry": "Short when a strong candle breaks and closes below the box bottom; long when a strong candle breaks and closes above the box top. The position tool is placed at the close of the breakout candle.",
+  "stop_loss": "Short: about 9.8 pips (0.00098, 0.09%) above entry, inside the box. Long: about 4.3-4.8 pips (0.00043-0.00048, 0.04%) below entry, inside the upper part of the box. Exact placement rule not stated on screen.",
+  "target": "Fixed RR bracket: short trade shows RR 2.45 then 2.27 (closed P&L 0.00218); long trade shows target 0.00122 (12.2 pips) with RR 2.54, and an alternative long drawing with RR 1.65-1.82. The short trade's move ended near the dashed line from the previous day's low (about 1.0837).",
+  "filters": "Not visible. The first range formed after an up move; the second range formed at the previous-day-low dashed level after the selloff.",
+  "testable": true,
+  "code_hint": "On 5m bars: range_hi = max(high, N), range_lo = min(low, N) over the last N bars (e.g. N = 24-50); require (range_hi - range_lo) small relative to ATR. If close < range_lo -> short, SL = entry + k*ATR (or about 10 pips), TP = entry - 2.5*SL distance. If close > range_hi -> long, SL = entry - k*ATR (about 5 pips), TP = entry + 2.5*SL distance. N, range width threshold and SL size are not given and must be tuned.",
+  "claimed_performance": "End card promotes the full video as 'High Win Rate'; no numbers given.",
+  "timestamp": "[00:00]-[00:56]",
+  "source": "boomingbulls__C2fAFx8t388",
+  "source_title": "Best Forex Setups! || Watch Full video on the Channel!",
+  "usefulness": 3
+ },
+ {
   "name": "HTF range level reversal with engulfing candle (gold, 1m)",
   "style": "scalping",
   "timeframes": [
@@ -1992,6 +2145,32 @@
   "timestamp": "[00:12]-[00:38]",
   "source": "boomingbulls__cF5iRH-j1Vk",
   "source_title": "How to do Backtesting #trading",
+  "usefulness": 2
+ },
+ {
+  "name": "Head & Shoulders neckline breakdown short",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [
+   "unlabelled rising blue line (appears to be a moving average)"
+  ],
+  "concepts": [
+   "head and shoulders",
+   "neckline",
+   "breakdown",
+   "risk-reward tool"
+  ],
+  "setup": "Prior uptrend; three peaks with the middle (Head) highest and two lower Shoulders; horizontal neckline zone under the lows between the peaks (00:15-00:19).",
+  "entry": "Short at the close of the large red candle that breaks and closes below the neckline zone, labelled 'Breakout' (00:21-00:23).",
+  "stop_loss": "Top of red box, at about the Shoulder 2 high (visual, 00:23-00:25).",
+  "target": "Bottom of green box at the rising blue line below; visually about 1.7x the stop distance; marked 'Target hit' (00:32).",
+  "filters": "None shown; timeframe not labelled.",
+  "testable": true,
+  "code_hint": "Find swing highs S1 < H > S2 with S2 < H and S1 < H after an uptrend; neckline = min/avg of lows between S1-H and H-S2; trigger when a bearish candle closes below neckline; entry = close; stop = S2 high; target = entry - ~1.7*(stop - entry) or the moving-average level below (MA period unknown).",
+  "claimed_performance": "Single example shown reaching target.",
+  "timestamp": "[00:15]-[00:32]",
+  "source": "boomingbulls__cQ53Q7IxcYU",
+  "source_title": "Head & Shoulders || Chart Pattern || Booming Bulls #shorts",
   "usefulness": 2
  },
  {
