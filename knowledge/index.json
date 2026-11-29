@@ -1885,6 +1885,33 @@
   "usefulness": 2
  },
  {
+  "name": "Ascending triangle breakout (long)",
+  "style": "intraday",
+  "timeframes": [
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "ascending triangle",
+   "horizontal resistance",
+   "rising trendline",
+   "higher lows",
+   "breakout"
+  ],
+  "setup": "After an up-move, price forms at least two to three highs at roughly the same level (flat resistance) and a series of higher lows that can be joined by a rising trendline, so the range narrows toward the apex.",
+  "entry": "Buy when a candle breaks and closes above the horizontal resistance line ('Breakout Entry Activated' arrow on the breakout candle).",
+  "stop_loss": "Visual only: the red risk zone of the position box ends slightly below the resistance line, near the rising trendline at the breakout point.",
+  "target": "Visual only: green target zone roughly twice the height of the red risk zone (about 1:2 RR estimated from the drawn box); price reaches the top and is labelled 'Target hit'.",
+  "filters": "15-minute timeframe shown. No volume or time filters visible.",
+  "testable": true,
+  "code_hint": "On 15m bars: find >=2 swing highs within a small tolerance (e.g. 0.2%) defining resistance R, and >=2 rising swing lows fitted by an upward-sloping line; enter long when close > R; stop = just below R (or below trendline value at breakout bar); target = entry + 2 * (entry - stop).",
+  "claimed_performance": null,
+  "timestamp": "[00:15-00:24]",
+  "source": "boomingbulls__bgr-xRxQuRQ",
+  "source_title": "Ascending Triangle || Chart Pattern || Anish Singh Thakur || Booming Bulls",
+  "usefulness": 3
+ },
+ {
   "name": "Double bottom long at second-bottom rejection",
   "style": "intraday",
   "timeframes": [
@@ -2095,6 +2122,30 @@
   "source": "boomingbulls__C6j1zQCXbao",
   "source_title": "How to Trade GOLD? - Gold Trading Strategy  #trading",
   "usefulness": 3
+ },
+ {
+  "name": "Rising Three Methods (bullish continuation)",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "rising three methods",
+   "bullish continuation",
+   "consolidation",
+   "candlestick pattern"
+  ],
+  "setup": "Prior uptrend (text says the pattern resumes the uptrend). Candle 1: large bullish candle. Candles 2-4: small-bodied bearish candles, each lower than the previous, contained within candle 1's range.",
+  "entry": "Not stated. Pattern completes with candle 5: a strong bullish candle closing above candle 1's high (per diagram).",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "c1 bullish with large body; c2..c4 small bodies (e.g. < 0.5 * body1), mostly bearish, highs <= high1 and lows >= low1, successive lower closes; c5 bullish with close > high1. Signal long at c5 close; exits must be defined by the tester.",
+  "claimed_performance": null,
+  "timestamp": "[00:02-00:13]",
+  "source": "boomingbulls__c9NoNB3E1JA",
+  "source_title": "Rising Three Methods Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
  },
  {
   "name": "Failed breakout (trap) reversal at a zone",
@@ -4251,6 +4302,29 @@
   "usefulness": 2
  },
  {
+  "name": "Black Marubozu (seller-conviction candle)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "candlestick pattern",
+   "marubozu",
+   "seller conviction"
+  ],
+  "setup": "Not stated.",
+  "entry": "Not stated; only the candle definition is shown: long down (red) body with no upper or lower shadow, read as strong conviction by sellers.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "black_marubozu = close < open and (high - open) <= eps*range and (close - low) <= eps*range and body >= k*avg_body(N); eps, k, N not given in the video. Use as a bearish-conviction flag only.",
+  "claimed_performance": null,
+  "timestamp": "[00:02-00:13]",
+  "source": "boomingbulls__RT8HYea7MyU",
+  "source_title": "Black Marubozu Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 1
+ },
+ {
   "name": "Daily breakout above multi-tested high (gold)",
   "style": "swing",
   "timeframes": [
@@ -4623,6 +4697,29 @@
   "source": "boomingbulls__TiAKZTYq0dY",
   "source_title": "The Traders Battle || Episode 2 || Booming Bulls",
   "usefulness": 1
+ },
+ {
+  "name": "Three Black Crows (bearish three-candle pattern)",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "candlestick pattern",
+   "three black crows",
+   "bearish"
+  ],
+  "setup": "Not stated (no prior-trend condition shown).",
+  "entry": "Not stated; only the pattern definition: three consecutive bearish long-bodied candles, each opening within the previous candle's real body and closing lower than the previous candle, with short or no shadows.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "for i in [t-2, t-1, t]: close[i] < open[i] and body[i] >= k*avg_body(N) and wicks small; for i in [t-1, t]: close[i-1] <= open[i] <= open[i-1] and close[i] < close[i-1]. k, N, wick tolerance not given.",
+  "claimed_performance": null,
+  "timestamp": "[00:04-00:13]",
+  "source": "boomingbulls__TOdBa9nCgOg",
+  "source_title": "Three Black Crows Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
  },
  {
   "name": "Gold long on pullback inside range above shaded zone (visual only)",
@@ -5239,6 +5336,30 @@
   "timestamp": "[00:35]-[01:07]",
   "source": "boomingbulls__xmRyk4y2j2c",
   "source_title": "Day 67: Mean Reversion Strategy Explained",
+  "usefulness": 2
+ },
+ {
+  "name": "Hanging Man at resistance with next-candle confirmation",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "candlestick pattern",
+   "hanging man",
+   "resistance",
+   "reversal confirmation"
+  ],
+  "setup": "Hanging man candle (small real body, long lower shadow, little or no upper shadow), usually observed at a resistance.",
+  "entry": "Not explicitly stated as an entry; the rule shown is that the pattern is only a warning and becomes a valid reversal only if price moves lower on the next candle.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "Location at resistance (how resistance is defined is not shown).",
+  "testable": true,
+  "code_hint": "hm[t] = body[t] small vs range[t] and lower_wick[t] >= k*body[t] and upper_wick[t] <= eps*range[t] and high[t] near resistance (e.g. N-bar high); confirmed if close[t+1] < close[t] (or low[t+1] < low[t]). k, eps, resistance definition and confirmation measure not given.",
+  "claimed_performance": null,
+  "timestamp": "[00:05-00:13]",
+  "source": "boomingbulls__Xru44GFJpyw",
+  "source_title": "Hanging Man Candlestick Pattern || Booming Bulls #shorts",
   "usefulness": 2
  },
  {
@@ -6329,6 +6450,33 @@
   "timestamp": "[00:21]",
   "source": "gautammjhaa__SIbxuX4RwFk",
   "source_title": "Master The Liquidity Flow 🚀",
+  "usefulness": 2
+ },
+ {
+  "name": "Sweep of prior highs (liquidity grab) then short to lower level",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity",
+   "liquidity sweep above prior highs",
+   "top formation",
+   "support level target"
+  ],
+  "setup": "A level of prior highs is marked (yellow line) above price after an uptrend; a lower horizontal level (white line) is marked below.",
+  "entry": "Visually: after a candle wicks above the yellow prior-high line and fails to hold (circled candle), the top is taken as in place and a short/down move is measured from it. Exact trigger not stated without audio.",
+  "stop_loss": "Not shown on screen.",
+  "target": "Measure tool drawn from the swept high down to the white horizontal line (shown -1.79, -2.05%, 16 bars, 4 h on 15m).",
+  "filters": "None visible.",
+  "testable": true,
+  "code_hint": "level = max(high over prior N bars excluding last k); if high[t] > level and close[t] < level: short at close[t]; target = lower horizontal support (e.g. prior swing low / range low); stop = high[t] (assumed, not shown).",
+  "claimed_performance": "Example on chart only: -2.05% move over 16 bars (4 h) after the sweep.",
+  "timestamp": "[00:21]-[01:27]",
+  "source": "gautammjhaa__Tl7-0SsFPn4",
+  "source_title": "Liquidity: Catch Top& Bottom",
   "usefulness": 2
  },
  {

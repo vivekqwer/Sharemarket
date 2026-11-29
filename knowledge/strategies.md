@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 362 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 374 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (24)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
@@ -291,7 +291,7 @@ Extracted from 362 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Nifty Secret Revealed](https://www.youtube.com/watch?v=qx16jIz1qjo) [00:13]-[01:16]
 
-## Liquidity (20)
+## Liquidity (21)
 ### Prior swing-high liquidity break (gold 1m)
 - **Style / TF:** scalping · 1m
 - **Indicators / concepts:** liquidity, prior swing high, breakout, pullback / higher low
@@ -339,6 +339,18 @@ Extracted from 362 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Not codeable as shown: the condition that makes the trade 'avoid' is not visible on screen; only an X over the long idea is drawn.
 - **Claimed:** None
 - **Source:** [When Avoid Liquidity Trades](https://www.youtube.com/watch?v=QY52H4w5phg) [00:09]-[00:57]
+
+### Sweep of prior highs (liquidity grab) then short to lower level
+- **Style / TF:** intraday · 5m, 15m
+- **Indicators / concepts:** liquidity, liquidity sweep above prior highs, top formation, support level target
+- **Setup:** A level of prior highs is marked (yellow line) above price after an uptrend; a lower horizontal level (white line) is marked below.
+- **Entry:** Visually: after a candle wicks above the yellow prior-high line and fails to hold (circled candle), the top is taken as in place and a short/down move is measured from it. Exact trigger not stated without audio.
+- **Stop loss:** Not shown on screen.
+- **Target:** Measure tool drawn from the swept high down to the white horizontal line (shown -1.79, -2.05%, 16 bars, 4 h on 15m).
+- **Filters:** None visible.
+- **Testable:** True — level = max(high over prior N bars excluding last k); if high[t] > level and close[t] < level: short at close[t]; target = lower horizontal support (e.g. prior swing low / range low); stop = high[t] (assumed, not shown).
+- **Claimed:** Example on chart only: -2.05% move over 16 bars (4 h) after the sweep.
+- **Source:** [Liquidity: Catch Top& Bottom](https://www.youtube.com/watch?v=Tl7-0SsFPn4) [00:21]-[01:27]
 
 ### Long on pullback after break of prior high (visual)
 - **Style / TF:** scalping · 1m
@@ -1633,6 +1645,43 @@ Extracted from 362 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** On-screen caption 'TARGET HIT'; session total '$14,000 BOOKED LIVE ON YOUTUBE' across three trades (one loss).
 - **Source:** [New trading era begins 🚀 New tested strategies worked. Stay tuned 📈 Join our YouTube live!](https://www.youtube.com/watch?v=ToJVKysy3yQ) [00:06-00:41]
 
+## Candlestick Pattern (3)
+### Black Marubozu (seller-conviction candle)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** candlestick pattern, marubozu, seller conviction
+- **Setup:** Not stated.
+- **Entry:** Not stated; only the candle definition is shown: long down (red) body with no upper or lower shadow, read as strong conviction by sellers.
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** None shown.
+- **Testable:** True — black_marubozu = close < open and (high - open) <= eps*range and (close - low) <= eps*range and body >= k*avg_body(N); eps, k, N not given in the video. Use as a bearish-conviction flag only.
+- **Claimed:** None
+- **Source:** [Black Marubozu Candlestick Pattern || Booming Bulls #shorts](https://www.youtube.com/watch?v=RT8HYea7MyU) [00:02-00:13]
+
+### Three Black Crows (bearish three-candle pattern)
+- **Style / TF:** swing · 
+- **Indicators / concepts:** candlestick pattern, three black crows, bearish
+- **Setup:** Not stated (no prior-trend condition shown).
+- **Entry:** Not stated; only the pattern definition: three consecutive bearish long-bodied candles, each opening within the previous candle's real body and closing lower than the previous candle, with short or no shadows.
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** None shown.
+- **Testable:** True — for i in [t-2, t-1, t]: close[i] < open[i] and body[i] >= k*avg_body(N) and wicks small; for i in [t-1, t]: close[i-1] <= open[i] <= open[i-1] and close[i] < close[i-1]. k, N, wick tolerance not given.
+- **Claimed:** None
+- **Source:** [Three Black Crows Candlestick Pattern || Booming Bulls #shorts](https://www.youtube.com/watch?v=TOdBa9nCgOg) [00:04-00:13]
+
+### Hanging Man at resistance with next-candle confirmation
+- **Style / TF:** swing · 
+- **Indicators / concepts:** candlestick pattern, hanging man, resistance, reversal confirmation
+- **Setup:** Hanging man candle (small real body, long lower shadow, little or no upper shadow), usually observed at a resistance.
+- **Entry:** Not explicitly stated as an entry; the rule shown is that the pattern is only a warning and becomes a valid reversal only if price moves lower on the next candle.
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** Location at resistance (how resistance is defined is not shown).
+- **Testable:** True — hm[t] = body[t] small vs range[t] and lower_wick[t] >= k*body[t] and upper_wick[t] <= eps*range[t] and high[t] near resistance (e.g. N-bar high); confirmed if close[t+1] < close[t] (or low[t+1] < low[t]). k, eps, resistance definition and confirmation measure not given.
+- **Claimed:** None
+- **Source:** [Hanging Man Candlestick Pattern || Booming Bulls #shorts](https://www.youtube.com/watch?v=Xru44GFJpyw) [00:05-00:13]
+
 ## Trend Continuation (3)
 ### Pullback to impulse breakout level (trend continuation)
 - **Style / TF:** intraday · 1m
@@ -2647,6 +2696,19 @@ Extracted from 362 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [2 Tips for Beginners in Options || Booming Bulls || Anish Singh Thakur #shorts](https://www.youtube.com/watch?v=AXCUy9EWMx0&t=7s) [00:07]
 
+## Ascending Triangle (1)
+### Ascending triangle breakout (long)
+- **Style / TF:** intraday · 15m
+- **Indicators / concepts:** ascending triangle, horizontal resistance, rising trendline, higher lows, breakout
+- **Setup:** After an up-move, price forms at least two to three highs at roughly the same level (flat resistance) and a series of higher lows that can be joined by a rising trendline, so the range narrows toward the apex.
+- **Entry:** Buy when a candle breaks and closes above the horizontal resistance line ('Breakout Entry Activated' arrow on the breakout candle).
+- **Stop loss:** Visual only: the red risk zone of the position box ends slightly below the resistance line, near the rising trendline at the breakout point.
+- **Target:** Visual only: green target zone roughly twice the height of the red risk zone (about 1:2 RR estimated from the drawn box); price reaches the top and is labelled 'Target hit'.
+- **Filters:** 15-minute timeframe shown. No volume or time filters visible.
+- **Testable:** True — On 15m bars: find >=2 swing highs within a small tolerance (e.g. 0.2%) defining resistance R, and >=2 rising swing lows fitted by an upward-sloping line; enter long when close > R; stop = just below R (or below trendline value at breakout bar); target = entry + 2 * (entry - stop).
+- **Claimed:** None
+- **Source:** [Ascending Triangle || Chart Pattern || Anish Singh Thakur || Booming Bulls](https://www.youtube.com/watch?v=bgr-xRxQuRQ) [00:15-00:24]
+
 ## Marubozu (1)
 ### White Marubozu after downtrend
 - **Style / TF:** swing · 
@@ -2711,6 +2773,19 @@ Extracted from 362 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — htf_low/high = rolling N-bar low/high on 1h (or 15m); on 1m: if low <= htf_low*(1+tol) and prev candle bearish and curr close > prev open (bullish engulfing) -> long; SL = min(low of the two bars) - buffer; TP = 2R or htf_high. Mirror for shorts at htf_high.
 - **Claimed:** None
 - **Source:** [How to Trade GOLD? - Gold Trading Strategy  #trading](https://www.youtube.com/watch?v=C6j1zQCXbao) [00:09]-[00:34]
+
+## Rising Three Methods (1)
+### Rising Three Methods (bullish continuation)
+- **Style / TF:** swing · 
+- **Indicators / concepts:** rising three methods, bullish continuation, consolidation, candlestick pattern
+- **Setup:** Prior uptrend (text says the pattern resumes the uptrend). Candle 1: large bullish candle. Candles 2-4: small-bodied bearish candles, each lower than the previous, contained within candle 1's range.
+- **Entry:** Not stated. Pattern completes with candle 5: a strong bullish candle closing above candle 1's high (per diagram).
+- **Stop loss:** Not shown.
+- **Target:** Not shown.
+- **Filters:** None shown.
+- **Testable:** True — c1 bullish with large body; c2..c4 small bodies (e.g. < 0.5 * body1), mostly bearish, highs <= high1 and lows >= low1, successive lower closes; c5 bullish with close > high1. Signal long at c5 close; exits must be defined by the tester.
+- **Claimed:** None
+- **Source:** [Rising Three Methods Candlestick Pattern || Booming Bulls #shorts](https://www.youtube.com/watch?v=c9NoNB3E1JA) [00:02-00:13]
 
 ## Trap Trading (1)
 ### Failed breakout (trap) reversal at a zone
