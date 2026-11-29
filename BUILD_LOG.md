@@ -112,3 +112,9 @@
 - BSE-only stocks not covered (NSE overlap used).
 - Live tick data needs broker API (Angel One free / Zerodha ₹500) — deferred by user.
 - No scheduler yet for daily news/intraday refresh.
+
+## 2026-11-29 late — learning progress
+- Rounds up to 151 + upgrades up to 22 merged: 781/3522 videos learned (boomingbulls 610, gautammjhaa 59, learner_gautammm 37, thetraderoomsss 75); 478 rules, 304 testable.
+- Session restart mid-batch: unfinished rounds trimmed to missing videos and relaunched (no duplicates).
+- Notable new testable rules: 9/15 EMA steep cross (NIFTY 5m), NIFTY+BANKNIFTY same-candle level break after 10:00, flag/ascending-triangle 5m breakouts, liquidity sweep below equal lows, Type-2 range FVG retest, third-touch level entry.
+- System ideas collected: daily max-loss kill switch, news-calendar filter + news-bar slippage, STT hike (fut 0.05%, opt 0.15%), NSE 3:30 closing auction / F&O till 3:40.
