@@ -2568,6 +2568,35 @@
   "usefulness": 2
  },
  {
+  "name": "Daily consolidation above 200 EMA - upside breakout (Bharti Airtel example)",
+  "style": "swing",
+  "timeframes": [
+   "1d"
+  ],
+  "indicators": [
+   "EMA 200",
+   "EMA 9"
+  ],
+  "concepts": [
+   "consolidation",
+   "horizontal support/resistance",
+   "rounding bottom / cup drawing",
+   "breakout"
+  ],
+  "setup": "Daily chart: after a sharp fall from ~581.50, price forms a tight sideways range between drawn levels ~520.15 and ~530.10, just above the rising EMA 200 (~517.8).",
+  "entry": "Not stated on screen; drawn arrow implies an upside move out of the range above ~530.",
+  "stop_loss": "Not stated; nearest drawn level below the range is ~520.15, with another at ~506.40.",
+  "target": "Not stated; drawn arrow points toward the prior high area ~581.50.",
+  "filters": "Price above EMA 200 on daily.",
+  "testable": true,
+  "code_hint": "daily: ema200 rising and close > ema200; range = max(high,N)-min(low,N) small (e.g. N=10, range/close < 3%); buy when close > max(high of range); stop below range low; target prior swing high. Thresholds are assumptions, not shown.",
+  "claimed_performance": null,
+  "timestamp": "[04:22]-[05:12]",
+  "source": "boomingbulls__ffnjYy6HYZE",
+  "source_title": "VWAP New Settings || Post Market Analysis || Anish Singh Thakur",
+  "usefulness": 2
+ },
+ {
   "name": "Tweezer Bottom after downtrend",
   "style": "swing",
   "timeframes": [],
@@ -3670,6 +3699,34 @@
   "usefulness": 3
  },
  {
+  "name": "Trendline break + demand-box retest long (shown as example, not taught)",
+  "style": "intraday",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "trendline",
+   "horizontal levels"
+  ],
+  "concepts": [
+   "trendline break",
+   "retest of demand zone",
+   "event volatility"
+  ],
+  "setup": "Price in a downtrend under a descending trendline, breaks above it, then pulls back into a marked pink box (support zone) around 12:15-12:20.",
+  "entry": "Long at the pink box after the trendline break (visual only).",
+  "stop_loss": "Below the pink box / near the lower blue line (red zone of the position tool).",
+  "target": "Upper green zone of the position tool, roughly 2-3x the risk by box size (not stated).",
+  "filters": "Trade was held into a news/event candle; outcome was a spike up then a violent reversal through the stop.",
+  "testable": false,
+  "code_hint": "Visual-only example; trendline and zones hand-drawn, instrument unknown, no stated rules.",
+  "claimed_performance": null,
+  "timestamp": "[00:00-00:21]",
+  "source": "boomingbulls__KeQb4YhLcIA",
+  "source_title": "Event trading in Traders Battle🤣 #trading",
+  "usefulness": 1
+ },
+ {
   "name": "Morning Star bullish reversal",
   "style": "swing",
   "timeframes": [],
@@ -3746,6 +3803,32 @@
   "source": "boomingbulls__lacdrZUn-tY",
   "source_title": "What Indicators generated Buy or Sell Entry?  #trading #boomingbulls",
   "usefulness": 2
+ },
+ {
+  "name": "BTC 5m short with ~4.3R target (shown, not taught)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "horizontal levels"
+  ],
+  "concepts": [
+   "risk-reward",
+   "hold to target"
+  ],
+  "setup": "BTC/USD 5m; price rejected from a level area (several red horizontal lines) after a spike.",
+  "entry": "Short near the top of the rejection (visual only).",
+  "stop_loss": "Small red zone just above entry/recent high.",
+  "target": "Large green zone below; Risk/Reward Ratio 4.34 shown; one target label reads 'Target: 1,112.50 (1.613%)'.",
+  "filters": "None stated.",
+  "testable": false,
+  "code_hint": "Levels hand-drawn and entry reason not stated; not codable from frames.",
+  "claimed_performance": "+$36,482 booked live (title says $36,000+); floating P&L peaked ~+40,209.",
+  "timestamp": "[00:00-01:16]",
+  "source": "boomingbulls__ldIJzUd4KNA",
+  "source_title": "$36000+ Booked live on YouTube🚀 #trading #forex #trading",
+  "usefulness": 1
  },
  {
   "name": "Gold sell-bias short from supply zone / descending trendline",
@@ -4347,6 +4430,52 @@
   "timestamp": "[00:36]-[00:38]",
   "source": "boomingbulls__Np7prJZnJQo",
   "source_title": "How to Read Trading Charts? #trading #forex",
+  "usefulness": 2
+ },
+ {
+  "name": "Short on retest of broken supply rectangle",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "supply zone",
+   "breakdown retest",
+   "risk/reward tool"
+  ],
+  "setup": "Price rallies, then drops sharply below a consolidation; a rectangle is drawn over the last consolidation/top before the drop.",
+  "entry": "Sell when price pulls back up into the bottom of the rectangle zone (subtitle 'Sell').",
+  "stop_loss": "Just above the rectangle (tool shows stop 4.0 pts / 0.097% on first sizing; 1.3 pts / 0.031% on refined entry).",
+  "target": "Fixed target below (7.8 pts, RR 1.95 on first drawing; 6.0 pts, RR 4.62 on refined entry); TP hit on a large red candle.",
+  "filters": "None shown.",
+  "testable": false,
+  "code_hint": "Zone is hand-drawn. Approximation: after a bearish break below N-bar low, short on first pullback into the last pre-break consolidation range; stop above range high; target 2-4.6R.",
+  "claimed_performance": "4 trades, 4 green; $32,000+ booked (title/overlay).",
+  "timestamp": "[00:04-00:32]",
+  "source": "boomingbulls__nPjIQcMSNhk",
+  "source_title": "4 Trades, 4 Green ✅ Booked $32,000+ #trading #gold #forex #crypto #stockmarket",
+  "usefulness": 2
+ },
+ {
+  "name": "Long after liquidity sweep below zone with strong bullish candle",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "demand zone",
+   "reversal candle"
+  ],
+  "setup": "Price in downtrend sweeps below prior lows into an orange zone around 19:00 on chart.",
+  "entry": "Long after a large bullish (blue) candle closes back above the swept low; purple box marks entry zone (subtitle 'Thik hai long side ka').",
+  "stop_loss": "Below the sweep low / purple zone (exact value not shown).",
+  "target": "Not stated; partials appear closed while P&L ranges +6,016 to +8,072; subtitle 'Do scalp'.",
+  "filters": "None shown.",
+  "testable": false,
+  "code_hint": "Visual-only zones; approximate as: low < prior swing low, then bullish candle closes above prior swing low -> long, stop below sweep low.",
+  "claimed_performance": "Floating/closed P&L shown about +7,000 to +8,000.",
+  "timestamp": "[00:34-00:51]",
+  "source": "boomingbulls__nPjIQcMSNhk",
+  "source_title": "4 Trades, 4 Green ✅ Booked $32,000+ #trading #gold #forex #crypto #stockmarket",
   "usefulness": 2
  },
  {
@@ -8668,6 +8797,34 @@
   "usefulness": 2
  },
  {
+  "name": "1m trend pullback/consolidation scalp in ATM call with fixed 1:3 RR",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "two moving averages (lengths not shown)"
+  ],
+  "concepts": [
+   "trend continuation",
+   "pullback to moving average",
+   "consolidation breakout",
+   "fixed risk-reward"
+  ],
+  "setup": "Nifty futures 1m in a strong uptrend; price above both moving averages after an impulsive leg; option forms a small sideways base near the faster MA.",
+  "entry": "Buy call at market during the consolidation (~98 on 20700 CE), add on hold above the faster MA.",
+  "stop_loss": "Sell-stop ~2 points below entry (96), below the consolidation lows (2.04%).",
+  "target": "6 points above entry (~104), RR 1:3; exited ~103.94.",
+  "filters": "Afternoon (~14:36-14:45 IST) trade in direction of the 1m trend; price above both MAs.",
+  "testable": true,
+  "code_hint": "1m: fast_ma > slow_ma and close > fast_ma; after a strong up bar sequence, wait for k-bar range (e.g. 4-6 bars) holding above slow_ma; buy at close; stop = entry - 2% (or range low); target = entry + 3*risk. Underlying futures can proxy the option; MA lengths and range size are assumptions.",
+  "claimed_performance": "Closed P&L about ₹11,830 on 2000 qty (unverified).",
+  "timestamp": "[00:09]-[00:52]",
+  "source": "thetraderoomsss__4xRcOumu0J4",
+  "source_title": "Live scalping #trading #banknifty #nifty #intradaytrading",
+  "usefulness": 3
+ },
+ {
   "name": "Futures support-trendline break -> short call below 1m support zone",
   "style": "scalping",
   "timeframes": [
@@ -9510,6 +9667,34 @@
   "usefulness": 2
  },
  {
+  "name": "Support-zone breakdown short below falling MAs",
+  "style": "scalping",
+  "timeframes": [
+   "intraday (likely 1m-3m; not shown)"
+  ],
+  "indicators": [
+   "two moving averages (lengths not shown)"
+  ],
+  "concepts": [
+   "support/resistance zones",
+   "lower high",
+   "breakdown",
+   "trend following"
+  ],
+  "setup": "Price rejected from upper resistance zone, falls below both MAs which turn down; makes a lower high under a small resistance zone (~43,800) and presses on a support zone (~43,760).",
+  "entry": "Implied: short (or buy put) when price breaks below the support zone.",
+  "stop_loss": "Not shown; logical reference is the small resistance zone above (~43,800).",
+  "target": "Not shown; price reached the marked line ~43,731 and then ~43,600.",
+  "filters": "Price below both falling moving averages.",
+  "testable": true,
+  "code_hint": "fast_ma < slow_ma, both falling; close < fast_ma; support = recent swing-low zone; short when close < support_low; stop above last lower high; target next level / fixed RR. Zone definitions and MA lengths are assumptions.",
+  "claimed_performance": null,
+  "timestamp": "[00:00]-[00:42]",
+  "source": "thetraderoomsss__nF7De_Z2Wnc",
+  "source_title": "Scalping strategy 🔥 #trading #banknifty #nifty50 #nifty #trader #trading #sharemarket #stockmarket",
+  "usefulness": 2
+ },
+ {
   "name": "Buy put on descending-triangle compression at support",
   "style": "scalping",
   "timeframes": [
@@ -9769,6 +9954,34 @@
   "source": "thetraderoomsss__u7Npiub4iAA",
   "source_title": "scalping strategy 🔥 #stockmarket #trading #nifty #banknifty #intradaytrading #scalpingstrategy",
   "usefulness": 3
+ },
+ {
+  "name": "Stop-hunt below consolidation then rally (retailer trap illustration)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "two moving averages (lengths not shown)"
+  ],
+  "concepts": [
+   "stop hunt",
+   "consolidation",
+   "trend continuation",
+   "risk-reward box"
+  ],
+  "setup": "Strong 1m uptrend in BankNifty futures, price above both moving averages; option forms a small sideways base after an impulsive move.",
+  "entry": "Long call around the consolidation (shown on the 46800 CE ~09:59-10:00).",
+  "stop_loss": "Just below the consolidation low; shown as Stop ~15.40 points (~3.7%) on the option, which was hit.",
+  "target": "Target box ~93-96 points above entry (~23%); risk/reward label around 5-6; price later reached the target area after the stop-out.",
+  "filters": "Morning session; trend direction from futures chart.",
+  "testable": false,
+  "code_hint": "Shown as a lesson about tight stops being swept, not a rule set; no explicit trigger to code.",
+  "claimed_performance": "Positions screen total about ₹24,168 for the day (unverified).",
+  "timestamp": "[00:00]-[00:57]",
+  "source": "thetraderoomsss__ukGI37IiAAM",
+  "source_title": "Retailers trap 🪤 #trading #stockmarket #sharemarket #banknifty #nifty50 #nifty #intradaytrading",
+  "usefulness": 2
  },
  {
   "name": "Sell BANKNIFTY put with a tight stop and wide target (futures holding above a demand zone)",
