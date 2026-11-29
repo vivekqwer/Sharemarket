@@ -562,6 +562,33 @@
   "usefulness": 2
  },
  {
+  "name": "N-shape breakout-retest long",
+  "style": "intraday",
+  "timeframes": [
+   "1d",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "N-shape pattern",
+   "breakout",
+   "retest of broken resistance",
+   "higher low"
+  ],
+  "setup": "Daily chart: price has broken out above a consolidation base after a sell-off. 5m chart: a swing high forms, price pulls back to a higher low, then rallies and closes above the swing-high level (horizontal line).",
+  "entry": "Drawn sketch shows price coming back down to touch the broken swing-high line from above and turning up; long position tool is placed at that retest of the line (around 20:25 on the 5m chart).",
+  "stop_loss": "Just below the broken level / retest low. Position tool first shows stop 0.53% away (R:R 1), then is tightened to about 0.20% (9.574 points) below entry.",
+  "target": "Position tool target about 0.54% (25.6 points) above entry, i.e. displayed reward:risk about 2.68 after the stop was tightened. Target placed near the later swing high.",
+  "filters": "Higher-timeframe (daily) breakout above a base is shown first; whether it is required is not stated without audio.",
+  "testable": true,
+  "code_hint": "On 5m bars: find swing high H (pivot), then swing low L > prior swing low, then close > H. Wait for a later bar with low <= H*(1+tol) and close > H -> enter long at close. Stop = min(retest low, H) - small buffer (~0.2%). Target = entry + 2.7 * (entry - stop) or prior high. Optional filter: daily close above recent consolidation high.",
+  "claimed_performance": "On-screen '$10000' caption near 'Breakout pe' at 00:01-00:03; meaning unclear without audio.",
+  "timestamp": "[00:51]-[01:18]",
+  "source": "boomingbulls__5PSm_dRKEBs",
+  "source_title": "Most beginners chase breakouts.",
+  "usefulness": 3
+ },
+ {
   "name": "Fade news-driven breakout at extreme top: engulf the bullish engulfing",
   "style": "intraday",
   "timeframes": [
@@ -1362,6 +1389,32 @@
   "usefulness": 2
  },
  {
+  "name": "Triangle after strong trend move (continuation vs. trap)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [
+   "volume"
+  ],
+  "concepts": [
+   "symmetrical triangle",
+   "trend continuation",
+   "false breakout",
+   "consolidation after impulse"
+  ],
+  "setup": "Strong impulsive up-move with rising volume, followed by a converging triangle (lower highs, higher lows) on falling volume.",
+  "entry": "Not shown. Drawn arrows show an upside breakout as the expected path, plus a downside break and a fake upside break as alternatives.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Not shown.",
+  "testable": false,
+  "code_hint": "Untestable as shown: no entry/stop/target and the speaker's conclusion about which path to trade is not visible. Triangle detection itself would be codeable (converging pivot highs/lows after a large-range move).",
+  "claimed_performance": "On-screen overlays '70%', '80% WIN RATE' (00:01-00:03) and '50%' (00:29); what they refer to is unknown without audio.",
+  "timestamp": "[00:00]-[00:51]",
+  "source": "boomingbulls__atK29nJL55M",
+  "source_title": "What most beginners miss while following trends! #trading",
+  "usefulness": 2
+ },
+ {
   "name": "Short at retest of broken round-number resistance zone (Nasdaq)",
   "style": "intraday",
   "timeframes": [],
@@ -1930,6 +1983,32 @@
   "timestamp": "[02:01]-[06:08]",
   "source": "boomingbulls__iTWMIaqYLJg",
   "source_title": "Best Nifty Intraday Trading Strategy || Beginner's Guide",
+  "usefulness": 4
+ },
+ {
+  "name": "Dow Jones 5m big-body inside-candle box breakout",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "inside candle",
+   "mother candle",
+   "range breakout",
+   "box breakout"
+  ],
+  "setup": "Big-body candle; the next two candles must stay inside the high and low of this first candle. Draw a box from the first candle's closing high to closing low (body range).",
+  "entry": "Take a trade when price closes above (long) or below (short) the box.",
+  "stop_loss": "'Set target and stoploss logical'; in the chart examples the red stop zone sits on the opposite side of the box from the breakout. Exact level not stated.",
+  "target": "Aim for at least 1:1.5 risk-reward.",
+  "filters": "Entry time from market open till 12:00 AM. Max two trades per day. Stop trading for the day after two stop-losses. Important: after the breakout and before entry, if price moves more than 10 points against the breakout (toward the opposite side of the box), skip the trade.",
+  "testable": true,
+  "code_hint": "On 5m bars: mother = bar i with large body (threshold undefined, e.g. body > k*ATR); bars i+1, i+2 have high <= high_i and low >= low_i; box_hi = max(open_i, close_i), box_lo = min(open_i, close_i); long on close > box_hi, short on close < box_lo; stop = opposite box edge (assumption); target = entry +/- 1.5*risk; only entries from session open to 00:00 (exchange-time conversion needed); max 2 trades/day, halt after 2 losses; skip if price retraces > 10 points against the breakout before fill.",
+  "claimed_performance": null,
+  "timestamp": "[00:29-01:00]",
+  "source": "boomingbulls__JJ8nq27Pg-c",
+  "source_title": "Day 35: First Build Strategy, Then Psychology 🧠",
   "usefulness": 4
  },
  {
@@ -2642,15 +2721,15 @@
    "retest",
    "resistance turned support"
   ],
-  "setup": "A clear resistance level. Price breaks it with a candle that closes above the level (not just a wick), ideally a strong momentum/displacement candle that moves well away from the level.",
-  "entry": "Wait for price to come back and test the old resistance as support, then enter long at the retest as price moves up again ('entry LONG' marked at the retest point).",
-  "stop_loss": "Below the support (old resistance) level - the red stop box sits just under the retest level in the diagram.",
-  "target": "Target box drawn above the breakout high; no RR ratio stated on screen.",
-  "filters": "Check 1: candle must close above resistance. Check 2: strong momentum candle (still not a guarantee). Check 3: retest holds as support. Video also notes a retest does not always happen ('No retest' path shown).",
+  "setup": "A clear resistance level. Price breaks it and the candle closes above the level (not just a wick). A real breakout often shows strong momentum: price does not only cross the level but also moves far away from it (displacement).",
+  "entry": "After the breakout, if price comes back and tests the old resistance as support and then moves up again from there, that gives additional confirmation; the diagram marks 'entry LONG' at the retest point on support.",
+  "stop_loss": "Below the support (old resistance) level - red stop-loss box drawn just under the retest level in the diagram. Not stated verbally.",
+  "target": "Green target box drawn above the breakout high; no target rule or RR ratio stated.",
+  "filters": "Check 1: candle must close above resistance (wick-only break is risky). Check 2: displacement/strong momentum away from the level (but a strong candle is still no guarantee). Check 3: retest holds as support. Captions also note a retest does not always happen ('No retest' path shown).",
   "testable": true,
-  "code_hint": "R = resistance (e.g. prior N-bar high). Breakout bar: close > R and (close-open) > k*ATR(14) (displacement, k undefined). Then within M bars: low <= R*(1+tol) and close > R (retest holds) -> long at close. Stop = R - buffer (or retest bar low). Target = parameter (e.g. 2R) since none stated.",
+  "code_hint": "R = resistance (e.g. prior N-bar high). Breakout bar: close > R and (close-open) > k*ATR(14) and close - R > d*ATR (displacement; k, d undefined). Then within M bars: low <= R*(1+tol) and close > R (retest holds, price moves up again) -> long at close. Stop = R - buffer (or retest bar low). Target = parameter (e.g. 2R) since none stated.",
   "claimed_performance": null,
-  "timestamp": "[00:19]-[00:49]",
+  "timestamp": "[00:19]-[00:50]",
   "source": "boomingbulls__Mu5LM_akbrI",
   "source_title": "Breakout vs Fakeout: How to Identify a Real Breakout and Avoid Traps!",
   "usefulness": 4
@@ -2659,7 +2738,8 @@
   "name": "Failed breakout (wick above resistance, close back below) warning",
   "style": "intraday",
   "timeframes": [
-   "15m"
+   "15m",
+   "5m"
   ],
   "indicators": [],
   "concepts": [
@@ -2670,14 +2750,14 @@
    "liquidity"
   ],
   "setup": "Price trades above resistance intrabar.",
-  "entry": "No trade entry stated. Shown as a signal: if the candle goes above resistance but closes back below it, it may be a failed breakout; the example then drops well below the level. Entering on the wick alone is labelled risky.",
+  "entry": "No trade entry stated. Spoken: if price goes above resistance but the candle closes back below it, this can be a failed-breakout signal; entering only by seeing the wick can be risky. The example then drops well below the level.",
   "stop_loss": "Not stated.",
   "target": "Not stated.",
-  "filters": "Also shown on a range: long entry above range resistance falls 'back in range', trapping breakout buyers whose orders become liquidity.",
+  "filters": "Captions also show a range case: long entry just above range resistance, price comes back into the range, breakout buyers are trapped and their entries become liquidity.",
   "testable": true,
   "code_hint": "Flag bar where high > R and close < R as failed breakout; use as a filter to block long breakout entries, or study forward returns after the flag. No short rule given, so any short entry/stop/target must be parameterised.",
   "claimed_performance": null,
-  "timestamp": "[00:20]-[00:28], [00:56]-[01:02]",
+  "timestamp": "[00:19]-[00:29], [00:54]-[01:02]",
   "source": "boomingbulls__Mu5LM_akbrI",
   "source_title": "Breakout vs Fakeout: How to Identify a Real Breakout and Avoid Traps!",
   "usefulness": 4
@@ -2756,6 +2836,32 @@
   "timestamp": "[00:36]-[00:38]",
   "source": "boomingbulls__Np7prJZnJQo",
   "source_title": "How to Read Trading Charts? #trading #forex",
+  "usefulness": 2
+ },
+ {
+  "name": "Hammer / reversal candle at the low after a decline",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "reversal candle",
+   "hammer candle",
+   "swing low",
+   "downtrend exhaustion"
+  ],
+  "setup": "Price has been falling (drawn downtrend line) and reaches a low.",
+  "entry": "A hammer-type reversal candle (small body near the top, long lower wick) forms at the low; drawn arrow implies a long from there. Exact trigger (candle close, break of its high) not shown.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown; example arrow runs from the low back up to the prior swing area.",
+  "filters": "Only after a down move; candle must be at the low.",
+  "testable": true,
+  "code_hint": "On 5m bars: prior N-bar decline (e.g. close < close[N]); hammer = lower_wick >= 2*body and upper_wick small, low = lowest(low, N); long on next bar open or on break of hammer high; stop/target must be assumed (e.g. below hammer low, fixed R).",
+  "claimed_performance": null,
+  "timestamp": "[00:01-00:36]",
+  "source": "boomingbulls__oDAbyG_ZKjU",
+  "source_title": "How to use Reversal Candle in Trading? #trading",
   "usefulness": 2
  },
  {
@@ -2852,6 +2958,29 @@
   "timestamp": "[00:34-00:51]",
   "source": "boomingbulls__PKVViULXzvU",
   "source_title": "Master the patterns. Control the risk. Let the profits follow.",
+  "usefulness": 3
+ },
+ {
+  "name": "Bullish order block (O.B+) retest",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "order block",
+   "fair value gap",
+   "displacement candle"
+  ],
+  "setup": "Three-candle pattern: candle 1 small bullish, candle 2 large bullish displacement, candle 3 small bearish whose low remains above candle 1's high (gap between candle 1 high and candle 3 low). Candle 1's range (high to low) is marked as the bullish order block O.B+.",
+  "entry": "Sketch shows price later returning down into the O.B+ zone (touching candle 1 high line and dipping toward its low) and then rallying; entry at the zone is implied, exact trigger not shown.",
+  "stop_loss": "Not shown (zone low line drawn under candle 1, which may be the reference).",
+  "target": "Not shown; sketch shows a strong move up after the bounce.",
+  "filters": "Caption says order block is better than fair value gap; no other filters visible.",
+  "testable": true,
+  "code_hint": "Bullish OB at bar i-2 if close[i-2]>open[i-2], range of bar i-1 is large (e.g. > k*ATR) and bullish, and low[i] > high[i-2] (FVG). Zone = [low[i-2], high[i-2]]. Later, when low <= zone_high and close >= zone_low -> long. Stop/target must be assumed (e.g. stop below zone_low, fixed R:R) since not shown.",
+  "claimed_performance": null,
+  "timestamp": "[00:07]-[00:40]",
+  "source": "boomingbulls__PtloOrPMD-Y",
+  "source_title": "What is an Order Block? #forex #trading",
   "usefulness": 3
  },
  {
@@ -3070,6 +3199,33 @@
   "source": "boomingbulls__rWBH5R8myU4",
   "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
   "usefulness": 3
+ },
+ {
+  "name": "Power candle breakout of a multi-touch resistance",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "resistance",
+   "multiple touches",
+   "breakout",
+   "power candle",
+   "momentum candle"
+  ],
+  "setup": "A horizontal level (prior swing high) that price has touched and been rejected from several times while ranging below it.",
+  "entry": "A large-bodied bullish candle ('power candle') breaks and closes above the level; drawing implies going long on/after that candle. Exact trigger not shown.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown; example shows continuation rally after the break.",
+  "filters": "Level should have multiple prior touches (5-6 in the drawing); breakout candle must be visibly much larger than the range candles.",
+  "testable": true,
+  "code_hint": "On 5m bars: level = highest(high, N) of a range where >=3 bars came within x% of it without closing above; trigger when close > level and body = |close-open| >= k * avg_body(20) with close near high; long at next open; stop/target must be assumed (e.g. below power-candle low, fixed R).",
+  "claimed_performance": null,
+  "timestamp": "[00:08-00:51]",
+  "source": "boomingbulls__S_KmUlBla_o",
+  "source_title": "How to use Power Candle? #forex #trading",
+  "usefulness": 2
  },
  {
   "name": "Weekly Bollinger lower-band buy on large-cap stocks",
@@ -3609,6 +3765,32 @@
   "source": "boomingbulls__wxirWNzVr28",
   "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
   "usefulness": 3
+ },
+ {
+  "name": "Inside candle range breakout (Rule No.1, body-marked mother candle)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "inside candle",
+   "mother candle",
+   "range breakout",
+   "false breakout"
+  ],
+  "setup": "A large candle forms; subsequent candles stay inside its range. Mark the mother candle's range from its body (body top and body bottom drawn as dashed horizontal lines), not from the wicks.",
+  "entry": "Drawn example: price breaks above the upper line ('upside breakout') but then reverses and breaks below the lower line, which is captioned 'sell trade'. Exact entry trigger (close vs touch, which breakout counts) not shown.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Captions state plain inside candle theory is not profitable on its own; an additional 'small' rule is withheld for the next reel.",
+  "testable": true,
+  "code_hint": "mother = bar i; hi = max(open_i, close_i), lo = min(open_i, close_i); following bars inside [lo, hi]; signal sell on first close < lo (after an upside break that failed back inside, per drawing), buy on close > hi. Stop/target undefined.",
+  "claimed_performance": "Overlay text 'Reasons for a 60%+ win rate' (unverified, rule incomplete).",
+  "timestamp": "[00:20-00:45]",
+  "source": "boomingbulls__XDCW2kXVbc8",
+  "source_title": "Day 36: Learn The Advanced Inside Candle Setup 📊",
+  "usefulness": 2
  },
  {
   "name": "Mean reversion buy at AOI with rejection + big-body candle",
