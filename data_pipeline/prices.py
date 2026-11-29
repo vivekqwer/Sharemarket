@@ -74,10 +74,11 @@ def download(tickers: list[str], interval: str, period: str, out_dir) -> tuple[i
     return ok, failed
 
 
-def run_daily(universes=("indices", "nse", "sp500", "sti")):
+def run_daily(universes=("indices", "nse", "sp500", "sti"), period="max"):
+    """period='max' = full history; period='1mo' = incremental refresh (merged into existing parquet)."""
     for u in universes:
         tickers = symbols.load(u)["yahoo"].dropna().unique().tolist()
-        ok, failed = download(tickers, "1d", "max", DAILY_DIR / u)
+        ok, failed = download(tickers, "1d", period, DAILY_DIR / u)
         log.info("DAILY %s: ok=%d failed=%d", u, ok, len(failed))
         if failed:
             (DAILY_DIR / u / "_failed.txt").write_text("\n".join(failed))
@@ -93,6 +94,8 @@ def run_intraday(universes=("indices", "nifty50", "sti")):
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if mode == "daily-inc":
+        run_daily(period="1mo")
     if mode in ("daily", "all"):
         run_daily()
     if mode in ("intraday", "all"):

@@ -6,7 +6,7 @@ export type Candle = {
   sma50: number | null; sma200: number | null; rsi: number | null;
 };
 
-type Levels = { entry?: number | null; stop_loss?: number | null; target?: number | null };
+type Levels = { entry?: number | null; stop_loss?: number | null; target?: number | null; support?: number | null; resistance?: number | null };
 
 const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
@@ -36,6 +36,8 @@ export default function PriceChart({ candles, levels }: { candles: Candle[]; lev
     s200.setData(candles.filter((c) => c.sma200 !== null).map((c) => ({ time: c.time, value: c.sma200! })));
     if (levels?.stop_loss) cs.createPriceLine({ price: levels.stop_loss, color: down, lineStyle: LineStyle.Dashed, lineWidth: 1, title: "SL" });
     if (levels?.target) cs.createPriceLine({ price: levels.target, color: up, lineStyle: LineStyle.Dashed, lineWidth: 1, title: "Target" });
+    if (levels?.support) cs.createPriceLine({ price: levels.support, color: up, lineStyle: LineStyle.Dotted, lineWidth: 1, title: "Support" });
+    if (levels?.resistance) cs.createPriceLine({ price: levels.resistance, color: down, lineStyle: LineStyle.Dotted, lineWidth: 1, title: "Resistance" });
 
     const rsiChart = createChart(rsiRef.current, { ...base, timeScale: { ...base.timeScale, visible: false } });
     const rs = rsiChart.addLineSeries({ color: css("--accent"), lineWidth: 1, priceLineVisible: false });
@@ -47,7 +49,7 @@ export default function PriceChart({ candles, levels }: { candles: Candle[]; lev
     rsiChart.timeScale().fitContent();
     chart.timeScale().subscribeVisibleLogicalRangeChange((r) => r && rsiChart.timeScale().setVisibleLogicalRange(r));
     return () => { chart.remove(); rsiChart.remove(); };
-  }, [candles, levels?.stop_loss, levels?.target]);
+  }, [candles, levels?.stop_loss, levels?.target, levels?.support, levels?.resistance]);
 
   return (
     <div>

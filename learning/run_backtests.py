@@ -63,6 +63,8 @@ def main():
         r, _ = bt.run_strategy("weekly_200ma_touch", S.weekly_200ma_touch, data, max_bars=260)
         results.append({"market": name, "timeframe": "1w", **r.row()})
         print(f"  weekly_200ma_touch     n={r.trades} win={r.win_rate}% avgR={r.avg_r}", flush=True)
+        rb, _ = bt.run_strategy("random_weekly", S.random_weekly, data, max_bars=260)   # matched baseline
+        results.append({"market": name, "timeframe": "1w", **rb.row()})
 
     if universes:
         idx = [(t, df) for t, df in bt.load_daily("indices", ["IDX_NSEI", "IDX_NSEBANK", "IDX_BSESN", "IDX_GSPC", "IDX_STI"], min_rows=1000)]

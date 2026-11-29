@@ -1,0 +1,270 @@
+"""Worker supervisor: starts with the PC (Windows logon task) and keeps every data/research job running.
+
+Design
+- A pool of "helpers" (threads) runs scheduled jobs; HELPERS caps how many run at once (default 6, env HELPERS).
+  Heavy jobs (CPU/network hungry) are additionally limited by HEAVY_SLOTS (default 2): this PC is an i3 with 8 GB,
+  and more parallel network jobs from one IP only get it rate-limited (YouTube already blocks this IP).
+- Long-running scripts (YouTube captions, video frames, web dashboard) are kept alive as child processes.
+- Status of every job is written to data/workers/status.json (shown on the dashboard Admin page).
+- Single instance (data/workers/supervisor.pid). Stop with:  python -m workers.supervisor --stop
+Railway later: run `python -m workers.supervisor` as a separate worker service (see ROADMAP.md).
+"""
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+os.chdir(ROOT)
+for p in (ROOT, ROOT / "data_pipeline", ROOT / "learning"):
+    sys.path.insert(0, str(p))
+
+import psutil  # noqa: E402
+
+WDIR = ROOT / "data" / "workers"
+WDIR.mkdir(parents=True, exist_ok=True)
+LOGS = ROOT / "logs"
+LOGS.mkdir(exist_ok=True)
+STATUS = WDIR / "status.json"
+PIDFILE = WDIR / "supervisor.pid"
+PY = str(ROOT / ".venv" / "Scripts" / "python.exe") if (ROOT / ".venv" / "Scripts" / "python.exe").exists() else sys.executable
+
+HELPERS = int(os.getenv("HELPERS", "6"))
+HEAVY_SLOTS = int(os.getenv("HEAVY_SLOTS", "2"))
+NEWS_HELPERS = int(os.getenv("NEWS_HELPERS", "8"))     # threads inside the research batch (I/O bound)
+
+HEAVY = threading.Semaphore(HEAVY_SLOTS)
+_lock = threading.Lock()
+state: dict[str, dict] = {}
+
+
+def log(msg: str) -> None:
+    line = f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} {msg}"
+    with open(LOGS / "workers.log", "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
+
+def save_status() -> None:
+    with _lock:
+        tmp = STATUS.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(), "pid": os.getpid(), "helpers": HELPERS,
+                                   "heavy_slots": HEAVY_SLOTS, "jobs": state}, default=str), encoding="utf-8")
+        tmp.replace(STATUS)
+
+
+# ---------------------------------------------------------------- job bodies (python callables)
+def job_news_feed():
+    import news
+    return f"{news.collect()} new articles"
+
+
+def job_prices_daily():
+    import prices
+    prices.run_daily(period="1mo")
+    return "daily prices refreshed"
+
+
+def job_prices_intraday():
+    import prices
+    prices.run_intraday()
+    return "intraday (1m/5m/1h) collected"
+
+
+def job_signals():
+    import signals
+    signals.run()
+    return "signals rebuilt"
+
+
+def job_research():
+    from research import batch
+    s = batch.run(top_n=int(os.getenv("RESEARCH_TOP_N", "60")), helpers=NEWS_HELPERS, log=log)
+    return f"{s['counts']} ledger+{s['new_ledger_entries']}"
+
+
+def job_ledger():
+    from research import ledger
+    return str(ledger.resolve_open())
+
+
+def job_backtests():
+    """Weekly: refresh backtests so newly learned strategies are enabled/disabled by evidence."""
+    codes = []
+    for script in ("run_backtests.py", "gate_backtest.py"):
+        r = subprocess.run([PY, "-W", "ignore", str(ROOT / "learning" / script)], capture_output=True, text=True,
+                           timeout=4 * 3600, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        codes.append(r.returncode)
+    return f"exit codes {codes}"
+
+
+# name, interval seconds, function, heavy?, first-run delay seconds
+JOBS = [
+    ("news_feed", 20 * 60, job_news_feed, False, 5),
+    ("ledger_resolve", 60 * 60, job_ledger, False, 30),
+    ("prices_daily", 12 * 3600, job_prices_daily, True, 60),
+    ("signals", 12 * 3600, job_signals, True, 3 * 3600 // 4),          # after prices_daily
+    ("research_batch", 6 * 3600, job_research, True, 90 * 60),
+    ("prices_intraday", 24 * 3600, job_prices_intraday, True, 120),
+    ("backtests", 7 * 24 * 3600, job_backtests, True, 6 * 3600),
+]
+
+# long-running child processes kept alive: name, argv, log file, process marker, re-check hours after a clean finish
+VIDEOS_PER_DAY = os.getenv("VIDEOS_PER_DAY", "100")     # ~1.5 MB per Short -> ~150 MB/day (internet is mobile data)
+SERVICES = [
+    ("web_dashboard", [PY, "-m", "uvicorn", "app.main:app", "--app-dir", str(ROOT / "backend"), "--host", "127.0.0.1",
+                       "--port", os.getenv("PORT", "8000")], "web.log", str(ROOT / "backend"), 0.05),
+    ("youtube_captions", [PY, str(ROOT / "data_pipeline" / "youtube.py")], "youtube_worker.log",
+     str(ROOT / "data_pipeline" / "youtube.py"), 6),
+    # Shorts only, capped per day. Tier 2/3 = long videos (GBs of downloads), run manually when on unlimited internet:
+    #   python learning/video_pipeline.py --priority --tier 2 --no-audio
+    ("video_frames", [PY, "-W", "ignore", str(ROOT / "learning" / "video_pipeline.py"), "--priority", "--tier", "1",
+                      "--no-audio", "--limit", VIDEOS_PER_DAY], "video_worker.log",
+     str(ROOT / "learning" / "video_pipeline.py"), 24),
+]
+
+
+def python_cmdlines() -> list[tuple[int, str]]:
+    """(pid, lowercase cmdline) of Python processes only. Reading every process's cmdline is slow on Windows,
+    so filter by name first (cheap) and read cmdline only for python ones."""
+    out = []
+    for p in psutil.process_iter(["name", "pid"]):
+        try:
+            if "python" not in (p.info["name"] or "").lower() or p.pid == os.getpid():
+                continue
+            out.append((p.pid, " ".join(p.cmdline()).replace("/", "\\").lower()))
+        except Exception:
+            continue
+    return out
+
+
+def already_running(marker: str, procs: list[tuple[int, str]]) -> int | None:
+    marker = marker.replace("/", "\\").lower()
+    for pid, cl in procs:
+        if marker in cl:
+            return pid
+    return None
+
+
+def run_job(name, fn, heavy):
+    s = state[name]
+    if s.get("running"):
+        return
+    s["running"] = True
+    s["started"] = datetime.now(timezone.utc).isoformat()
+    save_status()
+    sem = HEAVY if heavy else None
+    try:
+        if sem:
+            sem.acquire()
+        log(f"START {name}")
+        t0 = time.time()
+        msg = fn()
+        s.update(ok=True, message=str(msg)[:300], seconds=round(time.time() - t0))
+        log(f"OK    {name} {s['seconds']}s {s['message']}")
+    except Exception as e:
+        s.update(ok=False, message=repr(e)[:300])
+        log(f"FAIL  {name}: {traceback.format_exc()[-600:]}")
+    finally:
+        if sem:
+            sem.release()
+        s["running"] = False
+        s["last_run"] = datetime.now(timezone.utc).isoformat()
+        s["next_due"] = time.time() + s["interval"]
+        save_status()
+
+
+def ensure_services(children: dict) -> None:
+    procs = python_cmdlines()
+    for name, argv, logname, marker, recheck_h in SERVICES:
+        s = state.setdefault(name, {"kind": "service"})
+        ch = children.get(name)
+        if ch is not None and ch.poll() is None:
+            s.update(running=True, pid=ch.pid)
+            continue
+        ext = already_running(marker, procs)
+        if ext is not None:
+            s.update(running=True, pid=ext, message="running")
+            continue
+        if name == "web_dashboard" and os.getenv("NO_WEB") == "1":
+            continue
+        if ch is not None and ch.poll() == 0 and "finished_at" not in s:
+            s["finished_at"] = time.time()
+            s["backoff_until"] = time.time() + recheck_h * 3600     # finished (or daily cap reached)
+            s["message"] = f"finished this round; next run in {recheck_h} h"
+            children.pop(name, None)
+            ch = None
+            continue
+        if time.time() < s.get("backoff_until", 0):
+            continue
+        s.pop("finished_at", None)
+        if ch is not None:
+            s["restarts"] = s.get("restarts", 0) + 1
+            s["backoff_until"] = time.time() + 120          # crash: no restart loop faster than every 2 min
+        out = open(LOGS / logname, "a", encoding="utf-8")
+        flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+        children[name] = subprocess.Popen(argv, cwd=str(ROOT), stdout=out, stderr=subprocess.STDOUT, creationflags=flags,
+                                          env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        s.update(running=True, pid=children[name].pid, started=datetime.now(timezone.utc).isoformat())
+        log(f"SERVICE started {name} pid={children[name].pid}")
+    save_status()
+
+
+def single_instance() -> bool:
+    if PIDFILE.exists():
+        try:
+            pid = int(PIDFILE.read_text())
+            p = psutil.Process(pid)
+            if p.is_running() and "supervisor" in " ".join(p.cmdline()).lower():
+                return False
+        except Exception:
+            pass
+    PIDFILE.write_text(str(os.getpid()))
+    return True
+
+
+def main():
+    if "--stop" in sys.argv:
+        if PIDFILE.exists():
+            try:
+                psutil.Process(int(PIDFILE.read_text())).terminate()
+                print("supervisor stopped (child services keep running; stop them from Task Manager if needed)")
+            except Exception as e:
+                print("not running:", e)
+        return
+    if not single_instance():
+        print("supervisor already running")
+        return
+    log(f"supervisor up pid={os.getpid()} helpers={HELPERS} heavy={HEAVY_SLOTS}")
+    now = time.time()
+    for name, interval, fn, heavy, delay in JOBS:
+        state[name] = {"kind": "job", "interval": interval, "heavy": heavy, "running": False, "next_due": now + delay}
+    children: dict = {}
+    pool = ThreadPoolExecutor(max_workers=HELPERS)
+    try:
+        while True:
+            try:
+                ensure_services(children)
+                t = time.time()
+                for name, interval, fn, heavy, delay in JOBS:
+                    s = state[name]
+                    if not s["running"] and t >= s["next_due"]:
+                        pool.submit(run_job, name, fn, heavy)
+                        s["next_due"] = t + 10**9        # reset by run_job when finished
+                save_status()
+            except Exception:
+                log("LOOP ERROR " + traceback.format_exc()[-500:])
+            time.sleep(30)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        PIDFILE.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    main()

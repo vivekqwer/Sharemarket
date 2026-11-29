@@ -46,6 +46,14 @@
 - Backtest result: only weekly 200-MA touch beats matched random; daily/intraday video strategies show no edge so far. Don't wire unproven strategies into signals.
 - Test account for local browser checks: devtest@example.com (users.db deleted after; never the user's real email).
 
+## Always-on workers (FAQ)
+- Logon task "TradeSignalWorkers" runs workers/supervisor.py (pythonw). Status: data/workers/status.json, log: logs/workers.log.
+- Stop: `.venv\Scripts\python.exe workers\supervisor.py --stop` (children keep running). venv python shows 2 processes (launcher+child) – not duplicates.
+- Internet is the user's phone (Airtel mobile, shared IPv4) → YouTube blocks often; data is metered → Shorts frames capped 100/day, long videos manual only.
+- PC is shared with heavy other projects (clipstudio_worker, social medi engin) → CPU 100%. Don't kill their processes.
+- User order (2026-11-29): learn ALL videos first, then build dashboard. Picks/Research UI pages deferred.
+- Research engine in research/ (gated verdicts + ledger). Conviction ≠ probability; accuracy judged by ledger.
+
 ## Status
 - Phase 1 data pipeline built (see BUILD_LOG.md, README.md). Data in D:\Sharemarket\data (gitignored).
 - Phase 2 dashboard MVP built (backend/, frontend/). Run steps in BUILD_LOG.md.

@@ -2869,6 +2869,633 @@
   "usefulness": 3
  },
  {
+  "name": "PPT - buy after FOMO/discount buyers' stop-losses are hit",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "panic point",
+   "stop-loss hunt",
+   "liquidity sweep",
+   "discount pullback",
+   "trend continuation",
+   "FOMO traders"
+  ],
+  "setup": "Strong trend (explosive rally with the biggest candle/move). Afterwards price pulls back with red candles into a 'discount' area where late buyers enter and place stop-losses below nearby candles/the pullback base.",
+  "entry": "Wait until price drops to the panic point where the discount buyers' stop-losses get hit. There, enter long on just one candle's rejection, or on a cross of that candle's high, or on its body.",
+  "stop_loss": "Below the rejection/entry candle.",
+  "target": "Not stated precisely; he expects 'momentum'/'rocket' after the stop hunt. Drawn arrows on chart point back up to and above the prior high.",
+  "filters": "Only in a clear trend (example is a strong uptrend). Speaker says to view the stop-hunt on the 1-minute chart.",
+  "testable": true,
+  "code_hint": "impulse = close/close.shift(N)-1 > X (strong uptrend); base_low = low of the first consolidation after the impulse (or recent swing low of pullback); sweep = low < base_low; trigger at bar i where sweep occurred and candle shows rejection (close > base_low or long lower wick); enter long when high[i] is crossed on next bars; SL = low[i]; exit at prior swing high or fixed RR (not given).",
+  "claimed_performance": "Calls the post-sweep move 'one of the OG momentum' moves; no win rate given.",
+  "timestamp": "[01:29]",
+  "source": "learner_gautammm__-siY8LnhnE8",
+  "source_title": "PPT Strategy Explain",
+  "usefulness": 4
+ },
+ {
+  "name": "Fade the biggest counter-trend candle (stay on path)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "shakeout candle",
+   "trap candle",
+   "trend continuation",
+   "liquidity / stop hunt of shorts"
+  ],
+  "setup": "Market is moving in one direction (example: falling gold). Within that move a single candle appears against the move that is the biggest candle of the entire move (example: a large green candle in a downtrend, back up toward a broken level).",
+  "entry": "After the big candle, if a red candle forms (opposite to the big candle, in the original direction), enter in the original direction (sell). He says entry is where it feels hardest to take the trade.",
+  "stop_loss": "Not stated verbally. On-screen position tool places the stop just above the big green candle's high (1.37 points, about 0.037%).",
+  "target": "Not stated verbally. On-screen path arrow and position tool target a lower horizontal line labelled 'decent level' (about 7.37 points, 0.197%, risk/reward 5.38). Live order shows TP 3731.42.",
+  "filters": "None stated beyond the candle being the largest of the whole move.",
+  "testable": true,
+  "code_hint": "In a downtrend (e.g. close < close[N] and lower highs), at bar i: green candle with range(i) == max(range) of the move since the swing high; if bar i+1 is red, sell at close of i+1; SL = high(i) (+buffer); TP = prior swing low / support or fixed RR (video shows ~5R). Mirror for uptrend with big red candle.",
+  "claimed_performance": "Live gold sell shown with floating P&L around +1,600 to +1,700 USD; speaker says he executed it in front of 20,000-25,000 live viewers (3 lots instead of 10) and mentions he earned 22 lakh rupees (context unclear).",
+  "timestamp": "[00:18]",
+  "source": "learner_gautammm__5okqrdV_ZPM",
+  "source_title": "Chart Reading Secrets Nobody Teaches You",
+  "usefulness": 3
+ },
+ {
+  "name": "Major liquidity selection by scale",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "liquidity",
+   "major vs minor levels",
+   "clean move origin"
+  ],
+  "setup": "Mark liquidity where a big clean move started (e.g. 5 consecutive large green candles, ~350-400 pips), not inside choppy areas.",
+  "entry": "No entry rule; level-selection rule only. Minor levels are valid only while price is in that area (for 10-20 pip targets); once price has moved far away, use the base/last extreme (major line). Prefer a level with no other liquidity between it and the current one (example: 85-pip clean gap = best level).",
+  "stop_loss": "Not stated",
+  "target": "If price falls gradually it will target exactly the origin level of the clean move.",
+  "filters": "Ignore choppy ('khichdi') zones; levels must come from clean moves.",
+  "testable": true,
+  "code_hint": "Find bars where N consecutive large same-colour candles start; mark the start price as major liquidity. Distance from current price decides whether minor (recent swing) or major levels are used. N, candle size and distance thresholds are not specified.",
+  "claimed_performance": null,
+  "timestamp": "[01:06]",
+  "source": "learner_gautammm__6rIAFIOySJo",
+  "source_title": "Advanced Liquidity Concepts Explained With Real-Life Example",
+  "usefulness": 3
+ },
+ {
+  "name": "Green above red at liquidity = buyers entering",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "liquidity",
+   "reaction vs action",
+   "candle colour change"
+  ],
+  "setup": "Price falls into and breaks a major liquidity level; while red candles continue there is no signal.",
+  "entry": "As soon as the market starts making green candles above the last red candle near the liquidity line, liquidity is respected and buyers are in; market wants to go up.",
+  "stop_loss": "Not stated",
+  "target": "Next liquidity above, chosen as the cleanest level with no intervening liquidity (85 pips in the example). Reaction could be 10-20 pips or 100-150 pips; if it turns into 'action' target the larger move.",
+  "filters": "Reaction = level hit, bounce, then continue in original direction; action = level hit then price flies away. Both are tradable per speaker.",
+  "testable": true,
+  "code_hint": "When low pierces major support level and a later candle closes green above the prior red candle's high (interpretation of 'green above red'), go long; target = next untouched resistance level. Exact trigger wording is ambiguous.",
+  "claimed_performance": null,
+  "timestamp": "[03:20]",
+  "source": "learner_gautammm__6rIAFIOySJo",
+  "source_title": "Advanced Liquidity Concepts Explained With Real-Life Example",
+  "usefulness": 3
+ },
+ {
+  "name": "50% of dominant candle reclaim",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "50% of big candle",
+   "fair value gap",
+   "dominance"
+  ],
+  "setup": "A very large red candle (largest seller dominance) after buyers lifted price from liquidity.",
+  "entry": "If price recovers at least 50% of that big red candle, the buyer gains courage and the big seller has lost; speaker says if this high is touched and price exits above, the market will go to the next liquidity level.",
+  "stop_loss": "Not stated",
+  "target": "Next liquidity level above (buyer's next target).",
+  "filters": "Same logic in reverse for sellers.",
+  "testable": true,
+  "code_hint": "Identify largest red candle in the leg; trigger long when close > (open+close)/2 midpoint of that candle (or its high per [07:34]); target next untouched swing high. Whether trigger is the 50% line or the high is ambiguous.",
+  "claimed_performance": null,
+  "timestamp": "[04:23]",
+  "source": "learner_gautammm__6rIAFIOySJo",
+  "source_title": "Advanced Liquidity Concepts Explained With Real-Life Example",
+  "usefulness": 3
+ },
+ {
+  "name": "Buyer tolerates one red candle unless its low breaks",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "failed seller",
+   "shooting star",
+   "low break invalidation"
+  ],
+  "setup": "Big seller failed (85-pip candle beaten) and liquidity touched; then a counter red candle/shooting star of about 50% the size (40-45 pips) appears.",
+  "entry": "Expect the buyer who beat the 100% candle to also beat the ~50% candle; price should still go up to the upper liquidity. Only after that liquidity is reached expect a fall.",
+  "stop_loss": "Implied invalidation: if a following candle breaks the low of that red candle, the buyer cannot hold.",
+  "target": "Upper liquidity level where buyers have not yet got proper liquidity.",
+  "filters": "If the market truly wanted to fall it would already have fallen without this back-and-forth.",
+  "testable": true,
+  "code_hint": "After a long signal, if a red candle forms with size ~50% of the beaten big candle, hold while subsequent lows stay above its low; exit if low is broken. Target next untouched resistance.",
+  "claimed_performance": null,
+  "timestamp": "[08:23]",
+  "source": "learner_gautammm__6rIAFIOySJo",
+  "source_title": "Advanced Liquidity Concepts Explained With Real-Life Example",
+  "usefulness": 3
+ },
+ {
+  "name": "Weak close at opposing liquidity invites reversal",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [
+   "volume (mentioned, not used)"
+  ],
+  "concepts": [
+   "liquidity",
+   "weak close",
+   "seller's area"
+  ],
+  "setup": "Price rallies into the seller's area (the liquidity line drawn earlier). When a seller withdraws, a single very large candle appears (~75 pips, largest of the move).",
+  "entry": "At the opposing line, a strong buyer would break out with a push; a weak close there (small candle) invites sellers, who push price back down.",
+  "stop_loss": "Not stated",
+  "target": "Lower liquidity (where the buyer re-enters).",
+  "filters": "Small candles = active fight (can have high volume); a big candle = no opposition, moves with least effort.",
+  "testable": false,
+  "code_hint": "Partially codable: at resistance, if the touching candle's body is small and close is near/below the level, signal short to next support. 'Weak close' is not quantified.",
+  "claimed_performance": null,
+  "timestamp": "[12:02]",
+  "source": "learner_gautammm__6rIAFIOySJo",
+  "source_title": "Advanced Liquidity Concepts Explained With Real-Life Example",
+  "usefulness": 3
+ },
+ {
+  "name": "PP - Panic Point reversal",
+  "style": "intraday",
+  "timeframes": [
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "panic point",
+   "trend reversal",
+   "bottom catching"
+  ],
+  "setup": "Market is falling sharply (a steep sell-off). The speaker calls the extreme of this fall the 'peak panic point'.",
+  "entry": "Buy near the bottom of the sharp fall, expecting the market to change its trend. The speaker says he entered slightly above the actual bottom. Chart shows a long position opened right at the low of the sell-off, just after a large green candle.",
+  "stop_loss": "Not stated verbally. The position tool on screen shows the stop just below the low of the fall (0.30133, about 0.49% risk).",
+  "target": "Not stated verbally. The position tool on screen shows target 13.14721 (21.46%) with risk/reward ratio 43.63.",
+  "filters": "None stated.",
+  "testable": false,
+  "code_hint": "Not codeable as stated: 'peak panic point' is not defined by any measurable condition (no rule for how large the fall must be or what confirms the bottom). Stop below swing low is only visible on the chart.",
+  "claimed_performance": "Speaker calls his silver PP trade a great trade ('mast trade'); position tool shows RR 43.63.",
+  "timestamp": "[00:05]",
+  "source": "learner_gautammm__iFDWG1-54vU",
+  "source_title": "Master PP & PPT Strategy",
+  "usefulness": 3
+ },
+ {
+  "name": "PPT - Panic Point in Trend (liquidity grab below support, resume trend)",
+  "style": "intraday",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "panic point in trend",
+   "liquidity grab",
+   "support break and reclaim",
+   "trend continuation",
+   "missed-bottom re-entry"
+  ],
+  "setup": "Market is in a trend (example: gold bullish/buying). It then forms a base ('surface') with support touched more than once. The bottom/first reversal has already been missed.",
+  "entry": "When the market falls and breaks the low of that support, takes liquidity, and comes back in the original trend direction, that move back is the PPT entry (buy in an uptrend). Exact trigger candle is not specified.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "Must be in the direction of the prevailing trend (he says PPT is a panic point but 'in trend').",
+  "testable": true,
+  "code_hint": "trend_up = close > close.shift(N) (or higher highs/higher lows); support = min(low) of a recent consolidation with >=2 touches; signal_long when low < support and close > support (wick below, close back above) while trend_up. SL/target must be chosen by the tester (e.g. below sweep low / fixed RR) because the video gives none.",
+  "claimed_performance": null,
+  "timestamp": "[00:36]",
+  "source": "learner_gautammm__iFDWG1-54vU",
+  "source_title": "Master PP & PPT Strategy",
+  "usefulness": 3
+ },
+ {
+  "name": "Lower-timeframe trade on profit-booking at an important level",
+  "style": "scalping",
+  "timeframes": [
+   "1m",
+   "15m",
+   "1h",
+   "1d"
+  ],
+  "indicators": [],
+  "concepts": [
+   "support",
+   "resistance",
+   "liquidity",
+   "profit booking",
+   "multi-timeframe"
+  ],
+  "setup": "Price has made a large move from support up to an important level (next resistance); higher-timeframe holders (15m, 1h, 1d) are likely to book profits there.",
+  "entry": "Not stated precisely; a 1-minute trader takes the small dip that happens at the level.",
+  "stop_loss": "Not stated.",
+  "target": "Speaker says the small dip at the level can give a 1:10 RR on 1-minute.",
+  "filters": "The level must be an important one.",
+  "testable": false,
+  "code_hint": "Not codable as stated: 'important level' is not defined and no entry trigger is given. Could be approximated by prior higher-timeframe swing highs, but that is not from the speaker.",
+  "claimed_performance": "1:10 RR on a 1-minute trade at the level (claimed).",
+  "timestamp": "[00:30]",
+  "source": "learner_gautammm__kqeMIzKY-Y8",
+  "source_title": "How Liquidity Works Around Support & Resistance",
+  "usefulness": 2
+ },
+ {
+  "name": "Stops-in-the-move: complicated rise holds, easy rise fails",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "stop (pause inside a move)",
+   "move quality",
+   "support from pullback levels"
+  ],
+  "setup": "Identify an up-move and count the 'stops' (pauses/small pullbacks) it made on the way up.",
+  "entry": "Not stated as an order; reading rule: if the rise made stops and price then falls easily, expect buyers at the stop and the fall not to sustain (bullish at stop). If the rise was easy with no stops, expect it to fall.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated; drawing shows a bounce from the stop level to above the prior high.",
+  "filters": "Easy fall into the stop -> stop likely gets taken; complicated/choppy fall -> the stop may not hold.",
+  "testable": true,
+  "code_hint": "On 1m: split an up-leg into pivot lows; stops = count of pullback pivots inside the leg. If stops >= 2 and the next decline reaches the most recent stop level with large bearish bars, buy at that level; if stops == 0 (straight rise), favour short on first reversal. Definitions of 'easy' vs 'complicated' (bar overlap/ pullback count) are assumptions.",
+  "claimed_performance": null,
+  "timestamp": "[00:45]",
+  "source": "learner_gautammm__lKJvDnU5jaw",
+  "source_title": "Every Trader Must Know This Chart Reading",
+  "usefulness": 3
+ },
+ {
+  "name": "Bearish entry candle after buyer attempts (breakdown candle)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "entry candle",
+   "full-body candle",
+   "buyer exhaustion",
+   "breakdown",
+   "hammer rejection"
+  ],
+  "setup": "Price has been going up / up-down repeatedly (buyers trying a lot), e.g. small pushes, a hammer, a weak two-sided candle near a swing high.",
+  "entry": "Enter on the candle that has a solid, dark full body and drops unexpectedly after those buyer attempts (a clear-cut 'tumbling' red candle).",
+  "stop_loss": "Not stated.",
+  "target": "Quick scalp momentum; no specific target given.",
+  "filters": "Not a hammer and not a weak two-sided candle; the drop must be sudden after buyer trials.",
+  "testable": true,
+  "code_hint": "Bearish candle with body/range >= ~0.7 and body > k * avg body of last N bars; preceded by N bars of overlapping up/down candles near a local high (several higher-wick probes, possibly a hammer). Short at close; scalp exit after M bars or fixed R. Thresholds are not given by the speaker.",
+  "claimed_performance": null,
+  "timestamp": "[00:04]",
+  "source": "learner_gautammm__mrETvakW7UY",
+  "source_title": "Entry Candle",
+  "usefulness": 3
+ },
+ {
+  "name": "Wait-and-read at liquidity level",
+  "style": "scalping",
+  "timeframes": [
+   "1m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity level",
+   "candle reading",
+   "overtrading"
+  ],
+  "setup": "A liquidity level is marked on the chart (shown as a prior low that price returns to).",
+  "entry": "Do not enter on the first touch. Watch the next 5 one-minute candles (5-minute candles for large 1h/1w levels) and read the candle where the level failed or where the move began; trade only clear pinpoint setups.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "Level size decides candle timeframe: small level -> 1m candles; big 1h/1w level -> 5m candles; 1h level -> 5-10 one-minute candles (stated inconsistently).",
+  "testable": false,
+  "code_hint": "Entry pattern ('a certain type of fight' in candles) is not defined; only the waiting rule (skip first touch, observe 5 bars) could be coded.",
+  "claimed_performance": "Doing this for a month will stop overtrading on liquidity.",
+  "timestamp": "[00:25]",
+  "source": "learner_gautammm__nnePGHkuNvY",
+  "source_title": "Liquidity Overtraders, Listen to This",
+  "usefulness": 2
+ },
+ {
+  "name": "Exhaustion momentum then first red candle short",
+  "style": "scalping",
+  "timeframes": [
+   "1m",
+   "1d"
+  ],
+  "indicators": [],
+  "concepts": [
+   "exhaustion",
+   "momentum",
+   "reversal"
+  ],
+  "setup": "Market has made a strong, extended move up using its full 'fuel' (exhaustion momentum).",
+  "entry": "When, after that exhausted move, a red candle forms, take the short there.",
+  "stop_loss": "Not stated in words; the on-screen short position box shows a small risk zone just above the top.",
+  "target": "Not stated in words; on-screen box shows a larger reward zone below (biggest fall expected).",
+  "filters": "Applies to any market per the speaker.",
+  "testable": true,
+  "code_hint": "Detect exhaustion: e.g. N-bar rate of change or count of consecutive bullish bars far above its rolling distribution. Signal = first bearish close after that. Short at close, SL above swing high, target multiple of risk. Thresholds are not given by the speaker.",
+  "claimed_performance": "Says he predicted the gold short at the top for this reason.",
+  "timestamp": "[01:07]",
+  "source": "learner_gautammm__qbLOHtDLuXs",
+  "source_title": "Price Action Exhaustion Candle",
+  "usefulness": 3
+ },
+ {
+  "name": "Retracement attempt count (max 3 attempts)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "retracement",
+   "failed attempts",
+   "trend vs volatility"
+  ],
+  "setup": "Market in a breakout mood: it moves up, retraces, then repeatedly tries to go higher.",
+  "entry": "No explicit entry. Stated rule: if price is at liquidity it reacts in one go (may trap 1-2 times); if it has to rise after a retracement it does so on the 2nd or at most 3rd attempt. If it still falls after 3 attempts, that is a trend in the other direction. More than 3 retracements means no trend (volatile or already negative trend).",
+  "stop_loss": "Not stated",
+  "target": "Not stated",
+  "filters": "Normally 1-2 retracements; 3 retracements is a lot and 'only BTC does that'.",
+  "testable": true,
+  "code_hint": "Track attempts to break a recent swing high after a pullback; if 3 attempts fail (no close above high) treat as bearish trend signal; if >3 retracements classify as volatile/no-trend. Attempt definition is not given by speaker and must be assumed.",
+  "claimed_performance": "Speaker says you can backtest it as many times as you want (no numbers given).",
+  "timestamp": "[00:49]",
+  "source": "learner_gautammm__RMVZzhA9_fU",
+  "source_title": "Deep Candle Psychology | Explained With Real Examples",
+  "usefulness": 2
+ },
+ {
+  "name": "Early seller wick signals pattern break",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "upper wick",
+   "seller footprint",
+   "pattern change"
+  ],
+  "setup": "A repeating pattern where each push up ends with a seller wick (candle goes up then falls back) followed by a drop; pattern repeated several times on both sides (buy low/short high worked ~5 times).",
+  "entry": "No explicit entry. When the upper wick appears earlier in the push than in previous pushes (the first candle where the wick came early), expect the market to break the pattern and fall. Speaker did not take the sell side (reason not given).",
+  "stop_loss": "Not stated",
+  "target": "The lower liquidity level (chart line, not specified).",
+  "filters": "After a pattern has been obvious/repeated many times, the market is expected to change it.",
+  "testable": false,
+  "code_hint": "Partially codable: detect upper-wick candles at each swing attempt and compare at which bar of the leg the first wick appears; signal when it appears earlier than in prior legs. 'Earlier' and the wick size are not defined.",
+  "claimed_performance": null,
+  "timestamp": "[02:27]",
+  "source": "learner_gautammm__RMVZzhA9_fU",
+  "source_title": "Deep Candle Psychology | Explained With Real Examples",
+  "usefulness": 2
+ },
+ {
+  "name": "Green candle near liquidity without touching = opposite liquidity",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "liquidity",
+   "rejection before level",
+   "direction change"
+  ],
+  "setup": "Market falling sharply toward a nearby lower liquidity level (e.g. 4 consecutive and increasingly large red candles); logically no green candle should form before the level is touched.",
+  "entry": "If a green candle closes near the liquidity level without touching it, the market does not want that liquidity and will go for the opposite (upper) liquidity; direction changes. Buyers should not step in before the level is reached.",
+  "stop_loss": "Not stated",
+  "target": "Opposite liquidity level. Speaker mentions a ~220-point move to the yellow line that he chose not to give as a target.",
+  "filters": "Key condition stated as 'without breaking this line' (the line itself is shown only on chart).",
+  "testable": true,
+  "code_hint": "Define liquidity levels as untouched swing highs/lows. When price is within X points of the lower level after N consecutive red candles and a candle closes green with low > level, signal long toward the nearest untouched upper level. X and N are not given.",
+  "claimed_performance": "Speaker estimates 70-90% chance the yellow line would be touched before the green candle appeared; no backtest figures.",
+  "timestamp": "[07:15]",
+  "source": "learner_gautammm__RMVZzhA9_fU",
+  "source_title": "Deep Candle Psychology | Explained With Real Examples",
+  "usefulness": 2
+ },
+ {
+  "name": "Liquidity taken first decides the winner",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "liquidity",
+   "virgin area levels",
+   "buyer vs seller fight"
+  ],
+  "setup": "A big sell level above and a buyer level below; both sides fighting in between. Levels are created from virgin areas.",
+  "entry": "Whichever liquidity the market touches first decides the winner. If the upper liquidity is taken first, the market will then try to touch the lower liquidity (and vice versa).",
+  "stop_loss": "Not stated",
+  "target": "The other (pending) liquidity level.",
+  "filters": "Corrected at [10:51]: liquidity-to-liquidity moves happen mostly when the market is sideways and wants to flush both parties. In a trending market, if one liquidity is touched it will mostly not take support at the other; a new trend forms instead.",
+  "testable": false,
+  "code_hint": "Contradictory between [07:41] and [10:51]; a regime filter (sideways vs trending) would be required and is not defined.",
+  "claimed_performance": null,
+  "timestamp": "[08:42]",
+  "source": "learner_gautammm__RMVZzhA9_fU",
+  "source_title": "Deep Candle Psychology | Explained With Real Examples",
+  "usefulness": 2
+ },
+ {
+  "name": "Liquidity magnet: trade toward the nearer of support/resistance",
+  "style": "swing",
+  "timeframes": [
+   "1d"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity magnet",
+   "support",
+   "resistance",
+   "target selection",
+   "directional bias"
+  ],
+  "setup": "Draw the support (lower liquidity) and resistance (upper liquidity) of the current structure.",
+  "entry": "Determine which level price is nearer to. If nearer resistance, the magnet is up: look for trades toward resistance. If nearer support, the magnet is down: look for trades toward support. No specific entry trigger given.",
+  "stop_loss": "Not stated.",
+  "target": "The nearer liquidity level: resistance when price is near resistance; at least support when price is near support.",
+  "filters": "Trade only in the direction of the magnet.",
+  "testable": true,
+  "code_hint": "res = rolling_max(high, N); sup = rolling_min(low, N); if (res - close) < (close - sup): bias = long, target = res; else: bias = short, target = sup. Entry/stop must be chosen by the tester (video gives none); test as a bias filter (e.g. % of times price touches the nearer level before the farther one).",
+  "claimed_performance": null,
+  "timestamp": "[00:19]",
+  "source": "learner_gautammm__sfKQdkSTxTY",
+  "source_title": "Why Price Moves Towards Liquidity Magnets",
+  "usefulness": 3
+ },
+ {
+  "name": "Best-level marking rules",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "virgin levels",
+   "trend change level",
+   "biggest candles",
+   "minor vs major levels"
+  ],
+  "setup": "Mark levels on the completed chart (hindsight).",
+  "entry": "Level selection only: (1) levels are not in sharp falls, they form at the retracement after a fall; (2) the best ('God') level is where the trend changed from bullish to bearish, ideally a structure containing 10-12 smaller levels; (3) mark every point where price rose then fell; (4) a level is valid only if no later price line intersects it (unused/untouched); (5) in a sharp fall, look at turning points with the biggest candles; (6) prefer the level whose subsequent fall was largest (1000-pip fall beats 290-pip fall).",
+  "stop_loss": "Not stated",
+  "target": "Not applicable",
+  "filters": "Avoid 'chhapri'/average levels when looking for five-star trades; minor levels are only for small retracements.",
+  "testable": true,
+  "code_hint": "Find swing highs (pivot) where trend flips; discard any whose price has been traded through since; score each by size of the move away from it; take highest-scoring as best level, others as minor.",
+  "claimed_performance": null,
+  "timestamp": "[00:17]",
+  "source": "learner_gautammm__sLRv2LdDIzw",
+  "source_title": "How to Find Perfect Liquidity Levels",
+  "usefulness": 3
+ },
+ {
+  "name": "Failed breakout at best level then CHoCH short",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [
+   "9 EMA (mentioned as any-strategy-works after the setup)"
+  ],
+  "concepts": [
+   "best level",
+   "liquidity grab",
+   "failed breakout",
+   "change of character (CHoCH)"
+  ],
+  "setup": "Price rallies into the best (virgin, trend-change) level. Before touching it, sellers enter early and get stopped ('nautanki'); buyers are invited and show one of their biggest moves. Market makes up to three attempts at the level without breaking out and ejects the biggest buyer (example 150 pips).",
+  "entry": "Do not short at the level blindly; be an observer. Enter after the level fails: once it breaks/falls and a proper CHoCH is confirmed (three attempts, big candle, no breakout, biggest buyer ejected). Speaker says after this even a 9 EMA strategy will be profitable.",
+  "stop_loss": "Not stated. Speaker says one or two stop-loss hits do not matter if you fought at the right place.",
+  "target": "Level 1, then level 2 (next marked levels below); destiny described as 'much lower'.",
+  "filters": "If the market intended a breakout, it would not eject such a large buyer; levels work only when combined with price action before the touch.",
+  "testable": true,
+  "code_hint": "At best resistance level: count touches within X of level (<=3) with no close above; when price closes below the low of the largest bullish leg's origin (buyer ejected / CHoCH), short; targets = next two marked support levels. X and CHoCH definition must be assumed.",
+  "claimed_performance": "Speaker claims 'any strategy, even 9 EMA, will give profit' after this setup; no figures.",
+  "timestamp": "[09:51]",
+  "source": "learner_gautammm__sLRv2LdDIzw",
+  "source_title": "How to Find Perfect Liquidity Levels",
+  "usefulness": 3
+ },
+ {
+  "name": "First red candle momentum from level",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "first momentum",
+   "retest of high"
+  ],
+  "setup": "Price at a marked level.",
+  "entry": "From the first red candle at the level expect about a 150-point (100-pip) fall. If price goes back to break the high again, expect another fall from there.",
+  "stop_loss": "Not stated",
+  "target": "About 100 pips (stated as 150 points / 100 pips).",
+  "filters": "Market can fall before the level or after it; depends on price action, past move, scenario, news and trend.",
+  "testable": false,
+  "code_hint": "Vague: 'first red candle' at level not defined; could test short on first red close within X of level with 100-pip target.",
+  "claimed_performance": null,
+  "timestamp": "[06:00]",
+  "source": "learner_gautammm__sLRv2LdDIzw",
+  "source_title": "How to Find Perfect Liquidity Levels",
+  "usefulness": 3
+ },
+ {
+  "name": "Short from resistance chop, partial exit at mid-move stop (support)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "stop (pause inside a move)",
+   "support",
+   "resistance",
+   "partial exit",
+   "breakdown"
+  ],
+  "setup": "Price has rallied from a range low back up to the range-top resistance line. Inside that rally there is a 'stop' (a pause/base in the middle of the move), marked with a horizontal line; that stop acts as support.",
+  "entry": "After price goes up and chops/'troubles' around the resistance for a while, take the trade when a red candle forms there (drawn near the resistance line after the chop).",
+  "stop_loss": "Not stated.",
+  "target": "Partial exit at the mid-move stop (support) level. If unlucky, exit with micro profit. If the stop level breaks down, hold for a big move ('big money for this level').",
+  "filters": "If price falls quickly (early) to the stop level, the chance of it taking support there is higher (i.e. expect a bounce there).",
+  "testable": true,
+  "code_hint": "On 1m bars: resistance = prior range high; detect a rally leg from range low to resistance; stop_level = low of the last consolidation/pivot low inside that leg. When price trades near resistance for N bars (chop) and a bearish candle closes, short at close. Book 50% at stop_level; if close < stop_level, trail remaining for extension. Definitions of 'stop' and 'chop' are approximations of the drawing.",
+  "claimed_performance": null,
+  "timestamp": "[00:06]",
+  "source": "learner_gautammm__uJrNki5ub_U",
+  "source_title": "How to support work stop",
+  "usefulness": 3
+ },
+ {
+  "name": "Trend pullback to liquidity line + one green candle",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity",
+   "trend continuation",
+   "retest of level",
+   "swing high target"
+  ],
+  "setup": "Trend/direction is clear (example: strong up-leg in gold after a re-entry from the lows). A horizontal 'liquidity' line (yellow line) is drawn at the level from which the last up-leg started / a prior pullback low.",
+  "entry": "Price pulls back, touches the liquidity line and leaves it; when a small green candle forms on the liquidity line, buy.",
+  "stop_loss": "A '1-minute stop loss' (tight stop). On screen the stop is just below the liquidity line / green candle low: 1.73 points (0.035%).",
+  "target": "Swing high. Stated risk-reward 1:4.82 (on-screen target 8.34 points, 0.171%).",
+  "filters": "Only when the trend is clear ('father-level trend behind you').",
+  "testable": true,
+  "code_hint": "trend_up (e.g. higher highs/lows or close > close[N]); level = low of the bar that started the last impulse leg or last pullback low; signal when low <= level*(1+tol) and close > open (green) and close > level; entry next open; SL = min(low, level) - small buffer; TP = most recent swing high; expect RR ~4-5 when stop is tight.",
+  "claimed_performance": "Speaker claims 'god level' accuracy and 'god level' risk-reward; example RR 1:4.82.",
+  "timestamp": "[00:12]",
+  "source": "learner_gautammm__UK6IBnhRUek",
+  "source_title": "Liquidity Sikh Lo Guys!",
+  "usefulness": 3
+ },
+ {
+  "name": "Counter-trend short only after sideways chop then breakdown",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "counter-trend",
+   "consolidation",
+   "breakdown",
+   "change of character (CHoCH)"
+  ],
+  "setup": "Price at a level where a fall could start (shown at the swing-high level). Trade is against the prevailing trend.",
+  "entry": "Do not short immediately; wait for the market to make one or two sideways/choppy candles ('khichdi') and then break down; then short. He adds the market may create a CHoCH there before a simple fall.",
+  "stop_loss": "Not stated verbally. On-screen short tool shows stop 3.46 points (0.071%) above the high.",
+  "target": "Not stated verbally. On-screen target 4.83 points (0.099%).",
+  "filters": "Applies only when trading against the trend.",
+  "testable": false,
+  "code_hint": "Vague: level is chosen visually and 'one or two chop candles' is not defined. Approximation would be: at a prior swing-high level, N small-range candles then close below their low -> short; but the speaker gives no stop/target rule.",
+  "claimed_performance": null,
+  "timestamp": "[00:44]",
+  "source": "learner_gautammm__UK6IBnhRUek",
+  "source_title": "Liquidity Sikh Lo Guys!",
+  "usefulness": 3
+ },
+ {
   "name": "Obvious-level stop hunt into demand zone (SMC trap)",
   "style": "scalping",
   "timeframes": [

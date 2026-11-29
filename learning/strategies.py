@@ -138,6 +138,45 @@ def random_baseline(df, every=10, rr=RR):
     return _both(_frame(m & up, 1, df.close - 1.5 * a, df.close, rr), _frame(m & ~up, -1, df.close + 1.5 * a, df.close, rr))
 
 
+def _rsi(c, n=14):
+    d = c.diff()
+    g = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    l = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - 100 / (1 + g / l.replace(0, np.nan))
+
+
+def make_trend_gate(bench: pd.Series, stop_atr=2.0, tgt_atr=3.0):
+    """Vectorised version of the research engine's TECHNICAL BUY gate (no news/fundamentals - those cannot be
+    backtested): weekly trend up, daily trend up, momentum ok (MACD hist>0, RSI<75), beats benchmark over 3-6m,
+    not extended (<4 ATR over 50-day). Fresh signal only. Stop 2 ATR, target 3 ATR, 20-bar horizon."""
+    def fn(df):
+        c = df["close"]
+        a = atr(df)
+        wk = df.resample("W-FRI").agg({"close": "last"}).dropna()
+        wma = wk.close.rolling(30).mean()
+        w_up = ((wk.close > wma) & (wma > wma.shift(4))).shift(1)           # known from the previous week's close
+        w_up = w_up.reindex(df.index, method="ffill").fillna(False).astype(bool)
+        d_up = c > c.rolling(200).mean()
+        macd = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean()
+        hist = macd - macd.ewm(span=9, adjust=False).mean()
+        mom = (hist > 0) & (_rsi(c) < 75)
+        b = bench.reindex(df.index, method="ffill")
+        rs = ((c / c.shift(63) - b / b.shift(63)) + (c / c.shift(126) - b / b.shift(126))) / 2
+        ext = (c - c.rolling(50).mean()) / a <= 4
+        gate = w_up & d_up & mom & (rs > 0) & ext
+        fresh = gate & ~gate.shift(1, fill_value=False)
+        return pd.DataFrame({"side": 1, "stop": c - stop_atr * a, "target": c + tgt_atr * a})[fresh]
+    return fn
+
+
+def random_long_2_3(df, every=10):
+    """Matched baseline for the trend gate: random long entries with the same 2 ATR stop / 3 ATR target."""
+    a = atr(df)
+    c = df["close"]
+    m = pd.Series(np.arange(len(df)) % every == 0, index=df.index)
+    return pd.DataFrame({"side": 1, "stop": c - 2 * a, "target": c + 3 * a})[m]
+
+
 def random_weekly(df, every=65):
     """Matched baseline for weekly_200ma_touch: random long entry every ~13 weeks, same 20% stop, no target, same hold."""
     c = df["close"]

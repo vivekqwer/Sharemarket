@@ -1,6 +1,6 @@
 # Trading Principles & System Ideas
 
-## Risk management (113)
+## Risk management (126)
 - Long-term investing only; do not use leverage or treat it as gambling [03:06].  _(src: 03vmP-pS7AY)_
 - Take max two trades (one NQ, one gold) in the session [00:00].  _(src: 1UZ-_nwjSDY)_
 - After a stop-out on a trade, do not re-enter the same idea ('when a trade wounds you, don't enter it again') [02:01].  _(src: 1UZ-_nwjSDY)_
@@ -112,10 +112,23 @@
 - When giving signals on Telegram he books rather than holding long. [06:06]  _(src: ZCioXqVCP9c)_
 - Swing trade: hold to stop loss and beyond target so reward exceeds risk; add quantity on new breakout. [05:05]  _(src: ZCioXqVCP9c)_
 - Bigger stop losses would avoid one-candle stop-outs but he dislikes large stops. [05:05]  _(src: ZCioXqVCP9c)_
+- Speaker frames risk as proportional to ambition: bigger financial goals require accepting larger possible losses (lakhs for millionaire, crores for crorepati). No position-sizing or stop rule is given.  _(src: H-0nyJVSVD4)_
+- Stop-loss goes just below the single rejection candle used for entry.  _(src: -siY8LnhnE8)_
+- Speaker says he took 3 lots instead of his usual 10 on this live trade (reduced size).  _(src: 5okqrdV_ZPM)_
+- On-screen stop is placed just beyond the big candle's extreme; RR on the tool is about 5.4 (visual only).  _(src: 5okqrdV_ZPM)_
+- On-screen position tool for the silver PP trade: stop about 0.49% below entry at the low, target about 21.46% away, RR 43.63 (visual only, not stated verbally).  _(src: iFDWG1-54vU)_
+- Avoid overtrading at liquidity levels; take only clear pinpoint trades.  _(src: nnePGHkuNvY)_
+- Avoid trades with small potential ('very small point'); speaker skipped setups he judged too small.  _(src: RMVZzhA9_fU)_
+- Do not enter as buyer before price reaches the level ('buyer should not step in before time').  _(src: RMVZzhA9_fU)_
+- One or two stop-loss hits are acceptable if the trade was taken at the right place.  _(src: sLRv2LdDIzw)_
+- Do not fight at the level itself; wait until the big buyer loses.  _(src: sLRv2LdDIzw)_
+- Take partial exit at the support (stop) level; accept micro profit if the scenario does not develop.  _(src: uJrNki5ub_U)_
+- Use a tight stop (he calls it a 1-minute stop loss) just beyond the liquidity line, enabling RR around 1:4.8.  _(src: UK6IBnhRUek)_
+- On-screen earlier long from the lows: Stop 3.68 (0.076%), Target 17.10 (0.352%), RR 4.65 (visual only).  _(src: UK6IBnhRUek)_
 - Stop goes beyond the zone, not at the obvious level where everyone's stop is.  _(src: -0LWyewSWzw)_
 - Tight stop just below the option low; small risk vs large reward (RR box > 1:5).  _(src: qx16jIz1qjo)_
 
-## Psychology & discipline (91)
+## Psychology & discipline (115)
 - Buy low, sell high: people buy at all-time highs due to media euphoria and avoid buying in crashes due to fear [00:00], [07:12]-[08:13].  _(src: 03vmP-pS7AY)_
 - The market bounces when news is most negative [04:08].  _(src: 03vmP-pS7AY)_
 - Fear breaking risk management, not taking trades; after an SL confidence drops and traders become fearful [06:05].  _(src: 1UZ-_nwjSDY)_
@@ -206,9 +219,33 @@
 - Accept whatever happens in trading [07:07].  _(src: YEmDA434atA)_
 - Accept losses on valid setups as normal for intraday traders. [02:02]  _(src: ZCioXqVCP9c)_
 - As a technical trader he only reads the current chart and changes view as market changes. [00:00]  _(src: ZCioXqVCP9c)_
+- No risk, no reward: if you are not willing to take risk you will not move to the next level.  _(src: H-0nyJVSVD4)_
+- Wanting large wealth means accepting the possibility of large losses.  _(src: H-0nyJVSVD4)_
+- In a trending market people are afraid to enter because they wait for a discount; this FOMO is exploited.  _(src: -siY8LnhnE8)_
+- Beginner/retail traders buy the discount and place obvious stop-losses below nearby candles; the market hits these before moving.  _(src: -siY8LnhnE8)_
+- Do not be the trader waiting for a discount; wait for that trader to panic and get stopped out.  _(src: -siY8LnhnE8)_
+- Big candles are made by the market to throw you off your path: to make existing shorts exit and to scare new entrants.  _(src: 5okqrdV_ZPM)_
+- A pro is not someone who memorized chart patterns, head-and-shoulders or SMC markings on recorded charts, but someone who does not deviate from the path when such a candle forms live.  _(src: 5okqrdV_ZPM)_
+- The trade that feels most uncomfortable (you feel trapped whether you buy or sell) usually gives the biggest reward.  _(src: 5okqrdV_ZPM)_
+- Build enough knowledge to execute the trade that others hesitate to take.  _(src: 5okqrdV_ZPM)_
+- Big candles scare the opposing side, which stops adding positions; this is the logic behind fair value gaps.  _(src: 6rIAFIOySJo)_
+- When a big seller withdraws, a large low-effort candle follows.  _(src: 6rIAFIOySJo)_
+- A defeated seller waits for 'his area' (liquidity) to try again.  _(src: 6rIAFIOySJo)_
+- Big players exit at important levels rather than sit through the drama there after taking most of the move.  _(src: kqeMIzKY-Y8)_
+- Speaker says recognising stops needs chart mastery; he identifies them at a glance.  _(src: lKJvDnU5jaw)_
+- Do not be desperate to buy on the first touch of liquidity.  _(src: nnePGHkuNvY)_
+- Observe level reactions daily for a month to build pattern recognition.  _(src: nnePGHkuNvY)_
+- The market 'protects' one side (repeatedly leaving liquidity 10-20 points away) and then traps exactly that side; the side it ejects is the one that gets paid.  _(src: RMVZzhA9_fU)_
+- Change your perspective when the market surprises you (e.g. a hammer or unexpected green candle).  _(src: RMVZzhA9_fU)_
+- Candle psychology is buyer/seller psychology and applies to NIFTY as well.  _(src: RMVZzhA9_fU)_
+- Focus first on where the liquidity is before thinking about a trade.  _(src: sfKQdkSTxTY)_
+- No secret ingredient; just observation.  _(src: sLRv2LdDIzw)_
+- Be an observer at the level and act only after one side has clearly lost.  _(src: sLRv2LdDIzw)_
+- Keep it simple: one drawn line instead of stacking many indicators and settings.  _(src: UK6IBnhRUek)_
+- Do not go against the trend without waiting for consolidation and a breakdown.  _(src: UK6IBnhRUek)_
 - Obvious support/resistance with many touches is where retail stops cluster; expect it to be hunted.  _(src: -0LWyewSWzw)_
 
-## Ideas to improve the platform (102)
+## Ideas to improve the platform (128)
 - Regime alert: Nifty weekly close at/below 200-week MA or below weekly lower Bollinger Band as long-term accumulation signal.  _(src: 03vmP-pS7AY)_
 - Add Nifty P/E valuation band (e.g. <=19-20x) as a fundamental filter for long-term buys.  _(src: 03vmP-pS7AY)_
 - Historical drawdown table cited: 2021-22 -17%, COVID -38%, 2018 -14%, commodity downturn -22%, 2010-11 debt crisis, GFC -60%, dot-com -53%/-39%.  _(src: 03vmP-pS7AY)_
@@ -308,11 +345,37 @@
 - Breaker-block detection as a signal feature. [07:08]  _(src: ZCioXqVCP9c)_
 - Bias filter from 1h wick rejection candle. [01:01]  _(src: ZCioXqVCP9c)_
 - Trap detection around PDC and round numbers (Nifty 100-point levels). [04:04]  _(src: ZCioXqVCP9c)_
+- Mark the low of the first consolidation after a strong impulse as a 'FOMO stop' level and alert when price sweeps it and prints a rejection candle.  _(src: -siY8LnhnE8)_
+- Use rejection candle high-break as the entry trigger with stop under that candle.  _(src: -siY8LnhnE8)_
+- Detect 'largest candle of the current swing' that is counter to the swing direction and flag the next opposite-colour candle as a continuation entry.  _(src: 5okqrdV_ZPM)_
+- Show an alert/warning that a large counter-trend candle may be a shakeout rather than a reversal.  _(src: 5okqrdV_ZPM)_
+- Mark origin of clean multi-candle moves as major levels and rank by gap to the next level.  _(src: 6rIAFIOySJo)_
+- Alert when price reclaims 50% of the largest opposing candle in the current leg.  _(src: 6rIAFIOySJo)_
+- Flag unusually large candles relative to the leg as a sign one side withdrew.  _(src: 6rIAFIOySJo)_
+- Alert when price in an established uptrend wicks below a multi-touch support low and closes back above it (PPT liquidity-grab continuation).  _(src: iFDWG1-54vU)_
+- Tag trades as reversal (PP) vs trend-continuation-after-sweep (PPT) for separate performance tracking.  _(src: iFDWG1-54vU)_
+- Mark higher-timeframe support/resistance and alert lower-timeframe traders when price arrives after a large one-directional move (profit-booking zone).  _(src: kqeMIzKY-Y8)_
+- Move-quality feature: count pullbacks/pauses within each impulse leg and use it to rate whether a later pullback is likely to hold.  _(src: lKJvDnU5jaw)_
+- Candle-quality scanner: flag full-body bearish candles that appear right after a cluster of small two-sided candles/hammers at a local high.  _(src: mrETvakW7UY)_
+- Cooldown filter: suppress signals on the first touch of a marked liquidity level and require N bars of confirmation.  _(src: nnePGHkuNvY)_
+- Exhaustion alert: flag extreme extended moves and arm a reversal signal on the first opposite-colour candle.  _(src: qbLOHtDLuXs)_
+- Count failed attempts at a swing high/low and flag when the count reaches 3.  _(src: RMVZzhA9_fU)_
+- Flag a green close within a small distance of an untouched support level (near-miss rejection) as a possible direction change.  _(src: RMVZzhA9_fU)_
+- Track which of two nearby untouched levels is hit first.  _(src: RMVZzhA9_fU)_
+- Show a 'magnet side' bias indicator: distance of price to nearest support vs resistance, with that level as the default target.  _(src: sfKQdkSTxTY)_
+- Use the nearer S/R level as an automatic take-profit suggestion.  _(src: sfKQdkSTxTY)_
+- Auto-mark virgin swing levels and rank by size of the move that left them.  _(src: sLRv2LdDIzw)_
+- Count attempts at a level and raise a CHoCH alert when the origin of the largest opposing leg is broken.  _(src: sLRv2LdDIzw)_
+- Show level 1 / level 2 targets automatically after a signal.  _(src: sLRv2LdDIzw)_
+- Auto-mark pivot lows inside an impulse leg as potential support 'stops' and alert when price returns to them.  _(src: uJrNki5ub_U)_
+- Flag fast drops into such a level as higher bounce probability.  _(src: uJrNki5ub_U)_
+- Auto-draw the origin level of the most recent impulse leg and alert on a retest with a bullish candle in an uptrend.  _(src: UK6IBnhRUek)_
+- For counter-trend signals, require a short consolidation and a range breakdown before triggering.  _(src: UK6IBnhRUek)_
 - Flag 'obvious' multi-touch levels as liquidity pools rather than entry levels; alert when swept into a demand zone.  _(src: -0LWyewSWzw)_
 - Show ATM option premium alongside the index and flag when the index holds its low while the option makes a new low (or vice versa) - needs option chain data.  _(src: qx16jIz1qjo)_
 - Mark previous day high/low automatically on intraday charts and alert on sweeps in the first hour.  _(src: qx16jIz1qjo)_
 
-## Caveats noted (111)
+## Caveats noted (177)
 - MA type inconsistent (says '200 moving average' then 'weekly EMA').  _(src: 03vmP-pS7AY)_
 - Drawdown/rally percentages quoted loosely and partly garbled in captions.  _(src: 03vmP-pS7AY)_
 - Promotional: Lemon broker referral, VIP channel, Telegram/YouTube options channel; disclaimer 'do your own research'.  _(src: 03vmP-pS7AY)_
@@ -421,6 +484,72 @@
 - Shot while travelling; levels shown on screen not fully described.  _(src: ZCioXqVCP9c)_
 - Stop/target specifics rarely stated.  _(src: ZCioXqVCP9c)_
 - Promotes Market Genius VIP, broker accounts, broker giveaway.  _(src: ZCioXqVCP9c)_
+- No YouTube caption file was available for this video; the audio text used is a machine speech-to-text (speech.json) that is heavily garbled, so wording is approximate.  _(src: H-0nyJVSVD4)_
+- Pure motivational content; no trading rule, entry, stop-loss or target. Nothing testable.  _(src: H-0nyJVSVD4)_
+- Encouraging large risk without any risk-control rule is not actionable for a signal system.  _(src: H-0nyJVSVD4)_
+- 'Panic point' level is identified visually (blue line at the base of the post-spike consolidation); exact definition of which low is used is not stated.  _(src: -siY8LnhnE8)_
+- Three alternative entry triggers (candle rejection, high cross, body) are mentioned without saying which to prefer.  _(src: -siY8LnhnE8)_
+- No explicit target or RR given.  _(src: -siY8LnhnE8)_
+- Example is a single highly volatile crypto pump shown in hindsight; coin name not visible.  _(src: -siY8LnhnE8)_
+- Entry condition 'any opportunity that looks the toughest' is subjective; only the 'red candle after big candle' part is mechanical.  _(src: 5okqrdV_ZPM)_
+- Stop-loss and target are only visible on the chart tools, never stated verbally; the tool values change between frames (RR 3.6, 5.38, 7.25, 8.64).  _(src: 5okqrdV_ZPM)_
+- 'Biggest candle of the entire move' requires defining where the move starts; not specified.  _(src: 5okqrdV_ZPM)_
+- Single trade example shown with hindsight via bar replay; includes self-promotion (22 lakh earnings, 20,000 live viewers).  _(src: 5okqrdV_ZPM)_
+- Speaker also dismisses chart patterns and SMC knowledge without evidence.  _(src: 5okqrdV_ZPM)_
+- Visual-only references (frames not available): 'is chart mein... yahan se leke is jagah se' [00:08], 'yahan pe bhi liquidity' [01:11], 'is candle ke neeche close' [03:20], 'yahan pe hai' levels [03:40]-[03:47], 'dikhata hoon tumko' 50% line [04:17]-[04:31], 'yahan dekhna' [04:58], shooting star [08:15], 'is line pe gaya' [12:02]. All levels are chart drawings.  _(src: 6rIAFIOySJo)_
+- Market inferred as gold from 'abhi gold mein hum log khol rahe hain' [04:46] and pip units; not explicitly confirmed for the example chart.  _(src: 6rIAFIOySJo)_
+- No timeframe or stop-loss rules given.  _(src: 6rIAFIOySJo)_
+- 50% rule wording is ambiguous: describes 50% line, then says 'if its high is touched and it exits above' [07:34].  _(src: 6rIAFIOySJo)_
+- Ends with a 'comment your answer' prompt [11:30] and a remark that understanding will come later.  _(src: 6rIAFIOySJo)_
+- Captions are auto-generated; some phrases garbled.  _(src: 6rIAFIOySJo)_
+- PP entry relies on judging 'peak panic' visually; no measurable definition given.  _(src: iFDWG1-54vU)_
+- PPT stop-loss and target are not stated; only the concept of sweep-below-support then trend resumption is given.  _(src: iFDWG1-54vU)_
+- The description of the missed-bottom trader (first trade stopped out, second trade is PPT) is loosely explained and depends on lines drawn on the chart.  _(src: iFDWG1-54vU)_
+- Silver trade SL/target/RR values come only from the on-screen position tool, not from speech.  _(src: iFDWG1-54vU)_
+- Single cherry-picked example per concept; no win rate given.  _(src: iFDWG1-54vU)_
+- Mostly conceptual explanation of order flow; no full trade rules.  _(src: kqeMIzKY-Y8)_
+- Drawings are freehand sketches on a blank daily-chart canvas, not real price data.  _(src: kqeMIzKY-Y8)_
+- 1:10 RR is a claim, not demonstrated.  _(src: kqeMIzKY-Y8)_
+- Opening line ('when the market has to fall it does not make stops on the way') and later lines are partly contradictory in the auto-captions.  _(src: lKJvDnU5jaw)_
+- Final sentence is ambiguous: 'easy fall will take the stop' vs 'complicated fall then the stop may not work'.  _(src: lKJvDnU5jaw)_
+- 'Stop' is defined only visually; no entry/SL/target given.  _(src: lKJvDnU5jaw)_
+- Mostly sketches drawn over an empty 1m chart.  _(src: lKJvDnU5jaw)_
+- Thresholds for 'dark/thick body' and 'a lot of buyer trials' are not quantified.  _(src: mrETvakW7UY)_
+- No stop-loss or target given; only 'quick scalp momentum'.  _(src: mrETvakW7UY)_
+- Examples shown are bearish only; a bullish mirror is not stated.  _(src: mrETvakW7UY)_
+- He also says it is not impossible that such a candle fails (last caption cut off).  _(src: mrETvakW7UY)_
+- Timeframe guidance is contradictory (5m candles for 1h/1w levels vs 5-10 one-minute candles for 1h levels).  _(src: nnePGHkuNvY)_
+- The candle pattern to look for is not described, only 'a certain type of fight'.  _(src: nnePGHkuNvY)_
+- Whiteboard sketch only, no real chart.  _(src: nnePGHkuNvY)_
+- 'Full fuel / fully exhausted' is not quantified.  _(src: qbLOHtDLuXs)_
+- Statement 'before a full rally it falls fully' is general; no exact rule for longs is given.  _(src: qbLOHtDLuXs)_
+- Stop and target are visible only as a TradingView position box, no numbers stated.  _(src: qbLOHtDLuXs)_
+- Performance claim is anecdotal.  _(src: qbLOHtDLuXs)_
+- Visual-only references throughout (frames not available): 'aap dhyan se dekhiye' [00:12], 'yahan tak gaya... phir retrace kiya' [00:43], wick on 'yahan' candle [03:17]-[03:25], hammer [03:36], 'is jagah pe chart dekho' [08:36], yellow line [09:41], protection zones [12:17]-[12:35]. Levels and lines are only on the chart.  _(src: RMVZzhA9_fU)_
+- No instrument, timeframe, stop-loss or explicit entry rules are stated; market inferred only from mentions of BTC and NIFTY.  _(src: RMVZzhA9_fU)_
+- Speaker contradicts himself: liquidity-to-liquidity rule is later said to apply mainly in sideways markets [10:51].  _(src: RMVZzhA9_fU)_
+- Says he did not want to take the sell side 'for a reason I will tell some other time' [03:30].  _(src: RMVZzhA9_fU)_
+- Promotional framing: 'not book knowledge, experience speaks'; references 'Master Class 1.0'.  _(src: RMVZzhA9_fU)_
+- Captions are auto-generated Hindi; some phrases are garbled.  _(src: RMVZzhA9_fU)_
+- Purely conceptual with a hand-drawn schematic; no real trade, entry trigger, stop-loss or RR given.  _(src: sfKQdkSTxTY)_
+- How to draw support/resistance (lookback, which swings) is not defined ('even a child can draw it').  _(src: sfKQdkSTxTY)_
+- 'Nearer' level is judged by eye; the rule can conflict with trend context, which is not discussed.  _(src: sfKQdkSTxTY)_
+- Style/timeframe not stated; the 1d label reflects only the daily gold chart used as backdrop.  _(src: sfKQdkSTxTY)_
+- Visual-only references (frames not available): drawn chart [00:37]-[02:11], 'yahan pe aap bologe' intersecting line [02:19], live chart levels [03:05]-[04:45], 'yahan se girta hai' attempts [07:04], 'yahan pe aa jaata' [07:49], CHoCH area [10:24]-[11:13]. Levels only exist on the chart.  _(src: sLRv2LdDIzw)_
+- Market inferred as gold from pip units and quoted prices around 5136-5190; not stated explicitly.  _(src: sLRv2LdDIzw)_
+- Best level is identified in hindsight ('when the chart has passed') [01:06].  _(src: sLRv2LdDIzw)_
+- Entry for the CHoCH short is described as 'after it breaks / falls'; exact trigger and stop-loss are not given.  _(src: sLRv2LdDIzw)_
+- '150 point / 100 pips' momentum figure is inconsistent in units [06:03].  _(src: sLRv2LdDIzw)_
+- Captions are auto-generated; some phrases garbled; asks viewers to comment answers.  _(src: sLRv2LdDIzw)_
+- The 'stop' level is identified visually on the chart; its definition is not stated in words.  _(src: uJrNki5ub_U)_
+- No stop-loss given; direction of the trade (short) is inferred from the red-candle entry and the drawn downward path.  _(src: uJrNki5ub_U)_
+- Speaker also says price may go above resistance from the stop; the scenario is a sketch, not a confirmed outcome.  _(src: uJrNki5ub_U)_
+- Which level counts as the 'liquidity' (yellow) line is chosen by eye; no rule given for selecting it.  _(src: UK6IBnhRUek)_
+- 'Trend is clear' is not defined measurably.  _(src: UK6IBnhRUek)_
+- Tool values for target/stop change during the video (RR 2.62 then 4.82); the 1:4.82 figure is the one spoken.  _(src: UK6IBnhRUek)_
+- Accuracy claims ('god level') are unsupported; single hindsight example.  _(src: UK6IBnhRUek)_
+- Counter-trend short rule is vague and only illustrated.  _(src: UK6IBnhRUek)_
+- Video contains a promotional overlay for a paid/free masterclass and VIP group.  _(src: UK6IBnhRUek)_
 - No spoken explanation captured (transcript blocked); rules inferred from on-screen labels and drawings.  _(src: -0LWyewSWzw)_
 - Audio has background music; Whisper transcript is partial. Exact entry wording inferred from frames + audio at 01:04-01:12.  _(src: qx16jIz1qjo)_
 - Single example day (10 Aug); no win-rate claimed.  _(src: qx16jIz1qjo)_

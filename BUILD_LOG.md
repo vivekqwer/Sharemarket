@@ -61,6 +61,31 @@
 - Daily scheduler for 5m data so intraday evidence accumulates (needs user OK).
 - Nothing from video strategies is wired into live signals yet (none passed).
 
+## 2026-11-29 — Phase 4: Research engine + always-on workers (knowledge-first)
+**Done**
+- `research/`: technical (multi-timeframe, S/R, ATR risk plan), regime (index + VIX), news (90-day Google News + Yahoo,
+  finance lexicon, red-flag regex, dedupe), fundamentals (yfinance, 7-day cache), learned (only backtest-proven video
+  strategies), engine (gated BUY/WATCH/HOLD/EXIT/AVOID with checks + blockers), ledger (forward-test track record),
+  batch (screen ~1000 stocks, research top N with helper threads). Tested on RELIANCE, TCS, AAPL, D05.SI.
+- `backend/app/research_api.py`: /api/research/picks, /stock/{t}, /track-record, /api/system/workers.
+- `workers/supervisor.py` + `install_startup_task.ps1`: Windows logon task "TradeSignalWorkers" (user-level, hidden).
+  Keeps web dashboard (127.0.0.1:8000), slow YouTube captions, Shorts frames (100/day cap, mobile data) alive; runs news
+  (20 min), prices (12 h), signals, research batch (6 h), intraday (24 h), ledger (1 h), backtests (weekly).
+  Remove: `Unregister-ScheduledTask -TaskName TradeSignalWorkers -Confirm:$false`.
+- Caption fetcher: ~1 request/min, cooldown 60→180 min, resumes instantly on public-IP change.
+- Mobile hotspot test: laptop already uses Airtel mobile (shared IPv4); IPv6 also blocked. User chose slow + steady.
+- `learning/interpret_queue.py`: ready = audio (+ frames for Shorts). 15 more videos learned by 3 helper agents
+  (3 long via captions, 12 Shorts via captions + frames synced). Knowledge: 48 videos, 135 rules (102 testable).
+- Fixes: supervisor matched other projects' processes (now exact Sharemarket paths, python-only, cheap scan).
+
+**Findings**
+- PC overloaded by other projects (clipstudio_worker.py ~160% CPU, social-media tests); RAM ~87%. Everything here is slow.
+- Coverage: 47 / 3522 videos learned (1.3%). Rest waits on captions (IP block) – expected days/weeks at slow pace.
+- Understanding videos needs Claude (this session's helper agents). Fully automatic understanding needs a Claude API key (ROADMAP).
+
+**Pending (user order: knowledge first, dashboard after)**
+- Keep learning batches as audio arrives; Picks/Research/Track-record UI pages; ROADMAP.md + Dockerfile; gate backtest re-run.
+
 **Run**: `cd frontend; npm run build` then `.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --port 8000` → http://localhost:8000
 
 **Pending / known gaps**

@@ -27,14 +27,30 @@ LANGS = ["hi", "en", "en-IN", "hi-IN"]
 TABS = ["videos", "streams", "shorts"]
 
 
+def public_ip() -> str | None:
+    """Current public IP (no personal data sent). Used to notice a network switch, e.g. to a mobile hotspot."""
+    try:
+        return requests.get("https://api.ipify.org", timeout=10).text.strip()
+    except Exception:
+        return None
+
+
+def _mask(ip: str | None) -> str:
+    return "unknown" if not ip else "x.x." + ".".join(ip.split(".")[-2:])
+
+
 class Pacer:
     """Adaptive rate limiter: slows down after every block, speeds up slowly on sustained success.
-    Never gives up - cooldowns grow 30 -> 60 -> 90 -> max 120 min."""
+    Never gives up - cooldowns grow 30 -> 60 -> 90 -> max 120 min, but end immediately if the public IP
+    changes (new network = new rate-limit budget)."""
 
-    def __init__(self, delay=20.0, min_delay=15.0, max_delay=90.0):
+    # Slow on purpose (user choice, 2026-11-29): ~1 request per minute avoids most blocks on this shared mobile IP.
+    def __init__(self, delay=60.0, min_delay=45.0, max_delay=180.0):
         self.delay, self.min, self.max = delay, min_delay, max_delay
         self.blocks = 0
         self.streak = 0
+        self.ip = public_ip()
+        log.info("Public IP %s", _mask(self.ip))
 
     def wait(self):
         time.sleep(random.uniform(self.delay * 0.8, self.delay * 1.2))
@@ -50,9 +66,17 @@ class Pacer:
         self.blocks += 1
         self.streak = 0
         self.delay = min(self.max, self.delay * 1.5)
-        minutes = min(120, 30 * self.blocks)
-        log.warning("IP block #%d. Cooling down %d min; next delay %.0fs.", self.blocks, minutes, self.delay)
-        time.sleep(minutes * 60)
+        minutes = min(180, 60 * self.blocks)
+        log.warning("IP block #%d. Cooling down up to %d min (ends early on network change); next delay %.0fs.",
+                    self.blocks, minutes, self.delay)
+        end = time.time() + minutes * 60
+        while time.time() < end:
+            time.sleep(60)
+            ip = public_ip()
+            if ip and ip != self.ip:
+                log.info("Network changed (%s -> %s): resuming now with a fresh budget.", _mask(self.ip), _mask(ip))
+                self.ip, self.blocks, self.delay, self.streak = ip, 0, 60.0, 0
+                return
 
 
 PACE = Pacer()
