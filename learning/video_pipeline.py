@@ -78,6 +78,7 @@ def main():
                     help="only strategy-titled videos; tiers: <=3 min, 3-20 min, >20 min; channels interleaved")
     ap.add_argument("--no-audio", action="store_true", help="frames only (audio from captions if already fetched)")
     ap.add_argument("--tier", type=int, default=0, help="with --priority: 1=<=3min 2=3-20min 3=>20min (0=all)")
+    ap.add_argument("--shard", default="", help="k/N: this helper only takes videos whose id hashes to k of N")
     a = ap.parse_args()
     global NO_AUDIO
     NO_AUDIO = a.no_audio
@@ -96,6 +97,10 @@ def main():
             queue.append((ch, v))
     done = done_ids()
     queue = [q for q in queue if q[1]["id"] not in done]
+    if a.shard:                                   # parallel helpers split the work without overlap
+        k, n = (int(x) for x in a.shard.split("/"))
+        import zlib
+        queue = [q for q in queue if zlib.crc32(q[1]["id"].encode()) % n == k]
     if a.priority:
         def tier(v):
             d = v.get("duration") or 0

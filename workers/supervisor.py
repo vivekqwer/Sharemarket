@@ -125,6 +125,7 @@ JOBS = [
 
 # long-running child processes kept alive: name, argv, log file, process marker, re-check hours after a clean finish
 NORMAL_PRIORITY = {"shorts_audio"}
+FRAME_HELPERS = int(os.getenv("FRAME_HELPERS", "3"))
 VIDEOS_PER_DAY = os.getenv("VIDEOS_PER_DAY", "100")     # ~1.5 MB per Short -> ~150 MB/day (internet is mobile data)
 SERVICES = [
     ("web_dashboard", [PY, "-m", "uvicorn", "app.main:app", "--app-dir", str(ROOT / "backend"), "--host", "127.0.0.1",
@@ -134,8 +135,10 @@ SERVICES = [
     # Shorts only, capped per day. Tier 2/3 = long videos (GBs of downloads), run manually when on unlimited internet:
     #   python learning/video_pipeline.py --priority --tier 2 --no-audio
     # ALL Shorts (strategy-titled first), no daily cap (user: learn every video first, 2026-11-29). ~1.5 MB per Short.
-    ("video_frames", [PY, "-W", "ignore", str(ROOT / "learning" / "video_pipeline.py"), "--shorts-only",
-                      "--no-audio"], "video_worker.log", str(ROOT / "learning" / "video_pipeline.py"), 6),
+    # FRAME_HELPERS parallel download helpers, each on its own slice (more = YouTube 429 + CPU overload on this PC).
+    *[(f"video_frames_{k}", [PY, "-W", "ignore", str(ROOT / "learning" / "video_pipeline.py"), "--shorts-only",
+                              "--no-audio", "--shard", f"{k}/{FRAME_HELPERS}"], f"video_worker_{k}.log",
+       f"video_pipeline.py --shorts-only --no-audio --shard {k}/{FRAME_HELPERS}", 6) for k in range(FRAME_HELPERS)],
     # local Whisper for priority Shorts whose captions are blocked (tiny audio downloads)
     ("shorts_audio", [PY, "-W", "ignore", str(ROOT / "learning" / "audio_shorts.py")], "audio_worker.log",
      str(ROOT / "learning" / "audio_shorts.py"), 6),
