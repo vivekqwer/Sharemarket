@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 177 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 186 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (20)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
@@ -655,6 +655,55 @@ Extracted from 177 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [The Traders Battle || Episode 3 || Booming Bulls](https://www.youtube.com/watch?v=UjAUyTUgG-I&t=674s) [11:14]
 
+## Mean Reversion (4)
+### Nifty weekly 200 MA touch long-term buy
+- **Style / TF:** long-term · 1w
+- **Indicators / concepts:** Moving average 200 (weekly), mean reversion, buy the fear
+- **Setup:** Nifty falls to its 200-period moving average on the weekly chart (rare event: ~2011, 2013, 2016, 2020 COVID, now).
+- **Entry:** Invest for the long term when the weekly 200 MA is reached; may still dip/consolidate a few weeks.
+- **Stop loss:** None stated (long-term investing, no leverage).
+- **Target:** None stated; cites past rallies after such touches: ~62% (2016 low-to-high), 80-146% after COVID.
+- **Filters:** Long-term investment only; no gambling or leverage.
+- **Testable:** True — weekly: ma=SMA(close,200) (speaker also says 'weekly EMA' later); signal when low<=ma*(1+tol) after prior period above; measure forward 52/104-week returns
+- **Claimed:** Past touches followed by large rallies (62%, 80-146%); 'no guarantee'.
+- **Source:** [Should You Invest in the Stock Market Right Now?](https://www.youtube.com/watch?v=03vmP-pS7AY) [01:05]-[03:06]
+
+### VWAP price magnet (mean reversion toward VWAP)
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** VWAP, mean reversion, price magnet, exhaustion, liquidity
+- **Setup:** Price trading unusually far (extended) from VWAP.
+- **Entry:** Watch for signs that momentum is weakening (exhaustion) and wait for confirmation; the handout states distance alone is not an entry signal.
+- **Stop loss:** Not shown on screen (audio pending).
+- **Target:** VWAP itself is the target (caption 'As A Target'; handout says price may rotate back toward the session VWAP).
+- **Filters:** None shown.
+- **Testable:** True — dist = (close - VWAP)/ATR(14) or /VWAP. If dist > k (k undefined, parameter), wait for a bearish confirmation bar (close < open and close < prior low) then short with target = VWAP; mirror for dist < -k. Extension threshold and confirmation definition are not given and must be tuned.
+- **Claimed:** None
+- **Source:** [Check the related video below for the full VWAP strategy](https://www.youtube.com/watch?v=8UGQcAVWQ3Y&t=47s) [00:47]
+
+### Weekly Bollinger lower-band buy on large-cap stocks
+- **Style / TF:** positional · 1w
+- **Indicators / concepts:** Bollinger Bands (default settings implied, not shown), mean reversion, oversold, large-cap watchlist
+- **Setup:** Universe of ~50 stocks with good market cap. Weekly chart with Bollinger Bands.
+- **Entry:** Price comes down to the lower Bollinger Band and forms a candle there ('lower band pe jab price aayega aur candle banayega toh tumko buying karni hai'); example shows a weekly candle touching the lower band then buying.
+- **Stop loss:** Example position tool: stop 104.60 points (9.622%) below entry on Reliance weekly; rule not stated in words.
+- **Target:** Not stated as a rule; position-tool examples show RR 1, ~2.04-2.09 (~20% gain) and 4.04 (~38.9% gain).
+- **Filters:** Large-cap / good market-cap stocks only; weekly timeframe; investing (not intraday).
+- **Testable:** True — weekly: mid=SMA(close,20); lower=mid-2*std(close,20); signal when low<=lower (optionally next candle bullish close>open); entry next week open; stop=entry*(1-0.096); targets at 1R/2R/4R; universe = top-50 NSE by market cap.
+- **Claimed:** Reliance example: still ~20% in profit today despite Reliance falling; position tools show closed PnL at RR 2.04-4.04.
+- **Source:** [Day 83: Bollinger Band investing strategy explained](https://www.youtube.com/watch?v=Sa8q2sY8174) [00:08]-[00:59]
+
+### Mean reversion buy at AOI with rejection + big-body candle
+- **Style / TF:** swing · 
+- **Indicators / concepts:** mean reversion, buy low sell high, area of interest (AOI), rejection candle, power / big-body candle
+- **Setup:** Price falls sharply (series of lower highs drawn) into a horizontal AOI zone where price has previously ranged / reversed (drawn as a band with oscillations).
+- **Entry:** At the AOI, wait for a candle with a long lower wick (rejection, small box labelled near the low) and then a big-bodied green candle ('ek body wali candle'); captions say if both combine it is a high-quality buy.
+- **Stop loss:** Not shown on screen (audio pending).
+- **Target:** Not specified; captions only say 'possibility target' with 80-90% likelihood.
+- **Filters:** Do not buy breakouts after an extended rally ('breakout pe buy' marked as the common mistake); at highs sell instead ('Tum sirf sell, sell high').
+- **Testable:** True — AOI = support band from prior swing lows/range (e.g. N-bar lowest-low cluster); after a decline (e.g. close < close[20] by X%) price enters band; signal = bar1 lower_wick >= 2*body and low within band, followed by bar2 bullish with body >= k*ATR; buy on bar2 close. SL/target must be chosen by tester (not given).
+- **Claimed:** Combining the two special candles at AOI called a '5 star quality trade' with '80 se 90%' chance of hitting target (caption).
+- **Source:** [Day 67: Mean Reversion Strategy Explained](https://www.youtube.com/watch?v=xmRyk4y2j2c) [00:35]-[01:07]
+
 ## Area Of Interest (4)
 ### Breakout and retest of AOI with power candle
 - **Style / TF:** intraday · 
@@ -850,43 +899,6 @@ Extracted from 177 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — 1m OCHLV: support = price level touched >= 3 times within tolerance; trendline = line through the swing high and a later lower high; signal short when range between trendline and support < X points and close < support. Proxy put buy with short index; stop above trendline; stop/target must be assumed.
 - **Claimed:** Open P&L shown about +2,29,059 on 5,000 qty.
 - **Source:** [Stoploss hunting trade 🔥🔥 #trading](https://www.youtube.com/watch?v=oGKBkkHo3FE) [00:00]-[00:57]
-
-## Mean Reversion (3)
-### Nifty weekly 200 MA touch long-term buy
-- **Style / TF:** long-term · 1w
-- **Indicators / concepts:** Moving average 200 (weekly), mean reversion, buy the fear
-- **Setup:** Nifty falls to its 200-period moving average on the weekly chart (rare event: ~2011, 2013, 2016, 2020 COVID, now).
-- **Entry:** Invest for the long term when the weekly 200 MA is reached; may still dip/consolidate a few weeks.
-- **Stop loss:** None stated (long-term investing, no leverage).
-- **Target:** None stated; cites past rallies after such touches: ~62% (2016 low-to-high), 80-146% after COVID.
-- **Filters:** Long-term investment only; no gambling or leverage.
-- **Testable:** True — weekly: ma=SMA(close,200) (speaker also says 'weekly EMA' later); signal when low<=ma*(1+tol) after prior period above; measure forward 52/104-week returns
-- **Claimed:** Past touches followed by large rallies (62%, 80-146%); 'no guarantee'.
-- **Source:** [Should You Invest in the Stock Market Right Now?](https://www.youtube.com/watch?v=03vmP-pS7AY) [01:05]-[03:06]
-
-### VWAP price magnet (mean reversion toward VWAP)
-- **Style / TF:** intraday · 5m
-- **Indicators / concepts:** VWAP, mean reversion, price magnet, exhaustion, liquidity
-- **Setup:** Price trading unusually far (extended) from VWAP.
-- **Entry:** Watch for signs that momentum is weakening (exhaustion) and wait for confirmation; the handout states distance alone is not an entry signal.
-- **Stop loss:** Not shown on screen (audio pending).
-- **Target:** VWAP itself is the target (caption 'As A Target'; handout says price may rotate back toward the session VWAP).
-- **Filters:** None shown.
-- **Testable:** True — dist = (close - VWAP)/ATR(14) or /VWAP. If dist > k (k undefined, parameter), wait for a bearish confirmation bar (close < open and close < prior low) then short with target = VWAP; mirror for dist < -k. Extension threshold and confirmation definition are not given and must be tuned.
-- **Claimed:** None
-- **Source:** [Check the related video below for the full VWAP strategy](https://www.youtube.com/watch?v=8UGQcAVWQ3Y&t=47s) [00:47]
-
-### Weekly Bollinger lower-band buy on large-cap stocks
-- **Style / TF:** positional · 1w
-- **Indicators / concepts:** Bollinger Bands (default settings implied, not shown), mean reversion, oversold, large-cap watchlist
-- **Setup:** Universe of ~50 stocks with good market cap. Weekly chart with Bollinger Bands.
-- **Entry:** Price comes down to the lower Bollinger Band and forms a candle there ('lower band pe jab price aayega aur candle banayega toh tumko buying karni hai'); example shows a weekly candle touching the lower band then buying.
-- **Stop loss:** Example position tool: stop 104.60 points (9.622%) below entry on Reliance weekly; rule not stated in words.
-- **Target:** Not stated as a rule; position-tool examples show RR 1, ~2.04-2.09 (~20% gain) and 4.04 (~38.9% gain).
-- **Filters:** Large-cap / good market-cap stocks only; weekly timeframe; investing (not intraday).
-- **Testable:** True — weekly: mid=SMA(close,20); lower=mid-2*std(close,20); signal when low<=lower (optionally next candle bullish close>open); entry next week open; stop=entry*(1-0.096); targets at 1R/2R/4R; universe = top-50 NSE by market cap.
-- **Claimed:** Reliance example: still ~20% in profit today despite Reliance falling; position tools show closed PnL at RR 2.04-4.04.
-- **Source:** [Day 83: Bollinger Band investing strategy explained](https://www.youtube.com/watch?v=Sa8q2sY8174) [00:08]-[00:59]
 
 ## Retest (3)
 ### Order-block retest short in stock index (Dow Jones)
@@ -1109,6 +1121,43 @@ Extracted from 177 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — 1m index: trend filter close > EMA_fast > EMA_slow and N-bar higher highs; consolidation = last k bars range < x * ATR within y% of day high; enter long on close above consolidation's descending line (or above fast MA after touching it). Scale out 50% at +R; stop below rising trendline (assumed).
 - **Claimed:** Day P&L -1,13,692.25 before the trade; trade open P&L about +1,69,684 at the partial exit (title says big loss recovered).
 - **Source:** [Quick scalping 🔥🔥 #trading #stockmarket](https://www.youtube.com/watch?v=FZr1gMNyv9M) [00:01]-[00:58]
+
+## Downtrend (3)
+### Futures support-trendline break -> short call below 1m support zone
+- **Style / TF:** scalping · 5m (futures), 5m and 1m (call option)
+- **Indicators / concepts:** two moving-average lines (type/length not visible), downtrend, trendline break, support zone break, option selling, trailing stop
+- **Setup:** BANKNIFTY futures 5m: lower highs below falling MA lines, sideways base sitting on a rising trendline. Price closes below the trendline (00:00-00:27).
+- **Entry:** Sell the 46400 CE (900 qty) at about 544.45 after the futures trendline break, with call price below its MA lines (00:06). The 1m call chart shows the position held as price breaks below a pink support zone at about 540 and a falling trendline (00:30-00:43).
+- **Stop loss:** Buy StopLimit about 8 points above entry (about 552.9). Position tool shows 'Stop: 8.00 (1.10%)' on 1m (00:31) and 'Stop 8.65 (1.58%)' on 5m (00:07). Later the stop is moved down to about 538.15, below entry (00:45).
+- **Target:** Buy Limit at about 496.6. 'Target: 50.35 (9.21%)', R:R about 8.39.
+- **Filters:** Morning session ('LIVE MORNING SCALPING'). Trade taken with the futures downtrend.
+- **Testable:** False — Futures part is codable: 5m close below a rising trendline drawn from swing lows while close < falling MAs -> bearish signal. The option leg (short ATM call, stop about 8 points, target about 50 points) needs option premium data, and the MA settings are unknown.
+- **Claimed:** Single trade: open P&L about +45,413 at 00:46. Order list shows fills at 546.95, 550.25, 541.96, 505.50, 496.60.
+- **Source:** [Banknifty quick scalping 🔥🔥 #trading #banknifty #intradaytrading #nifty](https://www.youtube.com/watch?v=6szBtz2DHho&t=0s) [00:00]
+
+### Bearish consolidation below MAs -> buy ATM put with ~1:4.8 RR
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** two moving averages (type/period not shown), trendline on option chart, downtrend, consolidation after large bearish candle, supply zone near moving averages, risk/reward box
+- **Setup:** BankNifty spot in a downtrend with price below both moving averages; a large bearish candle followed by a tight sideways range; range top marked as a pink zone near the moving averages and range bottom at the big candle's low.
+- **Entry:** Buy ATM put (49800 PE) while spot is still inside the consolidation; the option chart shows a rising trendline under its lows and entry near 99.15. Exact trigger not visible/stated.
+- **Stop loss:** Option premium stop about 6.5 points (6.56%) below entry (~92.65), just below the option's rising trendline.
+- **Target:** Option premium target about 31.35 points (31.62%) above entry (~130.50), RR shown as 4.82-4.83; position was partly booked as premium rose to ~112-123.
+- **Filters:** Trade only with spot below both moving averages (visible), intraday expiry-week option (14 Aug expiry).
+- **Testable:** False — Entry trigger and zone definitions are not stated (audio missing). Approximation on spot OHLCV: downtrend (close < EMA fast < EMA slow), large bearish candle (range > 2x ATR), then N-bar inside range; short on break of range low, stop = 6.5% option premium equivalent, target 4.8R. Option premium data needed for exact replication.
+- **Claimed:** On-screen P&L: +48,023 then +81,323; open P&L peaked at +1,53,773 on 9,000 qty; a positions table shows +61,073.25 on 9,000 qty (buy 99.17, sell 113.10). Same table also shows a separate 18,000-qty row with -1,58,220.75.
+- **Source:** [5star trade #banknifty #nifty #sharemarket #scalping](https://www.youtube.com/watch?v=SQl2NkFVCW4) [00:22]-[00:58]
+
+### Put buy at resistance zone under EMAs in downtrend
+- **Style / TF:** scalping · 
+- **Indicators / concepts:** EMA (two, lengths not labelled), downtrend, resistance zone, support zone, range
+- **Setup:** Spot in a downtrend with EMAs above price, ranging between a pink resistance zone (~12638) and support (~12625); price rejected at the resistance zone.
+- **Entry:** Put bought ~101-104 while spot is at the upper zone and the put premium is above its EMAs; scaled from 7,650 to 20,000 qty.
+- **Stop loss:** Not shown.
+- **Target:** Not shown; exit after a large green put candle (~118-121).
+- **Filters:** '09:59' overlay may indicate the time of the trade (not confirmed).
+- **Testable:** False — Zones hand-drawn; no trigger, stop or target stated.
+- **Claimed:** Trade +2,28,970; day total ₹3,07,826.50 (one row -96,172.50).
+- **Source:** [Low risk high reward 🤑🤑](https://www.youtube.com/watch?v=TSJKiefX1p0) [00:01]-[00:36]
 
 ## Smt Divergence (2)
 ### Bearish SMT divergence between correlated pairs (with confirmations)
@@ -1484,31 +1533,6 @@ Extracted from 177 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — On 1m bars: resistance = prior range high; detect a rally leg from range low to resistance; stop_level = low of the last consolidation/pivot low inside that leg. When price trades near resistance for N bars (chop) and a bearish candle closes, short at close. Book 50% at stop_level; if close < stop_level, trail remaining for extension. Definitions of 'stop' and 'chop' are approximations of the drawing.
 - **Claimed:** None
 - **Source:** [How to support work stop](https://www.youtube.com/watch?v=uJrNki5ub_U&t=6s) [00:06]
-
-## Downtrend (2)
-### Bearish consolidation below MAs -> buy ATM put with ~1:4.8 RR
-- **Style / TF:** scalping · 1m
-- **Indicators / concepts:** two moving averages (type/period not shown), trendline on option chart, downtrend, consolidation after large bearish candle, supply zone near moving averages, risk/reward box
-- **Setup:** BankNifty spot in a downtrend with price below both moving averages; a large bearish candle followed by a tight sideways range; range top marked as a pink zone near the moving averages and range bottom at the big candle's low.
-- **Entry:** Buy ATM put (49800 PE) while spot is still inside the consolidation; the option chart shows a rising trendline under its lows and entry near 99.15. Exact trigger not visible/stated.
-- **Stop loss:** Option premium stop about 6.5 points (6.56%) below entry (~92.65), just below the option's rising trendline.
-- **Target:** Option premium target about 31.35 points (31.62%) above entry (~130.50), RR shown as 4.82-4.83; position was partly booked as premium rose to ~112-123.
-- **Filters:** Trade only with spot below both moving averages (visible), intraday expiry-week option (14 Aug expiry).
-- **Testable:** False — Entry trigger and zone definitions are not stated (audio missing). Approximation on spot OHLCV: downtrend (close < EMA fast < EMA slow), large bearish candle (range > 2x ATR), then N-bar inside range; short on break of range low, stop = 6.5% option premium equivalent, target 4.8R. Option premium data needed for exact replication.
-- **Claimed:** On-screen P&L: +48,023 then +81,323; open P&L peaked at +1,53,773 on 9,000 qty; a positions table shows +61,073.25 on 9,000 qty (buy 99.17, sell 113.10). Same table also shows a separate 18,000-qty row with -1,58,220.75.
-- **Source:** [5star trade #banknifty #nifty #sharemarket #scalping](https://www.youtube.com/watch?v=SQl2NkFVCW4) [00:22]-[00:58]
-
-### Put buy at resistance zone under EMAs in downtrend
-- **Style / TF:** scalping · 
-- **Indicators / concepts:** EMA (two, lengths not labelled), downtrend, resistance zone, support zone, range
-- **Setup:** Spot in a downtrend with EMAs above price, ranging between a pink resistance zone (~12638) and support (~12625); price rejected at the resistance zone.
-- **Entry:** Put bought ~101-104 while spot is at the upper zone and the put premium is above its EMAs; scaled from 7,650 to 20,000 qty.
-- **Stop loss:** Not shown.
-- **Target:** Not shown; exit after a large green put candle (~118-121).
-- **Filters:** '09:59' overlay may indicate the time of the trade (not confirmed).
-- **Testable:** False — Zones hand-drawn; no trigger, stop or target stated.
-- **Claimed:** Trade +2,28,970; day total ₹3,07,826.50 (one row -96,172.50).
-- **Source:** [Low risk high reward 🤑🤑](https://www.youtube.com/watch?v=TSJKiefX1p0) [00:01]-[00:36]
 
 ## Oversold (1)
 ### Nifty weekly lower Bollinger Band bounce
@@ -2082,6 +2106,19 @@ Extracted from 177 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [How to Read Trading Charts? #trading #forex](https://www.youtube.com/watch?v=Np7prJZnJQo) [00:36]-[00:38]
 
+## Power Candle (1)
+### Special candles: power candle and price-rejection (LPR/HPR) candle
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** power candle, big body candle, rejection candle, pin bar, lower price rejection (LPR), higher price rejection (HPR), support / resistance level
+- **Setup:** A horizontal level is drawn (wavy line); buy-side candles appear at/around a lower level, sell-side candles below an upper level.
+- **Entry:** Buy signals: green candle with a large body and small wicks ('Power Body'), or LPR candle with small green body at the top and long lower wick ('wick', 'Pin bar'). Sell signals: red large-body candle ('Seller ka power'), or HPR candle with long upper wick into the level and small red body at the bottom. Exact entry trigger not shown.
+- **Stop loss:** Not shown (audio pending).
+- **Target:** Not shown (audio pending).
+- **Filters:** Captions say only these two candle types matter for trading decisions ('Sirf do candle ki', 'baaki sab bekaar').
+- **Testable:** True — power_bull = close>open and body >= 0.7*range; power_bear = close<open and body >= 0.7*range; LPR = lower_wick >= 2*body and upper_wick small and low touches support; HPR = upper_wick >= 2*body and lower_wick small and high touches resistance. Thresholds and level definition are not given and must be chosen.
+- **Claimed:** None
+- **Source:** [Day 65: Power Candle And Rejection Candle Explained](https://www.youtube.com/watch?v=p8Ywu5jvTUI) [00:08]-[00:52]
+
 ## Flag (1)
 ### 15m flag continuation in strong bullish gold
 - **Style / TF:** intraday · 15m
@@ -2289,6 +2326,19 @@ Extracted from 177 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — sup = base of last impulse; prior_high = impulse high. If low < sup and close back > sup (sweep), go long; stop below sweep low; target prior_high. Post-sweep entry is inferred from the sketch, not stated.
 - **Claimed:** Example longs at support shown losing: -33.66 (RR 2.21 plan) and -120.20 (RR 0.62 plan).
 - **Source:** [Master Liquidity Concept📈🚀](https://www.youtube.com/watch?v=_-6BKhyJ-Mo&t=10s) [00:10]
+
+## Pump / Vertical Impulse (1)
+### PPT: retest of the pump-candle base after a vertical rally
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** volume, pump / vertical impulse, base of impulse candle, pullback retest, support
+- **Setup:** Coin is flat, then makes a near-vertical rally with a very large green candle and volume spike (e.g. ~24% in 7 five-minute bars); price then chops sideways above the impulse.
+- **Entry:** Horizontal line drawn at the bottom (start) of the large vertical green candle; when price later retraces to this line, the touch is circled and an up-arrow is drawn, implying a long / bounce at that level. Exact trigger not visible.
+- **Stop loss:** Not shown (audio pending).
+- **Target:** Not shown; arrow drawn upward from the retest only.
+- **Filters:** Only shown on an explosive, high-volume pump in a small crypto pair.
+- **Testable:** True — On 5m bars: detect impulse when a green candle range >= k*ATR(20) (or N-bar gain > ~20%) with volume >= m*avg volume; level = open (or low) of the impulse candle; after at least X bars, buy when low <= level*(1+tol) and close > level; SL/target must be chosen by tester (not given).
+- **Claimed:** None
+- **Source:** [PPT Strategy Explained 🤫](https://www.youtube.com/watch?v=EhjLJfAkRaQ) [00:15]-[01:51]
 
 ## Hidden Liquidity (1)
 ### Range low sweep toward deeper 'hidden' level (visual only)
@@ -2784,6 +2834,19 @@ Extracted from 177 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Single trade +50,730 (3,600 qty, 347.96 -> 362.05); day total +73,327.50 shown.
 - **Source:** [Quick scalping #banknifty #nifty #trading #scalping #intradaytrading](https://www.youtube.com/watch?v=QdqhoHYO0jU&t=31s) [00:31]
 
+## Bear Flag / Rising Channel (1)
+### Rising channel after sell-off on futures -> short call on 1m trendline break
+- **Style / TF:** scalping · 5m (futures), 1m (call option)
+- **Indicators / concepts:** two moving-average lines (type/length not visible), bear flag / rising channel, trendline break, option selling, trailing stop
+- **Setup:** BANKNIFTY futures 5m: strong down move below falling MAs, followed by a shallow rising parallel channel (two up-sloping lines plus a dashed midline), 00:04-00:16.
+- **Entry:** Sell the 46600 CE (900 qty) at market about 475.45-475.60 (partial-fill notifications at 00:12). The 1m call chart shows a rising trendline under the bounce, and the call breaks below it and the MAs (00:25-00:40).
+- **Stop loss:** Buy StopLimit at about 484.05 ('Stop: 10.05 (2.12%)'). Trailed to about 469-471 once price fell (00:40), then to about 440.9 after the big red candle (00:52-00:54).
+- **Target:** Initial 'Target: 28.25 (5.64%)', R:R 2.86, later extended to Buy Limit about 423.75 (R:R 4.89 shown).
+- **Filters:** Morning session ('LIVE MORNING SCALPING'). Trade in the direction of the futures down move.
+- **Testable:** False — Futures leg partially codable: after a large bearish move, detect a rising parallel channel (higher lows and highs with a small slope) on 5m while below falling MAs, and signal a short on a break of the channel's lower line. The exact trigger is not visible (entry occurred inside the channel), and the option leg needs premium data.
+- **Claimed:** Single trade: open P&L about +27,375 at 00:54. An earlier trade in the clip closed at -1.55 points.
+- **Source:** [Banknifty option scalping 🔥🔥#scalping #banknifty #nifty #intradaytrading](https://www.youtube.com/watch?v=RBXqzpLennE&t=4s) [00:04]
+
 ## Descending Trendline Resistance (1)
 ### BTC trendline-confluence short with tight stop and ~7R target (visual only)
 - **Style / TF:** scalping · intraday (exact timeframe not readable)
@@ -2809,6 +2872,19 @@ Extracted from 177 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — pin_bar = (min(open,close)-low) >= 2*abs(close-open) and (high-max(open,close)) <= 0.3*(high-low) and body in upper third; support = prior consolidation zone or EMA_fast/EMA_slow band; long when pin_bar low touches support and close > EMA_slow; stop = pin low - tick; target = next swing-high resistance zone (or fixed R multiple). Parameters for zones/MAs are assumptions.
 - **Claimed:** Total unrealised P&L on screen rose from 295.18 to 559.78 USD across two positions (one +6.68%, one +27.35% on margin); RR ~17-21 claimed on the RR tool.
 - **Source:** [Best entry candle 🔥🔥#bitcoin #cryptocurrency #crypto #scalping](https://www.youtube.com/watch?v=slUuTYS7RUQ) [00:06]-[00:54]
+
+## Symmetrical Triangle (1)
+### Futures triangle breakout up -> short ATM put from put-chart supply zone
+- **Style / TF:** scalping · 15m (futures), short intraday (put chart, exact TF not readable)
+- **Indicators / concepts:** two moving-average lines on the put chart (type/length not visible), symmetrical triangle, supply zone, demand zone, breakout, trendline break, option selling
+- **Setup:** BANKNIFTY futures 15m consolidating inside a symmetrical triangle with marked resistance and support zones. A strong green candle breaks above the upper trendline and resistance zone (00:00-00:09).
+- **Entry:** Sell the near-the-money put (46900 PE) at about 386.95 inside a pink supply zone on the put chart, just below the falling MA lines (00:10-00:12). Exact trigger candle is not stated.
+- **Stop loss:** Buy StopLimit about 4.10 points above entry (shown 'Stop: 4.10 (1.06%)'), with an order at about 390.65-391.05, above the supply zone.
+- **Target:** Buy Limit at about 336.75 ('Target: 50.20 (12.97%)'), R:R 12.24 shown. Trade closed at about 342.4, 'Closed P&L 44.55, R:R 10.87'.
+- **Filters:** Morning session ('LIVE MORNING SCALPING' banner). Other filters not visible.
+- **Testable:** False — Partially codable on futures OHLCV: detect a 15m symmetrical triangle (converging highs and lows) and a close above the upper trendline, then short the put. Option-premium supply zones and the put chart need option OHLCV, and the exact entry trigger is unknown without audio.
+- **Claimed:** Single trade: about +43,299 open P&L at peak, closed 44.55 points per unit (R:R 10.87). Day total Rs 69,015 shown in the positions screen.
+- **Source:** [Banknifty quick scalp 🔥🔥 #trading #sharemarket #banknifty #nifty #trading #trader](https://www.youtube.com/watch?v=THb4ftp53LA&t=0s) [00:00]
 
 ## Trend Pullback (1)
 ### Buy call on pullback to 9/15 EMA in uptrend

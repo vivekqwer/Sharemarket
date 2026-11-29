@@ -2558,6 +2558,33 @@
   "usefulness": 2
  },
  {
+  "name": "Special candles: power candle and price-rejection (LPR/HPR) candle",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "power candle",
+   "big body candle",
+   "rejection candle",
+   "pin bar",
+   "lower price rejection (LPR)",
+   "higher price rejection (HPR)",
+   "support / resistance level"
+  ],
+  "setup": "A horizontal level is drawn (wavy line); buy-side candles appear at/around a lower level, sell-side candles below an upper level.",
+  "entry": "Buy signals: green candle with a large body and small wicks ('Power Body'), or LPR candle with small green body at the top and long lower wick ('wick', 'Pin bar'). Sell signals: red large-body candle ('Seller ka power'), or HPR candle with long upper wick into the level and small red body at the bottom. Exact entry trigger not shown.",
+  "stop_loss": "Not shown (audio pending).",
+  "target": "Not shown (audio pending).",
+  "filters": "Captions say only these two candle types matter for trading decisions ('Sirf do candle ki', 'baaki sab bekaar').",
+  "testable": true,
+  "code_hint": "power_bull = close>open and body >= 0.7*range; power_bear = close<open and body >= 0.7*range; LPR = lower_wick >= 2*body and upper_wick small and low touches support; HPR = upper_wick >= 2*body and lower_wick small and high touches resistance. Thresholds and level definition are not given and must be chosen.",
+  "claimed_performance": null,
+  "timestamp": "[00:08]-[00:52]",
+  "source": "boomingbulls__p8Ywu5jvTUI",
+  "source_title": "Day 65: Power Candle And Rejection Candle Explained",
+  "usefulness": 2
+ },
+ {
   "name": "Pullback to value-area low (VAL) of prior consolidation",
   "style": "swing",
   "timeframes": [
@@ -3231,6 +3258,31 @@
   "usefulness": 3
  },
  {
+  "name": "Mean reversion buy at AOI with rejection + big-body candle",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "mean reversion",
+   "buy low sell high",
+   "area of interest (AOI)",
+   "rejection candle",
+   "power / big-body candle"
+  ],
+  "setup": "Price falls sharply (series of lower highs drawn) into a horizontal AOI zone where price has previously ranged / reversed (drawn as a band with oscillations).",
+  "entry": "At the AOI, wait for a candle with a long lower wick (rejection, small box labelled near the low) and then a big-bodied green candle ('ek body wali candle'); captions say if both combine it is a high-quality buy.",
+  "stop_loss": "Not shown on screen (audio pending).",
+  "target": "Not specified; captions only say 'possibility target' with 80-90% likelihood.",
+  "filters": "Do not buy breakouts after an extended rally ('breakout pe buy' marked as the common mistake); at highs sell instead ('Tum sirf sell, sell high').",
+  "testable": true,
+  "code_hint": "AOI = support band from prior swing lows/range (e.g. N-bar lowest-low cluster); after a decline (e.g. close < close[20] by X%) price enters band; signal = bar1 lower_wick >= 2*body and low within band, followed by bar2 bullish with body >= k*ATR; buy on bar2 close. SL/target must be chosen by tester (not given).",
+  "claimed_performance": "Combining the two special candles at AOI called a '5 star quality trade' with '80 se 90%' chance of hitting target (caption).",
+  "timestamp": "[00:35]-[01:07]",
+  "source": "boomingbulls__xmRyk4y2j2c",
+  "source_title": "Day 67: Mean Reversion Strategy Explained",
+  "usefulness": 2
+ },
+ {
   "name": "Dow Jones 5m inverted head-and-shoulders breakout at important zone",
   "style": "intraday",
   "timeframes": [
@@ -3771,6 +3823,34 @@
   "timestamp": "[00:27]",
   "source": "gautammjhaa__cIJgPj7Dhtc",
   "source_title": "The Best Consolidation Trading Strategy",
+  "usefulness": 2
+ },
+ {
+  "name": "PPT: retest of the pump-candle base after a vertical rally",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "volume"
+  ],
+  "concepts": [
+   "pump / vertical impulse",
+   "base of impulse candle",
+   "pullback retest",
+   "support"
+  ],
+  "setup": "Coin is flat, then makes a near-vertical rally with a very large green candle and volume spike (e.g. ~24% in 7 five-minute bars); price then chops sideways above the impulse.",
+  "entry": "Horizontal line drawn at the bottom (start) of the large vertical green candle; when price later retraces to this line, the touch is circled and an up-arrow is drawn, implying a long / bounce at that level. Exact trigger not visible.",
+  "stop_loss": "Not shown (audio pending).",
+  "target": "Not shown; arrow drawn upward from the retest only.",
+  "filters": "Only shown on an explosive, high-volume pump in a small crypto pair.",
+  "testable": true,
+  "code_hint": "On 5m bars: detect impulse when a green candle range >= k*ATR(20) (or N-bar gain > ~20%) with volume >= m*avg volume; level = open (or low) of the impulse candle; after at least X bars, buy when low <= level*(1+tol) and close > level; SL/target must be chosen by tester (not given).",
+  "claimed_performance": null,
+  "timestamp": "[00:15]-[01:51]",
+  "source": "gautammjhaa__EhjLJfAkRaQ",
+  "source_title": "PPT Strategy Explained 🤫",
   "usefulness": 2
  },
  {
@@ -5249,6 +5329,36 @@
   "usefulness": 2
  },
  {
+  "name": "Futures support-trendline break -> short call below 1m support zone",
+  "style": "scalping",
+  "timeframes": [
+   "5m (futures)",
+   "5m and 1m (call option)"
+  ],
+  "indicators": [
+   "two moving-average lines (type/length not visible)"
+  ],
+  "concepts": [
+   "downtrend",
+   "trendline break",
+   "support zone break",
+   "option selling",
+   "trailing stop"
+  ],
+  "setup": "BANKNIFTY futures 5m: lower highs below falling MA lines, sideways base sitting on a rising trendline. Price closes below the trendline (00:00-00:27).",
+  "entry": "Sell the 46400 CE (900 qty) at about 544.45 after the futures trendline break, with call price below its MA lines (00:06). The 1m call chart shows the position held as price breaks below a pink support zone at about 540 and a falling trendline (00:30-00:43).",
+  "stop_loss": "Buy StopLimit about 8 points above entry (about 552.9). Position tool shows 'Stop: 8.00 (1.10%)' on 1m (00:31) and 'Stop 8.65 (1.58%)' on 5m (00:07). Later the stop is moved down to about 538.15, below entry (00:45).",
+  "target": "Buy Limit at about 496.6. 'Target: 50.35 (9.21%)', R:R about 8.39.",
+  "filters": "Morning session ('LIVE MORNING SCALPING'). Trade taken with the futures downtrend.",
+  "testable": false,
+  "code_hint": "Futures part is codable: 5m close below a rising trendline drawn from swing lows while close < falling MAs -> bearish signal. The option leg (short ATM call, stop about 8 points, target about 50 points) needs option premium data, and the MA settings are unknown.",
+  "claimed_performance": "Single trade: open P&L about +45,413 at 00:46. Order list shows fills at 546.95, 550.25, 541.96, 505.50, 496.60.",
+  "timestamp": "[00:00]",
+  "source": "thetraderoomsss__6szBtz2DHho",
+  "source_title": "Banknifty quick scalping 🔥🔥 #trading #banknifty #intradaytrading #nifty",
+  "usefulness": 2
+ },
+ {
   "name": "Sell call at descending trendline + resistance zone rejection on expiry",
   "style": "scalping",
   "timeframes": [
@@ -5734,6 +5844,35 @@
   "usefulness": 3
  },
  {
+  "name": "Rising channel after sell-off on futures -> short call on 1m trendline break",
+  "style": "scalping",
+  "timeframes": [
+   "5m (futures)",
+   "1m (call option)"
+  ],
+  "indicators": [
+   "two moving-average lines (type/length not visible)"
+  ],
+  "concepts": [
+   "bear flag / rising channel",
+   "trendline break",
+   "option selling",
+   "trailing stop"
+  ],
+  "setup": "BANKNIFTY futures 5m: strong down move below falling MAs, followed by a shallow rising parallel channel (two up-sloping lines plus a dashed midline), 00:04-00:16.",
+  "entry": "Sell the 46600 CE (900 qty) at market about 475.45-475.60 (partial-fill notifications at 00:12). The 1m call chart shows a rising trendline under the bounce, and the call breaks below it and the MAs (00:25-00:40).",
+  "stop_loss": "Buy StopLimit at about 484.05 ('Stop: 10.05 (2.12%)'). Trailed to about 469-471 once price fell (00:40), then to about 440.9 after the big red candle (00:52-00:54).",
+  "target": "Initial 'Target: 28.25 (5.64%)', R:R 2.86, later extended to Buy Limit about 423.75 (R:R 4.89 shown).",
+  "filters": "Morning session ('LIVE MORNING SCALPING'). Trade in the direction of the futures down move.",
+  "testable": false,
+  "code_hint": "Futures leg partially codable: after a large bearish move, detect a rising parallel channel (higher lows and highs with a small slope) on 5m while below falling MAs, and signal a short on a break of the channel's lower line. The exact trigger is not visible (entry occurred inside the channel), and the option leg needs premium data.",
+  "claimed_performance": "Single trade: open P&L about +27,375 at 00:54. An earlier trade in the clip closed at -1.55 points.",
+  "timestamp": "[00:04]",
+  "source": "thetraderoomsss__RBXqzpLennE",
+  "source_title": "Banknifty option scalping 🔥🔥#scalping #banknifty #nifty #intradaytrading",
+  "usefulness": 2
+ },
+ {
   "name": "BTC trendline-confluence short with tight stop and ~7R target (visual only)",
   "style": "scalping",
   "timeframes": [
@@ -5819,6 +5958,37 @@
   "timestamp": "[00:22]-[00:58]",
   "source": "thetraderoomsss__SQl2NkFVCW4",
   "source_title": "5star trade #banknifty #nifty #sharemarket #scalping",
+  "usefulness": 2
+ },
+ {
+  "name": "Futures triangle breakout up -> short ATM put from put-chart supply zone",
+  "style": "scalping",
+  "timeframes": [
+   "15m (futures)",
+   "short intraday (put chart, exact TF not readable)"
+  ],
+  "indicators": [
+   "two moving-average lines on the put chart (type/length not visible)"
+  ],
+  "concepts": [
+   "symmetrical triangle",
+   "supply zone",
+   "demand zone",
+   "breakout",
+   "trendline break",
+   "option selling"
+  ],
+  "setup": "BANKNIFTY futures 15m consolidating inside a symmetrical triangle with marked resistance and support zones. A strong green candle breaks above the upper trendline and resistance zone (00:00-00:09).",
+  "entry": "Sell the near-the-money put (46900 PE) at about 386.95 inside a pink supply zone on the put chart, just below the falling MA lines (00:10-00:12). Exact trigger candle is not stated.",
+  "stop_loss": "Buy StopLimit about 4.10 points above entry (shown 'Stop: 4.10 (1.06%)'), with an order at about 390.65-391.05, above the supply zone.",
+  "target": "Buy Limit at about 336.75 ('Target: 50.20 (12.97%)'), R:R 12.24 shown. Trade closed at about 342.4, 'Closed P&L 44.55, R:R 10.87'.",
+  "filters": "Morning session ('LIVE MORNING SCALPING' banner). Other filters not visible.",
+  "testable": false,
+  "code_hint": "Partially codable on futures OHLCV: detect a 15m symmetrical triangle (converging highs and lows) and a close above the upper trendline, then short the put. Option-premium supply zones and the put chart need option OHLCV, and the exact entry trigger is unknown without audio.",
+  "claimed_performance": "Single trade: about +43,299 open P&L at peak, closed 44.55 points per unit (R:R 10.87). Day total Rs 69,015 shown in the positions screen.",
+  "timestamp": "[00:00]",
+  "source": "thetraderoomsss__THb4ftp53LA",
+  "source_title": "Banknifty quick scalp 🔥🔥 #trading #sharemarket #banknifty #nifty #trading #trader",
   "usefulness": 2
  },
  {
