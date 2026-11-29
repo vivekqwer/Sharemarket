@@ -1,5 +1,29 @@
 [
  {
+  "name": "Shooting Star bearish candle",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Shooting Star",
+   "candlestick pattern",
+   "long upper shadow",
+   "bearish"
+  ],
+  "setup": "Not shown. No prior-trend condition appears on screen.",
+  "entry": "Not shown. Candle definition: long upper shadow, little or no lower shadow, small real body near the low of the bar.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "body = abs(close - open); upper = high - max(open, close); lower = min(open, close) - low; rng = high - low; shooting_star = upper >= k1*body and lower <= k2*rng and max(open, close) <= low + k3*rng (k1,k2,k3 undefined in video); signal = bearish",
+  "claimed_performance": null,
+  "timestamp": "[00:05]-[00:13]",
+  "source": "boomingbulls__-25-3yAfVjc",
+  "source_title": "Shooting Star Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Long from support zone after wick sweep, target prior high",
   "style": "intraday",
   "timeframes": [
@@ -130,6 +154,30 @@
   "usefulness": 2
  },
  {
+  "name": "Three Outside Down bearish pattern",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Three Outside Down",
+   "candlestick pattern",
+   "bearish engulfing",
+   "opposite shading"
+  ],
+  "setup": "Not shown. No prior-trend condition appears on screen.",
+  "entry": "Not shown. Pattern drawn as: candle 1 small green; candle 2 red with a body that opens above candle 1's top and closes below candle 1's bottom; candle 3 red, opening within candle 2's lower body and closing below candle 2's close.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "c1,c2,c3 = last 3 bars; c1.close > c1.open; c2.close < c2.open and c2.open > c1.close and c2.close < c1.open; c3.close < c3.open and c3.close < c2.close; signal = bearish (direction implied by name and down-arrows; entry/exit must be assumed)",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__1cXpoKtOC8c",
+  "source_title": "Three Outside Down Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Gold range breakout-retest long with breaker block scale-in (1m scalp)",
   "style": "scalping",
   "timeframes": [
@@ -187,6 +235,32 @@
   "timestamp": "[00:00]-[02:01]",
   "source": "boomingbulls__1UZ-_nwjSDY",
   "source_title": "Psychology Behind My $60,000+ Gold Trade.",
+  "usefulness": 2
+ },
+ {
+  "name": "Event-day long straddle at consolidation zone",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [
+   "curved moving line under price (type not labelled)"
+  ],
+  "concepts": [
+   "long straddle",
+   "event day / budget day",
+   "consolidation zone",
+   "breakout / breakdown"
+  ],
+  "setup": "Budget day; MIDCPNIFTY consolidating sideways on a marked horizontal zone (~12,380-12,395) after an earlier rally and pullback.",
+  "entry": "Buy ATM-area call and put together (12400 CE + 12375 PE, same expiry, equal quantity) via a basket order while price sits at the zone.",
+  "stop_loss": "Not shown; position was held through a drawdown of about -88,892 total P/L.",
+  "target": "Exit the winning leg after a strong directional break; PE sold (1000 qty @ 309.85) after price fell below the zone to ~12,160. A blue horizontal line is drawn lower at ~12,083.90 (purpose not labelled).",
+  "filters": "Shown on a scheduled high-impact event day (Union Budget).",
+  "testable": false,
+  "code_hint": "Needs option premiums (CE/PE prices), not OHLCV alone. An underlying-only proxy could flag event days where price ranges tightly around a level and then measure the breakout move size, but straddle P/L cannot be computed from OHLCV.",
+  "claimed_performance": "Single trade shown: total P/L +1,10,242.50 after the PE exit.",
+  "timestamp": "[00:05]",
+  "source": "boomingbulls__29XHJ47gQeg",
+  "source_title": "Long Straddle Strategy on Budget Day #trading #optionstrading",
   "usefulness": 2
  },
  {
@@ -576,17 +650,18 @@
   "concepts": [
    "impulse leg",
    "retracement",
-   "golden zone 0.5-0.618"
+   "50-61.8% zone",
+   "rejection from zone"
   ],
   "setup": "A clear impulsive leg (swing low to swing high in the drawing). Fib drawn from the swing low (1.0) to the swing high (0).",
-  "entry": "Price retraces into the highlighted 0.5-0.618 band (green highlight on screen; caption '50-60'). Exact trigger candle not shown.",
-  "stop_loss": "Not readable; caption 'mein SL ho' appears while the fib is on screen. AI animation places a red box just below the 61.8% touch.",
+  "entry": "Trade when price retraces into the 0.5-0.618 band ('50-60' zone); speaker says the best rejection comes from this zone. Exact trigger candle not stated or shown.",
+  "stop_loss": "Not specified. Speaker only says stop-losses will still be hit in this zone, just less often. AI animation places a red box just below the 61.8% touch.",
   "target": "Not stated; AI animation shows a green box above toward / beyond the prior high.",
-  "filters": "None shown. Coins shown for XAUUSD, Bitcoin, NIFTY with caption 'crypto mein, har jagah', implying it is used across markets.",
+  "filters": "None stated. Speaker says it works in gold, crypto, Nifty, everywhere (XAUUSD, Bitcoin, NIFTY coins shown).",
   "testable": true,
-  "code_hint": "Detect swing_low -> swing_high impulse; levels L50 = high - 0.5*(high-low), L618 = high - 0.618*(high-low); long when low <= L50 and close >= L618 (in band). Stop and target are free parameters (e.g. below 0.786 or swing low; prior high) because the video does not state them.",
-  "claimed_performance": null,
-  "timestamp": "[00:30]",
+  "code_hint": "Detect swing_low -> swing_high impulse; L50 = high - 0.5*(high-low), L618 = high - 0.618*(high-low); long when low <= L50 and close >= L618 (price in band, ideally a rejection candle closing back up). Stop and target are free parameters (e.g. below 0.786 or swing low; prior high) because the video does not state them.",
+  "claimed_performance": "Stop-losses still happen in the 50-60 zone but less often; roughly 2-3 out of 10 trades may hit SL (audio garbled at this point).",
+  "timestamp": "[00:30]-[00:46]",
   "source": "boomingbulls__4bk4aAYFV1U",
   "source_title": "Check the related video below for the full Fibonacci lesson",
   "usefulness": 2
@@ -1714,6 +1789,28 @@
   "usefulness": 2
  },
  {
+  "name": "White Marubozu after downtrend",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "marubozu",
+   "bullish reversal"
+  ],
+  "setup": "Downtrend in progress (text: formed after a downtrend).",
+  "entry": "Not shown. Pattern per diagram: one tall green candle with no upper or lower wick.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Must form after a downtrend (definition not shown).",
+  "testable": true,
+  "code_hint": "downtrend = e.g. close[1] < close[1+N]; body = close-open > 0; (high-close) <= tol*body and (open-low) <= tol*body; body large vs recent average (threshold chosen by tester). Signal = downtrend and marubozu (bullish).",
+  "claimed_performance": null,
+  "timestamp": "[00:02-00:13]",
+  "source": "boomingbulls__bo0rb4pBXYY",
+  "source_title": "White Marubozu Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Break-retest candle-close short (1H)",
   "style": "intraday",
   "timeframes": [
@@ -2062,6 +2159,29 @@
   "usefulness": 2
  },
  {
+  "name": "Tweezer Bottom after downtrend",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "tweezer bottom",
+   "equal lows",
+   "bullish reversal"
+  ],
+  "setup": "Downtrend in progress (text: formed at the end of the downtrend).",
+  "entry": "Not shown. Pattern per diagram: large red candle followed by green candle whose low matches the red candle's low.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Must occur at the end of a downtrend (how to define the downtrend not shown).",
+  "testable": true,
+  "code_hint": "downtrend = e.g. close[1] < close[1+N] (N chosen by tester); red = close[1]<open[1]; green = close[0]>open[0]; equal_lows = abs(low[0]-low[1]) <= tol*close[0]. Signal = downtrend and red and green and equal_lows (bullish). Tolerance and trend definition are tester assumptions.",
+  "claimed_performance": null,
+  "timestamp": "[00:02-00:13]",
+  "source": "boomingbulls__FjDo6uYRBtE",
+  "source_title": "Tweezer Bottom Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Symmetrical triangle breakdown short",
   "style": "intraday",
   "timeframes": [
@@ -2088,6 +2208,75 @@
   "source": "boomingbulls__FzUW08AGYqA",
   "source_title": "Symmetrical Triangle || Chart Pattern || Anish Singh Thakur || Booming Bulls",
   "usefulness": 3
+ },
+ {
+  "name": "Support zone double bottom (forex/gold illustration)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "support zone",
+   "double bottom",
+   "price action",
+   "market continuity / no gaps"
+  ],
+  "setup": "Horizontal support zone drawn on a forex/gold chart; price returns to it and forms a 1st bottom then a 2nd bottom at the same area.",
+  "entry": "Not shown on screen; only the two bottoms are circled and price then rises.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Graphic implies the setup works better in continuous (24h) markets like forex/gold than in gap-prone Indian stocks.",
+  "testable": false,
+  "code_hint": "Double bottom at a support zone could be detected from OHLCV (two swing lows within a tolerance of a prior support level), but entry trigger, stop and target are not shown, so the rule is incomplete.",
+  "claimed_performance": null,
+  "timestamp": "[00:26]",
+  "source": "boomingbulls__GecYzEvSBLk",
+  "source_title": "Is Price Action in Forex better than Stock Market? #trading #boomingbulls",
+  "usefulness": 2
+ },
+ {
+  "name": "Three Inside Down (bearish harami + confirmation)",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "three inside down",
+   "bearish harami",
+   "confirmation candle"
+  ],
+  "setup": "Candle 1: large up (green) candle. Candle 2: smaller down (red) candle contained within candle 1.",
+  "entry": "Not shown. Pattern is complete when candle 3, a down candle, closes below the close of candle 2.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "None shown (no prior-trend requirement stated on screen).",
+  "testable": true,
+  "code_hint": "c1 = close[2]>open[2] and (close[2]-open[2]) large; c2 = close[1]<open[1] and max(open[1],close[1])<=close[2] and min(open[1],close[1])>=open[2]; c3 = close[0]<open[0] and close[0]<close[1]. Signal = c1 and c2 and c3 (bearish). 'Large' threshold must be chosen by tester.",
+  "claimed_performance": null,
+  "timestamp": "[00:02-00:13]",
+  "source": "boomingbulls__gigOeitgwAk",
+  "source_title": "Three Inside Down Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
+  "name": "Bearish Engulfing",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "bearish engulfing",
+   "sellers overtaking buyers"
+  ],
+  "setup": "Candle 1: up (green) candle.",
+  "entry": "Not shown. Pattern is complete when candle 2, a larger down (red) candle, engulfs candle 1 (diagram shows red body top above and bottom below the green body).",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "close[1]>open[1] and close[0]<open[0] and open[0]>=close[1] and close[0]<=open[1] and (open[0]-close[0])>(close[1]-open[1]) -> bearish signal.",
+  "claimed_performance": null,
+  "timestamp": "[00:02-00:13]",
+  "source": "boomingbulls__H74WxnxakFE",
+  "source_title": "Bearish Engulfing Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
  },
  {
   "name": "Trend following with flag breakout-retest entry (diagram only)",
@@ -2999,6 +3188,31 @@
   "usefulness": 3
  },
  {
+  "name": "Tweezer Top (and Tweezer Bottom) pattern",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Tweezer Top",
+   "Tweezer Bottom",
+   "equal highs",
+   "equal lows",
+   "momentum shift"
+  ],
+  "setup": "Not shown. No prior-trend condition appears on screen.",
+  "entry": "Not shown. Tweezer Top: two consecutive candles with very similar highs (drawn as green then red, red body much longer). Tweezer Bottom: two consecutive candles with very similar lows.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Pattern is 'more important' when there is a strong momentum shift between candle 1 and candle 2 (e.g. green to a large red, as drawn).",
+  "testable": true,
+  "code_hint": "tweezer_top = abs(high[0] - high[-1]) <= tol * high[-1] (tol undefined); stronger if close[-1] > open[-1] and close[0] < open[0] and body[0] large vs body[-1]; tweezer_bottom = abs(low[0] - low[-1]) <= tol * low[-1]; direction bearish/bullish implied by name only",
+  "claimed_performance": null,
+  "timestamp": "[00:03]-[00:13]",
+  "source": "boomingbulls__L02muS6W6VM",
+  "source_title": "Tweezer Top Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "200 EMA trend + RSI break confluence on 5-15 min",
   "style": "intraday",
   "timeframes": [
@@ -3361,6 +3575,29 @@
   "timestamp": "[00:00]",
   "source": "boomingbulls__MrBvTodXB18",
   "source_title": "Stop Predicting, Start Managing Risk 📊 #trading #gold #forex #crypto #stockmarket",
+  "usefulness": 2
+ },
+ {
+  "name": "Dark Cloud Cover with third-candle confirmation",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "dark cloud cover",
+   "candle midpoint",
+   "bearish confirmation"
+  ],
+  "setup": "Candle 1: relatively large bullish candle. Candle 2: relatively large bearish candle that opens above candle 1 (diagram: above its close) and closes below candle 1's midpoint.",
+  "entry": "Not shown explicitly. Text says look for price to continue lower on the next (third) candle for bearish confirmation.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Both candles relatively large (not quantified).",
+  "testable": true,
+  "code_hint": "bull = close[2]>open[2]; mid = (open[2]+close[2])/2; bear = close[1]<open[1] and open[1]>close[2] and close[1]<mid and close[1]>open[2]; confirm = close[0]<close[1] (or low[0]<low[1]). Signal = bull and bear and confirm. Size threshold for 'relatively large' to be chosen by tester.",
+  "claimed_performance": null,
+  "timestamp": "[00:04-00:13]",
+  "source": "boomingbulls__Mt-9Fn7RlTI",
+  "source_title": "Dark Cloud Cover Candlestick Pattern || Booming Bulls #shorts",
   "usefulness": 2
  },
  {
@@ -4394,6 +4631,30 @@
   "usefulness": 2
  },
  {
+  "name": "Three White Soldiers bullish reversal",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Three White Soldiers",
+   "candlestick pattern",
+   "bullish reversal",
+   "prior downtrend"
+  ],
+  "setup": "A downtrend must precede the pattern (on-screen text: 'if formed after a downtrend').",
+  "entry": "Not shown. Pattern drawn as three consecutive green candles, each opening inside the upper part of the previous body and closing above the previous close (stair-step higher), with up-arrows beside each body.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown; only described as indicating a bullish reversal.",
+  "filters": "Prior downtrend required; downtrend definition not shown.",
+  "testable": true,
+  "code_hint": "downtrend = close[-4] < close[-4 - N] (N undefined in video); c1,c2,c3 = last 3 bars; all(close > open); c2.close > c1.close and c3.close > c2.close; c1.open < c2.open < c1.close; c2.open < c3.open < c2.close; signal = bullish reversal (entry/exit rules must be assumed)",
+  "claimed_performance": null,
+  "timestamp": "[00:05]-[00:13]",
+  "source": "boomingbulls__VMQRZauWiWA",
+  "source_title": "Three White Soldiers Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Contestant swing entry: 4H close below 50 EMA (EURUSD short)",
   "style": "swing",
   "timeframes": [
@@ -4470,6 +4731,33 @@
   "source": "boomingbulls__WaW2vvqONI4",
   "source_title": "What Is Liquidity Sweep in Trading? (Easy Explanation)",
   "usefulness": 1
+ },
+ {
+  "name": "Gold long after rebound from breakout-base zone, hold to SL or target",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [
+   "horizontal zone box",
+   "long position tool"
+  ],
+  "concepts": [
+   "order block",
+   "breakout",
+   "retest of zone",
+   "fixed SL/target bracket"
+  ],
+  "setup": "Gold makes an impulsive rally out of a range; a horizontal zone is marked at the base of the breakout; price pulls back toward that zone and rebounds.",
+  "entry": "Long on gold (position box drawn after the rebound from the zone); exact trigger not visible.",
+  "stop_loss": "Pink stop area just below the entry box; exact rule not shown.",
+  "target": "Teal target area above; rule not shown. Notes say the trade is not closed in between, only at SL or target.",
+  "filters": null,
+  "testable": false,
+  "code_hint": "Only one annotated chart; zone construction, entry trigger and SL/target sizing are not specified, so not codable from frames.",
+  "claimed_performance": null,
+  "timestamp": "[00:00]-[00:37]",
+  "source": "boomingbulls__wnj7J3ovcoQ",
+  "source_title": "SMC EXPOSED 😱 #trading #stockmarket",
+  "usefulness": 2
  },
  {
   "name": "Trendline-backed Fib 0.382-0.5 pullback long, confirm on close",
