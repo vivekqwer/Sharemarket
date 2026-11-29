@@ -1,8 +1,8 @@
 # Strategy Knowledge Base
 
-Extracted from 190 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 213 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
-## Liquidity Sweep (20)
+## Liquidity Sweep (22)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
 - **Style / TF:** scalping · 1m
 - **Indicators / concepts:** liquidity sweep, support near entry
@@ -41,27 +41,27 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 
 ### Buy-side liquidity sweep and rejection (short)
 - **Style / TF:** intraday · 5m
-- **Indicators / concepts:** liquidity sweep, buy-side liquidity, previous day high, swing high, equal highs, rejection
-- **Setup:** Mark a liquidity area above price: previous day high, equal highs, swing high or session high (stops of short sellers and buy-stop orders cluster there).
-- **Entry:** Price runs above/into the marked high (sweep) and is rejected back below it; the chart example shows a sell after the rejection candle at the zone. Exact trigger candle not stated on screen.
-- **Stop loss:** Not stated on screen; in the example the sweep wick top sits just above the marked zone.
-- **Target:** Not stated on screen; drawn arrows point to the prior swing low area and then lower (about 400 NIFTY points in the example).
-- **Filters:** None shown.
-- **Testable:** True — level = previous day high (or rolling swing high / equal highs). Short when high > level and close < level on the same or next bar (sweep + rejection). Stop = sweep bar high (+buffer); target = parameter (e.g. prior swing low or fixed R multiple) since none is given.
+- **Indicators / concepts:** liquidity sweep, buy-side liquidity, previous day high, swing high, equal highs, rejection, orders as fuel
+- **Setup:** Mark a liquidity area above price: previous day high, equal highs, swing high or session high, where orders (short sellers' stops, breakout buy-stops) cluster. Example zone: an earlier intraday high from Mon 19 Oct 2026.
+- **Entry:** Market rallies into the marked zone to collect orders ('refuel'), is rejected, and then falls; the chart marks a horizontal tick at the base of the sweep candle and draws the sell move from there. The speaker explicitly says the specific entry point is taught in the full video, so no exact trigger is stated.
+- **Stop loss:** Not stated; the sweep wick top sits just above the zone in the example.
+- **Target:** Not stated; drawn arrows point first to the prior swing low and then lower (about 22,650, roughly 400 points from the zone).
+- **Filters:** None stated.
+- **Testable:** True — level = previous day high (or rolling swing high / equal highs). Short when high > level and close < level on the same or next bar (sweep + rejection). Stop = sweep bar high (+buffer); target = parameter (prior swing low or fixed R multiple) since none is given.
 - **Claimed:** None
 - **Source:** [Check the related video below for the full Liquidity Sweep strategy #trading #stockmarket](https://www.youtube.com/watch?v=7BtyEpuaNXE) [00:19]-[00:47]
 
 ### Sell-side liquidity sweep and reclaim (long)
 - **Style / TF:** intraday · 5m
 - **Indicators / concepts:** liquidity sweep, sell-side liquidity, previous day low, swing low, equal lows, reclaim
-- **Setup:** Mark a liquidity area below price: previous day low, equal lows, swing low or session low (stops of long holders and sell-stop orders cluster there).
-- **Entry:** Price trades below the marked low (sweep) and then reclaims back above it (handout diagram labelled 'sweep + reclaim'). No chart example of the long side is shown.
-- **Stop loss:** Not stated on screen.
-- **Target:** Not stated on screen.
-- **Filters:** None shown.
+- **Setup:** Mark a liquidity area below price: previous day low, equal lows, swing low or session low (long holders' stops and sell-stop orders).
+- **Entry:** Price trades below the marked low (sweep) and reclaims back above it (handout diagram 'sweep + reclaim'); speaker says the same thing happens upward too ('usi tarike se upar bhi jaata hai'). No chart example of the long side.
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** None stated.
 - **Testable:** True — level = previous day low (or rolling swing low / equal lows). Long when low < level and close > level (sweep + reclaim). Stop = sweep bar low; target = parameter.
 - **Claimed:** None
-- **Source:** [Check the related video below for the full Liquidity Sweep strategy #trading #stockmarket](https://www.youtube.com/watch?v=7BtyEpuaNXE&t=19s) [00:19]
+- **Source:** [Check the related video below for the full Liquidity Sweep strategy #trading #stockmarket](https://www.youtube.com/watch?v=7BtyEpuaNXE) [00:19], [00:37]
 
 ### Higher-TF liquidity sweep, 5m pullback/retest short
 - **Style / TF:** intraday · 15m, 5m
@@ -159,6 +159,18 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [How to Use VWAP for Intraday Trading? || Beginner's Guide](https://www.youtube.com/watch?v=T04vDiuAG4w) [03:02]-[05:04]
 
+### Liquidity sweep of equal lows + close back inside, in bullish impulse
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** liquidity sweep, internal liquidity, equal lows / double bottom, 50% of impulse, stop hunt
+- **Setup:** Strong bullish impulse leg; price holds in the upper half (above 50%) of that leg. Within the post-impulse range there is a clear support made of equal lows (double bottom), marked as internal liquidity.
+- **Entry:** Price trades below the equal-low support (sweep) and then a candle closes back above/inside the level; buy after that close (captions 'level ke baahar gaya', 'aur andar close de diya', 'buy karni hai').
+- **Stop loss:** Below the low of the sweep wick ('yeh apan stop-loss daalenge'); in the example, stop 8.4 pts (0.208%).
+- **Target:** Risk-reward box shown first at 1:1 (target 12.6 pts = 0.313%, stop 12.6) and then 1:1.5 (target 12.6 pts, stop 8.4); caption 'kam se kam' (at least) suggests a minimum RR.
+- **Filters:** Higher context bullish: big impulse up and price staying above 50% of it; 'big traders' assumed to be on the bullish side (captions 'Bade trader aaye', 'Bullish side trade karne').
+- **Testable:** True — On 5m: find impulse leg (e.g. move >= X% within N bars); require close > impulse_low + 0.5*(impulse_high - impulse_low). Find two swing lows within tolerance (equal lows) after the impulse -> level L. Signal when a bar's low < L and close > L (or next bar closes > L). Entry at close; stop = sweep low - buffer; target = entry + 1.5*(entry - stop).
+- **Claimed:** Example trade hit target; RR 1:1.5 shown (Closed PnL 12.6 on the position tool).
+- **Source:** [Day 41: Enter With Big Players After Liquidity Sweep 📊](https://www.youtube.com/watch?v=T9w_j3qyb14) [00:20-01:03]
+
 ### Contestant swing entry: PDL sweep + 15m hammer (gold long)
 - **Style / TF:** swing · 15m
 - **Indicators / concepts:** previous day low, liquidity sweep, hammer
@@ -207,6 +219,18 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Master Liquidity In Easy Way](https://www.youtube.com/watch?v=tusVNoLjnoM) [01:05]-[01:20]
 
+### Pending-high liquidity sweep buy
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** liquidity sweep, pending liquidity, fresh high, trap, M pattern
+- **Setup:** Market in a strong uptrend. The high above must be fresh/untaken (not a high that price already returned to). Price retraces and breaks a previous support/low, creating liquidity below.
+- **Entry:** On the liquidity sweep, enter on a green candle or above the high of the green candle after the low is swept.
+- **Stop loss:** Not explicitly stated (implied below the swept low).
+- **Target:** The pending (fresh) high above. If the market has trapped twice (two sweeps), target becomes the major high; he exited 75% at the near high and kept 25%. Rejects fixed 1:2/1:3 RR - market targets highs, not ratios.
+- **Filters:** Strong uptrend; upper liquidity must still be pending; market rarely falls from a single high in an uptrend (expects M pattern / second attempt).
+- **Testable:** True — Uptrend; let H = most recent swing high not yet exceeded; if low < previous swing low (sweep) and H still intact, enter long on break of next green candle's high; SL = sweep low; TP1 = H (75%), TP2 = higher major swing high (25%).
+- **Claimed:** Two examples cited with 1:4 RR to exact target; a skipped first trap was a 3% move.
+- **Source:** [Liquidity Pending Orders Strategy | How It Works](https://www.youtube.com/watch?v=Luct5DS60v4&t=48s) [00:48]
+
 ### Short after sweep of prior high
 - **Style / TF:** scalping · 1m
 - **Indicators / concepts:** liquidity sweep, equal/prior high, reversal
@@ -243,7 +267,7 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Nifty Secret Revealed](https://www.youtube.com/watch?v=qx16jIz1qjo) [00:13]-[01:16]
 
-## Liquidity (15)
+## Liquidity (20)
 ### Prior swing-high liquidity break (gold 1m)
 - **Style / TF:** scalping · 1m
 - **Indicators / concepts:** liquidity, prior swing high, breakout, pullback / higher low
@@ -364,6 +388,54 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Liquidity's Main Secret](https://www.youtube.com/watch?v=bcW06W_uGuw&t=26s) [00:26]
 
+### Panic Point in Trend (PPT) - buy after stop-loss level break
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** liquidity, stop-loss hunt, panic point, retracement, trend
+- **Setup:** Market is in a trend, then retraces. Identify the last swing (peak) level that buyers who entered during the trend would use as their stop-loss.
+- **Entry:** Buy side: enter when price comes below this line (breaks the trend buyers' stop-loss level), expecting the market to return to its trend and break the next high.
+- **Stop loss:** Not stated.
+- **Target:** Next high (market expected to break the next high). Not quantified.
+- **Filters:** Must be in a prior trend with a retracement.
+- **Testable:** True — In an uptrend (e.g. higher highs/lows), after a pullback mark the last swing low; when low < swing_low, go long; target = most recent swing high. Stop-loss undefined in video - must be chosen by tester.
+- **Claimed:** None
+- **Source:** [PPT (Panic Point in Trend) Strategy Explained With Real Market Examples #trading](https://www.youtube.com/watch?v=jjzJAXA6QSM&t=1s) [00:01]
+
+### PPT as partial-exit level for counter-trend shorts
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** liquidity, partial exit, road breakers
+- **Setup:** A short has been taken against the prior trend, aiming for deeper levels below.
+- **Entry:** Short already taken above (entry rule not given).
+- **Stop loss:** Original stop (risk example $100); after half exit the risk is halved.
+- **Target:** At the PPT liquidity level: exit half quantity (traders) or full quantity (scalpers). Example: 1:5 RR, $100 risk -> $500 target; book $250 by exiting half at PPT, remaining risk $50, so worst case still about +$200. Larger targets require tolerating retracements from these levels.
+- **Filters:** Scalpers may also reverse and buy at this level.
+- **Testable:** True — For a short position, when price reaches the prior trend's last swing low, close 50% (or 100% for scalp); hold rest to final target with original stop.
+- **Claimed:** Liquidity-based exits let you book the full planned amount (e.g. full $500) rather than $300/$250, because you exit where others do not.
+- **Source:** [PPT (Panic Point in Trend) Strategy Explained With Real Market Examples #trading](https://www.youtube.com/watch?v=jjzJAXA6QSM&t=94s) [01:34]
+
+### Turn before lower liquidity = buy; touch = reaction only
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** liquidity, action vs reaction
+- **Setup:** Market has taken an upper liquidity and is falling toward a lower liquidity level.
+- **Entry:** If price turns up before touching the lower liquidity, look to buy (aggressive). If it touches the lower liquidity, do not buy; expect a bounce then another fall.
+- **Stop loss:** Not stated for this rule.
+- **Target:** Not stated (implied upper levels).
+- **Filters:** Requires marked upper and lower liquidity lines.
+- **Testable:** True — After price exceeds a swing high then declines, define lower liquidity = prior swing low; if a bullish reversal (e.g. green candle) forms with low > lower liquidity, long; if low <= lower liquidity, skip longs.
+- **Claimed:** None
+- **Source:** [Never Trade Without Knowing This Liquidity Rule! #trading](https://www.youtube.com/watch?v=lz7WCjHUnCs&t=0s) [00:00]
+
+### Candle-break entry at liquidity line
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** liquidity, candle break entry
+- **Setup:** Price at a marked liquidity line.
+- **Entry:** Short: when a red candle forms at liquidity, enter on break of its low. Long: when a green candle forms under the liquidity level, enter (on it).
+- **Stop loss:** Short: high of that red candle. Long: a line below the green candle.
+- **Target:** Next liquidity line.
+- **Filters:** Three liquidity lines in the gold example; only two possible short entries.
+- **Testable:** True — At level L: short when bar is red and touches L, entry = break of its low, SL = its high, TP = next level below. Long mirror with green candle, SL = its low, TP = next level above.
+- **Claimed:** Gold example 1:7 RR.
+- **Source:** [Never Trade Without Knowing This Liquidity Rule! #trading](https://www.youtube.com/watch?v=lz7WCjHUnCs&t=140s) [02:20]
+
 ### Repeated-touch level weakens, trade the break
 - **Style / TF:** scalping · 1m
 - **Indicators / concepts:** liquidity, multiple touches, resistance weakening, breakout
@@ -411,6 +483,18 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Entry trigger not shown. Approximation: pivot-low sweep (low < prior pivot low, close back above) -> long, SL below sweep low, TP at prior session pivot high.
 - **Claimed:** Position tool: Closed P&L 17.10, RR 4.65 (one example).
 - **Source:** [Master Liquidity Easy Way](https://www.youtube.com/watch?v=sOTpWhWCVr4&t=8s) [00:08]
+
+### V-recovery that skips liquidity -> buy expecting liquidity break
+- **Style / TF:** intraday · 1m, 5m
+- **Indicators / concepts:** liquidity, V-shaped recovery, winning vs losing buyer, inter-market confirmation (ETH/BTC), sharp breakdown
+- **Setup:** After a negative trend, market makes a V-shaped recovery back toward a prior level, then falls without taking the liquidity at that level. Speaker interprets this as buyers stepping back to gather fuel to break the liquidity. Mark all liquidity levels on 1m and 5m with single lines (never zones). Look for symptoms: largest green buying candle of the whole fall. Check pair (ETH) for levels and liquidity being taken.
+- **Entry:** After a sharp breakdown in BTC near the marked level, entry at the bottom (exact trigger not specified; BTC held 4 candles at one place).
+- **Stop loss:** Not stated.
+- **Target:** The untaken liquidity above (the level the V-recovery failed to take). First liquidity example gave 1:1.7.
+- **Filters:** Confirm with Ethereum levels; 'losing buyer' (retracement buyer) never takes liquidity, only 'winning buyer' does.
+- **Testable:** False — Partially codable: detect V-recovery (sharp rally after downtrend) that stops below prior swing high, plus largest green candle in the downtrend; but entry trigger and cross-asset judgment are discretionary.
+- **Claimed:** First liquidity gave about 1:1.7 move.
+- **Source:** [Master Chart Reading | Understand Buyer & Seller Psychology #trading](https://www.youtube.com/watch?v=SR8llZ-JQmo&t=0s) [00:00]
 
 ### Trend pullback to liquidity line + one green candle
 - **Style / TF:** scalping · 1m
@@ -521,7 +605,7 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Example wins (~60,000 across two brokers on a live gold trade; ~$10k-ish on breaker short) and one loss on identical setup.
 - **Source:** [Gold Price Prediction This Week || Trade Logic Series](https://www.youtube.com/watch?v=ZCioXqVCP9c) [01:01]-[03:03], [07:08]
 
-## Breakout (7)
+## Breakout (8)
 ### Small gold breakout scalp on new high
 - **Style / TF:** scalping · 
 - **Indicators / concepts:** breakout
@@ -569,6 +653,18 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — At level L: require swing high near L, then swing low > prior swing low, then close > L with large body; SL = that swing low.
 - **Claimed:** None
 - **Source:** [How to Read Charts Like a Professional Trader?](https://www.youtube.com/watch?v=mb0AeY9YyPg) [44:49]-[47:54]
+
+### Breakout of point-4 high with power candle
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** breakout, breakdown, power candle, market structure
+- **Setup:** Same 1-2-3-4 trend structure; price comes back to the point-4 swing level.
+- **Entry:** Buy when price breaks above the point-4 high with a big 'Power Candle' (captions 'bhi breakout', 'to hum yahan bhi buy kar sakte'). Downtrend: on the breakdown below point 4, a big red power candle is required before selling ('Is breakdown pe ... Humko power candle chahiye').
+- **Stop loss:** Not shown.
+- **Target:** Not shown.
+- **Filters:** Breakout candle must be a strong, large-bodied candle; size threshold not stated.
+- **Testable:** True — After H4 and a pullback, buy when close > H4 and the candle body is large (e.g. body >= 0.7*range and range >= k*ATR(14); thresholds are assumptions). Mirror for breakdown below L4 in a downtrend.
+- **Claimed:** None
+- **Source:** [Day 51: Rejection Candle Vs Power Candle In Breakouts 📊](https://www.youtube.com/watch?v=mlrWUBI_Bp8) [00:17-00:43]
 
 ### Breakout with close, displacement and retest (long)
 - **Style / TF:** intraday · 15m, 5m
@@ -764,6 +860,55 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — AOI = PDH/PDL (prior day high/low) or running CDH/CDL; touch = low <= level+tol (support) or high >= level-tol (resistance). Reaction at support: power candle = close>open and body/range >= x and range >= k*ATR; LPR pin bar = lower_wick >= 2*body and close in upper third. Mirror for resistance (HPR). Reject if body/range < 0.1 (doji). Stop/target are free parameters (not given). Triple tops and order blocks need extra swing/OB detection logic.
 - **Claimed:** None
 - **Source:** [Day 91: Area Of Interest And Reaction Candle Explained](https://www.youtube.com/watch?v=fBbwDhtER9c&t=17s) [00:17]
+
+## Support (4)
+### Bitcoin bias rule: avoid longs unless breakout-consolidation-green candle
+- **Style / TF:** intraday · 1d, 5m
+- **Indicators / concepts:** support, breakout, consolidation, pullback
+- **Setup:** BTC at daily support tested twice; bias sell.
+- **Entry:** Sell on retest from above with bigger size, or on breakdown of support. Buy only after a breakout, then consolidation, then a green candle; a breakout followed by a pullback is best.
+- **Stop loss:** BTC short taken had stop where a high break invalidates it (risk 6,000-6,800 on 20 lots).
+- **Target:** $500-600 target stated for the planned sell.
+- **Filters:** Trader's BTC short was taken before candle close and failed; he labels not waiting for the close as the mistake.
+- **Testable:** False — Levels visual; buy condition (breakout->consolidation->green candle) could be approximated but lengths not specified.
+- **Claimed:** None
+- **Source:** [Psychology Behind My $1,40,000+ Gold & Bitcoin Trade](https://www.youtube.com/watch?v=9oGcdVP7kAI) [03:04], [20:23]-[21:23]
+
+### Pre-breakout lower high before support break
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** support, lower high, pre-breakout, breakdown, fake breakout
+- **Setup:** Downtrend making lower highs into a horizontal support; price bounces from support and forms a lower high below the previous ones.
+- **Entry:** The lower high formed just before the support break is circled; implied entry point (direction and trigger not stated on screen).
+- **Stop loss:** Not shown.
+- **Target:** Sketch shows the breakdown continuing far below support; an alternate path shows a dip below support then a rally.
+- **Filters:** None visible.
+- **Testable:** False — Rules not visible. A study could flag: price within X% of a multi-touch support while a lower high forms after a bounce; measure probability of a close below support within N bars.
+- **Claimed:** None
+- **Source:** [Pre-Breakout Strategy #trading](https://www.youtube.com/watch?v=ibD-GOkSj70&t=54s) [00:54]
+
+### Liquidity = level with a prior fake break
+- **Style / TF:** intraday · 1h, 1d
+- **Indicators / concepts:** support, resistance, liquidity, fake breakout, fake breakdown
+- **Setup:** A level qualifies as liquidity only if price has once made a fake breakdown below support or fake breakout above resistance there.
+- **Entry:** Not stated.
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** Plain S/R should be traded on higher timeframes.
+- **Testable:** True — Level = swing low; flag as liquidity if a later bar closed/wicked below it and price closed back above (fake breakdown). Only definition is codable; no trade rules given.
+- **Claimed:** Anyone can be profitable with S/R on higher timeframe (claim).
+- **Source:** [Support & Resistance vs Liquidity | The Difference Nobody Explains](https://www.youtube.com/watch?v=JYDHLg_lmFg&t=98s) [01:38]
+
+### Lower-timeframe trade on profit-booking at an important level
+- **Style / TF:** scalping · 1m, 15m, 1h, 1d
+- **Indicators / concepts:** support, resistance, liquidity, profit booking, multi-timeframe
+- **Setup:** Price has made a large move from support up to an important level (next resistance); higher-timeframe holders (15m, 1h, 1d) are likely to book profits there.
+- **Entry:** Not stated precisely; a 1-minute trader takes the small dip that happens at the level.
+- **Stop loss:** Not stated.
+- **Target:** Speaker says the small dip at the level can give a 1:10 RR on 1-minute.
+- **Filters:** The level must be an important one.
+- **Testable:** False — Not codable as stated: 'important level' is not defined and no entry trigger is given. Could be approximated by prior higher-timeframe swing highs, but that is not from the speaker.
+- **Claimed:** 1:10 RR on a 1-minute trade at the level (claimed).
+- **Source:** [How Liquidity Works Around Support & Resistance](https://www.youtube.com/watch?v=kqeMIzKY-Y8&t=30s) [00:30]
 
 ## Trap (4)
 ### Trap/sweep then 15m high break long (gold)
@@ -985,43 +1130,6 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — weekly: low <= EMA200 and low <= lower BB(20,2) and 3-candle morning star pattern -> long at close.
 - **Claimed:** Speaker says followers profited in NIFTY options the following week.
 - **Source:** [Should You Invest in the Stock Market Right Now? || ₹1 Cr Free Brokerage](https://www.youtube.com/watch?v=kbYrqnsQK2E&t=181s) [03:01]
-
-## Support (3)
-### Bitcoin bias rule: avoid longs unless breakout-consolidation-green candle
-- **Style / TF:** intraday · 1d, 5m
-- **Indicators / concepts:** support, breakout, consolidation, pullback
-- **Setup:** BTC at daily support tested twice; bias sell.
-- **Entry:** Sell on retest from above with bigger size, or on breakdown of support. Buy only after a breakout, then consolidation, then a green candle; a breakout followed by a pullback is best.
-- **Stop loss:** BTC short taken had stop where a high break invalidates it (risk 6,000-6,800 on 20 lots).
-- **Target:** $500-600 target stated for the planned sell.
-- **Filters:** Trader's BTC short was taken before candle close and failed; he labels not waiting for the close as the mistake.
-- **Testable:** False — Levels visual; buy condition (breakout->consolidation->green candle) could be approximated but lengths not specified.
-- **Claimed:** None
-- **Source:** [Psychology Behind My $1,40,000+ Gold & Bitcoin Trade](https://www.youtube.com/watch?v=9oGcdVP7kAI) [03:04], [20:23]-[21:23]
-
-### Pre-breakout lower high before support break
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** support, lower high, pre-breakout, breakdown, fake breakout
-- **Setup:** Downtrend making lower highs into a horizontal support; price bounces from support and forms a lower high below the previous ones.
-- **Entry:** The lower high formed just before the support break is circled; implied entry point (direction and trigger not stated on screen).
-- **Stop loss:** Not shown.
-- **Target:** Sketch shows the breakdown continuing far below support; an alternate path shows a dip below support then a rally.
-- **Filters:** None visible.
-- **Testable:** False — Rules not visible. A study could flag: price within X% of a multi-touch support while a lower high forms after a bounce; measure probability of a close below support within N bars.
-- **Claimed:** None
-- **Source:** [Pre-Breakout Strategy #trading](https://www.youtube.com/watch?v=ibD-GOkSj70&t=54s) [00:54]
-
-### Lower-timeframe trade on profit-booking at an important level
-- **Style / TF:** scalping · 1m, 15m, 1h, 1d
-- **Indicators / concepts:** support, resistance, liquidity, profit booking, multi-timeframe
-- **Setup:** Price has made a large move from support up to an important level (next resistance); higher-timeframe holders (15m, 1h, 1d) are likely to book profits there.
-- **Entry:** Not stated precisely; a 1-minute trader takes the small dip that happens at the level.
-- **Stop loss:** Not stated.
-- **Target:** Speaker says the small dip at the level can give a 1:10 RR on 1-minute.
-- **Filters:** The level must be an important one.
-- **Testable:** False — Not codable as stated: 'important level' is not defined and no entry trigger is given. Could be approximated by prior higher-timeframe swing highs, but that is not from the speaker.
-- **Claimed:** 1:10 RR on a 1-minute trade at the level (claimed).
-- **Source:** [How Liquidity Works Around Support & Resistance](https://www.youtube.com/watch?v=kqeMIzKY-Y8&t=30s) [00:30]
 
 ## Consolidation (3)
 ### Range breakout to value-area / intraday level targets (gold)
@@ -1321,6 +1429,31 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** ~$6000 profit.
 - **Source:** [Gold Trading Analysis for this week || Trade Logic Series](https://www.youtube.com/watch?v=kbrLS_6TmQA&t=791s) [13:11]
 
+## Sideways Market (2)
+### Range box: buy at bottom, buy breakout above top
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** sideways market, range, support, breakout
+- **Setup:** Price oscillating in a box with multiple touches at top and bottom.
+- **Entry:** Buy at the box bottom (caption 'yahan pe buy maaro', 'Buy'); also buy when price breaks above the box top (arrow drawn above box, caption 'Buy').
+- **Stop loss:** Not shown.
+- **Target:** Not shown.
+- **Filters:** None visible.
+- **Testable:** True — Range = rolling highest high / lowest low over N bars with low width; buy when low touches range bottom then bullish close; or buy when close > range top. Stops/targets must be assumed.
+- **Claimed:** None
+- **Source:** [Day 50: Uptrend, Downtrend And Sideways Market Explained](https://www.youtube.com/watch?v=apx3r6rRjvI) [01:15-01:27]
+
+### Range box: buy bottom, sell top
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** sideways market, support, resistance, range
+- **Setup:** Sideways box defined by 1 and 3 at the top and 2 and 4 at the bottom (caption 'market ek box').
+- **Entry:** Buy at later touches of the box bottom (green candles drawn; caption 'Yahan pe buy karo'); sell at the box top touch (red candle drawn; caption 'Yahan pe mujhe hi sell karna').
+- **Stop loss:** Not shown.
+- **Target:** Not shown (presumably the opposite side of the box, not stated).
+- **Filters:** Box needs at least two touches on each side before trading it.
+- **Testable:** True — Define range from two swing highs (top) and two swing lows (bottom) within tolerance; buy on a bullish candle at the bottom, sell on a bearish candle at the top; targets/stops must be assumed.
+- **Claimed:** None
+- **Source:** [Day 51: Rejection Candle Vs Power Candle In Breakouts 📊](https://www.youtube.com/watch?v=mlrWUBI_Bp8) [00:44-01:01]
+
 ## Resistance Zone (2)
 ### Short at retest of broken round-number resistance zone (Nasdaq)
 - **Style / TF:** intraday · 
@@ -1421,6 +1554,31 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Breakeven/small loss.
 - **Source:** [Gold Trading Analysis for this week || Trade Logic Series](https://www.youtube.com/watch?v=rWBH5R8myU4&t=608s) [10:08]
 
+## Market Structure (2)
+### Trend pullback (point 5) entry on rejection candle
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** market structure, higher high / higher low, pullback, rejection candle
+- **Setup:** Uptrend with four clear swing points: 1 low, 2 high, 3 higher low, 4 higher high (caption '4 point clear'). Mirror for downtrend: 1 high, 2 low, 3 lower high, 4 lower low.
+- **Entry:** Buy at the pullback low after point 4 (point 5) when a rejection candle forms there (caption 'hai to 5th ... buy karni hai', label 'Rejection Candle'). Downtrend: sell at the pullback high (circled 5) after point 4.
+- **Stop loss:** Not shown.
+- **Target:** Not shown.
+- **Filters:** Need the 1-2-3-4 structure to be clear first.
+- **Testable:** True — Detect zigzag swings; require HL then HH (L1<H2, L3>L1, H4>H2). After H4, wait for a pullback and a bullish rejection candle (long lower wick, e.g. lower_wick >= 2*body) while low stays above L3; buy on close. Mirror for shorts. Stop/target must be assumed (e.g. below the rejection candle low) since none is shown.
+- **Claimed:** None
+- **Source:** [Day 51: Rejection Candle Vs Power Candle In Breakouts 📊](https://www.youtube.com/watch?v=mlrWUBI_Bp8) [00:08-00:17]
+
+### Sell red rejection candle at resistance after pullback in downtrend (drawn Type I/II)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** market structure, resistance zone, pullback, change of character (CHoCH), risk-reward
+- **Setup:** Downtrend (drawn label 'Bearish'); price retraces up into a horizontal zone drawn with two lines near a previous breakdown level.
+- **Entry:** Red candle at the resistance zone; caption 'yahan pe mujhe sell' (sell here).
+- **Stop loss:** Not visible; an RR box is drawn starting at the red candle.
+- **Target:** Price drawn falling through the prior swing low line, marked 'CHoCH'; exact target not stated.
+- **Filters:** Caption at the low says 'Yahan pe bottom ... Poor quality' (meaning unclear without audio).
+- **Testable:** False — Zone is hand-drawn and the stop/target are not shown; could be approximated as: downtrend (lower highs), close back near prior breakdown level, bearish candle -> short, but rules are not specified.
+- **Claimed:** None
+- **Source:** [How to Read Trading Charts? #trading #forex](https://www.youtube.com/watch?v=Np7prJZnJQo) [00:26]-[00:35]
+
 ## Consolidation Breakout (2)
 ### Daily breakout above multi-tested high (gold)
 - **Style / TF:** swing · 1d, 4h, 1h, 15m
@@ -1470,6 +1628,31 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — Close below support -> wait for price to retrace to support -> short on break of the retest swing low; SL above retest high; TP 2R.
 - **Claimed:** Called the one crude strategy still giving good results.
 - **Source:** [Gold Next Levels Explained || Trade Logic Series](https://www.youtube.com/watch?v=YEmDA434atA&t=366s) [06:06]
+
+## Change Of Character (2)
+### CHoCH: break of last lower high, target the next higher lower high
+- **Style / TF:** intraday · 1m
+- **Indicators / concepts:** change of character, lower highs, liquidity magnet, market structure
+- **Setup:** Downtrend with a sequence of lower highs; price makes new lows near the bottom of the move.
+- **Entry:** Not shown explicitly; the key event marked is price breaking above the most recent minor lower high (line at about 22:12-22:20).
+- **Stop loss:** Not shown.
+- **Target:** Magnet icon placed at an earlier, higher lower-high line; price reaches it (about 22:30-23:00).
+- **Filters:** None visible.
+- **Testable:** True — Track swing highs in a downtrend (each lower than previous). CHoCH when close > most recent lower high. Target = next earlier lower high above. Entry/stop not shown, so assume entry at CHoCH close and stop below the latest swing low for testing.
+- **Claimed:** None
+- **Source:** [Change Of Character Strategy Explained 📊](https://www.youtube.com/watch?v=-3Dlh1fFJJQ&t=72s) [01:12]
+
+### Change of character (CoC) entry
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** change of character
+- **Setup:** A move looks weak ('chhapri move') and you expect a reversal but have no clear entry level.
+- **Entry:** Wait for a small change in character of the move, then enter.
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** None stated.
+- **Testable:** False — CoC not defined in the transcript; speaker says no prime example visible.
+- **Claimed:** None
+- **Source:** [Never Trade Without Knowing This Liquidity Rule! #trading](https://www.youtube.com/watch?v=lz7WCjHUnCs&t=188s) [03:08]
 
 ## Retracement (2)
 ### Long at the end of a sharp retracement (box at sell-off low)
@@ -1545,6 +1728,32 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — On 1m bars: resistance = prior range high; detect a rally leg from range low to resistance; stop_level = low of the last consolidation/pivot low inside that leg. When price trades near resistance for N bars (chop) and a bearish candle closes, short at close. Book 50% at stop_level; if close < stop_level, trail remaining for extension. Definitions of 'stop' and 'chop' are approximations of the drawing.
 - **Claimed:** None
 - **Source:** [How to support work stop](https://www.youtube.com/watch?v=uJrNki5ub_U&t=6s) [00:06]
+
+## Support Zone (1)
+### Long from support zone after wick sweep, target prior high
+- **Style / TF:** intraday · 1m
+- **Indicators / concepts:** support zone, liquidity wick, risk-reward tool
+- **Setup:** Grey support zone drawn under prior swing lows; price falls into the zone with a long lower wick below it, then bullish candles return above the zone.
+- **Entry:** Long on a strong bullish candle after the wick into support (00:14-00:16, caption 'Yahan buy mein click kar do').
+- **Stop loss:** Just below the low of the wick into the zone (caption 'mera low yeh wala hai'); shown as 4.828 (about 4.8 dollars / '48 pips').
+- **Target:** Prior swing high (green line); shown as 12.144 (about 12 dollars / '120 pips'), R:R 2.52.
+- **Filters:** None shown.
+- **Testable:** True — zone_low = min of recent swing lows (zone defined by >=2 touches); trigger when low < zone_low then close > zone_high (bullish reclaim); entry = close; stop = that bar's low (or lowest low of sweep); target = most recent swing high above entry; skip if (target-entry)/(entry-stop) < 2.
+- **Claimed:** Example trade closed at target with R:R 2.52.
+- **Source:** [This TradingView Tool Makes Risk Easy To Understand](https://www.youtube.com/watch?v=-cVsv7CrYc4) [00:13]-[00:38]
+
+## False Breakout (1)
+### Short after false breakout (trap) above prior high, target support zone
+- **Style / TF:** intraday · 1m
+- **Indicators / concepts:** false breakout, trap, support as target, risk-reward tool
+- **Setup:** Price rallies to a prior swing high (green horizontal line), pokes slightly above it, and turns back down.
+- **Entry:** Short at the bearish turn after the break above the high (captions 'Yahan pe price ne breakout kiya, trap banaya aur short kiya').
+- **Stop loss:** Above the high of the trap; shown as 3.182 (caption 'Stop loss 3 dollar ka hai').
+- **Target:** Support zone below (caption 'Support kya tha? ... yahan tak support tha to yahan pe aaya'); shown as 17.338, R:R 5.45.
+- **Filters:** None shown.
+- **Testable:** True — prior_high = last swing high; trigger when high > prior_high and close < prior_high (failed breakout); entry = close; stop = high of trap bar(s); target = top of nearest support zone / prior swing low cluster; record R:R.
+- **Claimed:** Example trade reached the support target with R:R 5.45.
+- **Source:** [This TradingView Tool Makes Risk Easy To Understand](https://www.youtube.com/watch?v=-cVsv7CrYc4) [00:40]-[00:58]
 
 ## Oversold (1)
 ### Nifty weekly lower Bollinger Band bounce
@@ -1780,6 +1989,19 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Gold Price Prediction This Week || Trade Logic Series](https://www.youtube.com/watch?v=a2I5lOYiV4s&t=735s) [12:15]
 
+## Multi-Timeframe Analysis (1)
+### Multi-timeframe plan: analyse higher TF, execute lower TF
+- **Style / TF:** intraday · 1h, 15m, 4h
+- **Indicators / concepts:** multi-timeframe analysis, trend identification
+- **Setup:** Intraday: identify trend/structure on 1H. Swing: identify on 4H.
+- **Entry:** Intraday execution on 15m (on-screen text '1Hour- Analysis', '15 Mins- Execute'). Swing execution TF not visible.
+- **Stop loss:** Not shown.
+- **Target:** Not shown.
+- **Filters:** Trade in the direction of the higher-timeframe trend (implied by 'Up TREND / Down Trend' heading above the plan; not explicitly stated).
+- **Testable:** True — Compute 1H swing structure (HH/HL = up, LH/LL = down); only allow 15m long entries when 1H is up and short when 1H is down. Entry trigger itself not specified.
+- **Claimed:** None
+- **Source:** [Day 50: Uptrend, Downtrend And Sideways Market Explained](https://www.youtube.com/watch?v=apx3r6rRjvI) [00:08-00:34]
+
 ## Break And Retest (1)
 ### Break-retest candle-close short (1H)
 - **Style / TF:** intraday · 1h
@@ -1831,6 +2053,19 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — zone_hi/zone_lo from prior swing levels (e.g. rolling N-bar high/low); bull trap: high>zone_hi and close<zone_hi within k bars -> short at close, stop=max(high of break bars)+buffer, target=entry-2.27*risk; bear trap mirror. Zone definition, N, k and timeframe not specified.
 - **Claimed:** None
 - **Source:** [Day 87: Fake Breakout And Trap Trading Explained](https://www.youtube.com/watch?v=C_73IFsYZFg) [00:09]-[01:10]
+
+## Trend Side Liquidity (1)
+### Trend-side internal liquidity sweep buy after 50-60% pullback
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** Fibonacci (mentioned in caption, not drawn), trend side liquidity, internal liquidity, liquidity sweep, 50-60% retracement zone
+- **Setup:** A strong impulse move up ('Ek bada move'). Measure the move ('scale') and mark the 50-60% retracement zone of it (pink box). Price pulls back and forms a cluster of small equal lows (new internal liquidity) near/above that zone.
+- **Entry:** Buy after price sweeps below the internal equal-low line and turns back up (drawn at 00:35-00:41, captions 'aap buy karoge', 'Yahan buying karenge').
+- **Stop loss:** Not shown on screen.
+- **Target:** Not shown; drawn move after the sweep goes above the prior impulse high.
+- **Filters:** Setup shown as invalid ('yeh setup validate nahi hua', 'trade nahi karna') when price breaks down below the 50-60% zone (crossed-out path at 00:45-00:50). Direction: buy in the direction of the prior trend.
+- **Testable:** True — swing_up = impulse from swing low L to swing high H; zone = [H - 0.6*(H-L), H - 0.5*(H-L)]; during pullback find >=3 swing lows within small tolerance (equal lows) at or above zone top -> internal_low; entry long when low < internal_low and close > internal_low (sweep and reclaim); cancel if close < zone bottom. Stop/target must be chosen by tester (not given).
+- **Claimed:** None
+- **Source:** [Day 40: Trend Side Liquidity Explained Simply 📊](https://www.youtube.com/watch?v=EdjMiGow3XI) [00:11]-[01:00]
 
 ## Swing High (1)
 ### Downtrend Fibonacci 50% retracement short with 5m confirmation
@@ -2092,19 +2327,6 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None; screen says 'a signal - not a guarantee'.
 - **Source:** [COT Report Explained 🔥 How to Track Big Traders in Forex Market | Smart Money Strategy](https://www.youtube.com/watch?v=nMtuWBHI1I8&t=27s) [00:27]
 
-## Market Structure (1)
-### Sell red rejection candle at resistance after pullback in downtrend (drawn Type I/II)
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** market structure, resistance zone, pullback, change of character (CHoCH), risk-reward
-- **Setup:** Downtrend (drawn label 'Bearish'); price retraces up into a horizontal zone drawn with two lines near a previous breakdown level.
-- **Entry:** Red candle at the resistance zone; caption 'yahan pe mujhe sell' (sell here).
-- **Stop loss:** Not visible; an RR box is drawn starting at the red candle.
-- **Target:** Price drawn falling through the prior swing low line, marked 'CHoCH'; exact target not stated.
-- **Filters:** Caption at the low says 'Yahan pe bottom ... Poor quality' (meaning unclear without audio).
-- **Testable:** False — Zone is hand-drawn and the stop/target are not shown; could be approximated as: downtrend (lower highs), close back near prior breakdown level, bearish candle -> short, but rules are not specified.
-- **Claimed:** None
-- **Source:** [How to Read Trading Charts? #trading #forex](https://www.youtube.com/watch?v=Np7prJZnJQo) [00:26]-[00:35]
-
 ## Consolidation Range (1)
 ### Range breakout then buy (drawn Type II)
 - **Style / TF:** intraday · 
@@ -2300,19 +2522,6 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Stop loss hit.
 - **Source:** [Gold Price Prediction This Week || Trade Logic Series](https://www.youtube.com/watch?v=ZCioXqVCP9c) [06:06]-[07:08]
 
-## Change Of Character (1)
-### CHoCH: break of last lower high, target the next higher lower high
-- **Style / TF:** intraday · 1m
-- **Indicators / concepts:** change of character, lower highs, liquidity magnet, market structure
-- **Setup:** Downtrend with a sequence of lower highs; price makes new lows near the bottom of the move.
-- **Entry:** Not shown explicitly; the key event marked is price breaking above the most recent minor lower high (line at about 22:12-22:20).
-- **Stop loss:** Not shown.
-- **Target:** Magnet icon placed at an earlier, higher lower-high line; price reaches it (about 22:30-23:00).
-- **Filters:** None visible.
-- **Testable:** True — Track swing highs in a downtrend (each lower than previous). CHoCH when close > most recent lower high. Target = next earlier lower high above. Entry/stop not shown, so assume entry at CHoCH close and stop below the latest swing low for testing.
-- **Claimed:** None
-- **Source:** [Change Of Character Strategy Explained 📊](https://www.youtube.com/watch?v=-3Dlh1fFJJQ&t=72s) [01:12]
-
 ## Previous Day High/Low (1)
 ### Daily candle range: 1m reclaim after break of daily low
 - **Style / TF:** intraday · 1d, 1m
@@ -2338,6 +2547,19 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — sup = base of last impulse; prior_high = impulse high. If low < sup and close back > sup (sweep), go long; stop below sweep low; target prior_high. Post-sweep entry is inferred from the sketch, not stated.
 - **Claimed:** Example longs at support shown losing: -33.66 (RR 2.21 plan) and -120.20 (RR 0.62 plan).
 - **Source:** [Master Liquidity Concept📈🚀](https://www.youtube.com/watch?v=_-6BKhyJ-Mo&t=10s) [00:10]
+
+## Previous Low Liquidity (1)
+### Buy NIFTY call after index sweeps prior low and reclaims it
+- **Style / TF:** intraday · 1m
+- **Indicators / concepts:** previous low liquidity, liquidity sweep, reversal, option strike chart
+- **Setup:** Horizontal line drawn at a prior low on the NIFTY 1m chart (previous session low / earlier swing low). In the morning session price falls below this line.
+- **Entry:** After the dip below the line, price turns back up above it; long (ATM call, e.g. 24500 CE) is taken near the low, timed on the option's own 1m chart at its low (around 09:43 on 10 Aug '26).
+- **Stop loss:** Below the option's low marked on the option chart (Long Position tool shows Stop 5.40, 4.42%).
+- **Target:** Not stated; Long Position tool shows Open P&L 13.36 and Risk/Reward Ratio 9.76 as price rallied.
+- **Filters:** Morning session (09:15-10:00 examples); NIFTY weekly option near ATM strike.
+- **Testable:** True — On NIFTY 1m: level = previous day low (or lowest swing low of prior session); if after 09:15 low < level and a later close > level within N bars -> long signal; stop = sweep low; target unspecified (test fixed R multiples). Option-chart stop placement needs option OHLCV, not index data.
+- **Claimed:** Example option trade shown with R:R 9.76 (open P&L 13.36 on a 5.40 stop).
+- **Source:** [NIFTY Option Secret Nobody Tells You 🤫📈](https://www.youtube.com/watch?v=dk-VvP4582k) [01:20]-[03:04]
 
 ## Pump / Vertical Impulse (1)
 ### PPT: retest of the pump-candle base after a vertical rally
@@ -2534,6 +2756,19 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Advanced Liquidity Concepts Explained With Real-Life Example](https://www.youtube.com/watch?v=6rIAFIOySJo&t=503s) [08:23]
 
+## Support Liquidity (1)
+### Green candle just before support liquidity in uptrend
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** support liquidity, resistance liquidity, trend vs sideways, fake failure
+- **Setup:** Trend is up (buying side). Mark resistance liquidity above and support liquidity below. Price sweeps above resistance liquidity, prints a red candle/hammer and falls with several red candles toward support liquidity.
+- **Entry:** Buy when a strong green candle forms slightly before price reaches/breaks the support liquidity.
+- **Stop loss:** Below that green candle.
+- **Target:** Next liquidity above (not quantified).
+- **Filters:** Only in a trending market (not sideways); trend must be on the buy side.
+- **Testable:** True — Uptrend; RL = prior swing high, SuL = prior swing low. After high > RL and >= 3 consecutive red bars, if a green bar with large body closes while low > SuL, buy; SL = green bar low; TP = high after sweep / next swing high.
+- **Claimed:** None
+- **Source:** [The Hidden Liquidity Pattern in Gold | Explained With Examples #trading](https://www.youtube.com/watch?v=bbojZ4Tis1s&t=95s) [01:35]
+
 ## Multi-Timeframe (1)
 ### 1H level sweep, 1M entry (top-down)
 - **Style / TF:** scalping · 1h, 1m
@@ -2715,6 +2950,19 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Vague: level is chosen visually and 'one or two chop candles' is not defined. Approximation would be: at a prior swing-high level, N small-range candles then close below their low -> short; but the speaker gives no stop/target rule.
 - **Claimed:** None
 - **Source:** [Liquidity Sikh Lo Guys!](https://www.youtube.com/watch?v=UK6IBnhRUek&t=44s) [00:44]
+
+## Partial Exit (1)
+### Three-lot scale-out (risk-free / profit / runner)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** partial exit, risk-free trade, liquidity target, trailing stop
+- **Setup:** Any entry at a level (example: buy at a level with 100% quantity, $200 stop-loss).
+- **Entry:** Not defined in this video (entry 'after seeing the level').
+- **Stop loss:** Keep the original logical stop-loss unchanged on reversal trades (do not trail early). After 30% exit the effective risk drops to $140.
+- **Target:** Lot 1: exit 30% at a decent move (~1:1.5 or 1:2) -> trade roughly risk-free. Lot 2: at the first liquidity level (logical target) exit 50% of the original (out of 70% remaining). Lot 3: hold remaining ~20% for big moves (up to 1:30); trail only after a certain level is touched.
+- **Filters:** Trailing early is acceptable when entered mid-trend ('flowing Ganga'); not when catching tops/bottoms.
+- **Testable:** True — pos=1.0; at +1.5R close 0.30; at next swing high/low (liquidity) close 0.50; remaining 0.20 keeps initial stop until price reaches e.g. +5R then trail. Liquidity = prior swing extreme.
+- **Claimed:** Runner lot can sometimes make $1000-2000; claims 1:30 bookings.
+- **Source:** [How to Manage Trading Quantity | Turn Every Trade Into a Risk-Free Trade #trading](https://www.youtube.com/watch?v=Xnz-hoOpxnA&t=23s) [00:23]
 
 ## Momentum (1)
 ### Buy ATM call on momentum breakout from tight consolidation

@@ -80,8 +80,8 @@ def main():
             has_frames = vid in frames
             if not has_audio:
                 s["waiting_audio"] += 1
-                if short and has_frames:     # audio blocked: learn from the picture now, upgrade when audio arrives
-                    visual_only.append({"channel": ch, "id": vid, "title": v.get("title"), "short": True,
+                if has_frames:     # audio blocked: learn from the picture now (Shorts and long), upgrade when audio arrives
+                    visual_only.append({"channel": ch, "id": vid, "title": v.get("title"), "short": short,
                                         "strategy_title": bool(v.get("title") and STRATEGY_KW.search(v["title"])),
                                         "duration": v.get("duration"), "captions": None, "speech": None,
                                         "frames_dir": str(VDIR / vid)})
