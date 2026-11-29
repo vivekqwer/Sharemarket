@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 155 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 168 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (20)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
@@ -243,7 +243,19 @@ Extracted from 155 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Nifty Secret Revealed](https://www.youtube.com/watch?v=qx16jIz1qjo) [00:13]-[01:16]
 
-## Liquidity (12)
+## Liquidity (13)
+### Wick-low / swing-low liquidity lines on 1m chart
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** liquidity, wick low, swing low, double bottom (W), liquidity revisit
+- **Setup:** Mark a horizontal line at the low of a sharp long-wick spike candle, or at a swing low / base of a consolidation (as drawn on screen).
+- **Entry:** Not shown. Examples show price returning to the drawn line; one example measures from the touch of the line upward.
+- **Stop loss:** Not shown.
+- **Target:** Not shown. Measured example: +17.37% in 21 one-minute bars after the line was touched.
+- **Filters:** None visible.
+- **Testable:** False — Level detection is codable (e.g. low of bars whose lower wick > k x body; pivot lows), but the trade direction, entry trigger, stop and exit are not shown on screen, so no trade rule can be coded yet.
+- **Claimed:** Single on-screen measurement: 0.004312 (+17.37%), 21 bars, 21 min, Vol 126.29M from a line touch.
+- **Source:** [Liquidity Pro In 60 Seconds](https://www.youtube.com/watch?v=aiK92tkJC34&t=24s) [00:24]
+
 ### Do not take liquidity-sweep long at a level after the range high has been swept (visual, unconfirmed)
 - **Style / TF:** intraday · 
 - **Indicators / concepts:** liquidity, liquidity sweep, range high sweep, trade avoidance
@@ -485,7 +497,7 @@ Extracted from 155 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Example wins (~60,000 across two brokers on a live gold trade; ~$10k-ish on breaker short) and one loss on identical setup.
 - **Source:** [Gold Price Prediction This Week || Trade Logic Series](https://www.youtube.com/watch?v=ZCioXqVCP9c) [01:01]-[03:03], [07:08]
 
-## Breakout (6)
+## Breakout (7)
 ### Small gold breakout scalp on new high
 - **Style / TF:** scalping · 
 - **Indicators / concepts:** breakout
@@ -558,6 +570,18 @@ Extracted from 155 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** 60-70% chance / win rate that the market goes up for this structure (caption).
 - **Source:** [Day 85: How To Trade Breakouts Properly](https://www.youtube.com/watch?v=wvPzUW4Hvgw) [00:11]-[01:08]
 
+### Breakout level with orders/stops above (failed breakout example)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** breakout, horizontal resistance, equal highs, orders above level, stop-loss cluster, false breakout
+- **Setup:** Horizontal level touched more than once (equal highs) after an up-move; drawing notes '10000+ Order' and 'Stoploss' sitting above the level.
+- **Entry:** Not shown. Sketch shows both a continuation arrow up and a reversal arrow back below the level after the break.
+- **Stop loss:** Not shown for the trader; 'Stoploss' is written as orders resting above the level.
+- **Target:** Not shown. Chart example shows a sharp decline after the circled poke at the top line.
+- **Filters:** None visible.
+- **Testable:** False — Pattern is detectable (N equal highs within tolerance, then a bar whose high exceeds the level and closes back below), but direction, entry, stop and target are not stated on screen, so no trade rule can be coded yet.
+- **Claimed:** None
+- **Source:** [Breakout Trading Strategy serect 🤫](https://www.youtube.com/watch?v=4rggrjUoo_U&t=56s) [00:56]
+
 ## Fair Value Gap (4)
 ### Fair value gap retest entry (with 2-respect rule on 1m/5m)
 - **Style / TF:** intraday · 1m, 5m
@@ -606,6 +630,55 @@ Extracted from 155 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Could be coded as 3-candle FVG retest, but timeframe, SL and target were not stated; chart visual only.
 - **Claimed:** None
 - **Source:** [The Traders Battle || Episode 3 || Booming Bulls](https://www.youtube.com/watch?v=UjAUyTUgG-I&t=674s) [11:14]
+
+## Area Of Interest (4)
+### Breakout and retest of AOI with power candle
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** area of interest, consolidation below resistance, breakout, retest, power candle, buy higher sell lower
+- **Setup:** Price has tested a resistance AOI (hatched zone) before, pulls back, then returns and consolidates just below the zone (caption 'ya ek thoda sa consolidation').
+- **Entry:** Need a break of the zone by a power candle (captions 'need a break of', 'Which candle?', 'Power wala chahiye bhai'); entry drawn after the break, near a retest mark just above the zone (caption 'toh yahan pe tumhari entry').
+- **Stop loss:** Not stated in the frames.
+- **Target:** Not stated; drawing shows price rallying well above the zone.
+- **Filters:** Breakout candle must be a power (large-body) candle. Mirror for sells ('Sell Lower').
+- **Testable:** True — zone_top = prior swing high (or PDH); require >=1 earlier touch and a consolidation of n bars with high < zone_top and range small; trigger = bullish candle with close > zone_top and body/range >= x and range >= k*ATR; entry on retest: low <= zone_top + tol and close > zone_top within m bars, or at close of power candle. Stop/target free parameters.
+- **Claimed:** None
+- **Source:** [Day 90: Breakout Trader Vs Reversal Trader](https://www.youtube.com/watch?v=9MontuYKzR4&t=9s) [00:09]
+
+### Reversal at AOI after liquidity sweep / rejection candle
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** area of interest, liquidity sweep, trap, rejection candle, buy low sell high
+- **Setup:** Price falls in a zigzag down into a support AOI (hatched zone).
+- **Entry:** Wait for a good rejection candle at the AOI (captions 'AOI ke ... rejection candle', 'rejection candle milti badhiya wali'); the drawing also shows price wicking slightly below the zone (caption 'chahe toh thoda sa market ek aisi candle') before a green candle pushes back up.
+- **Stop loss:** Not stated in the frames.
+- **Target:** Not stated; drawing shows a green power candle moving up away from the zone.
+- **Filters:** Mirror for sells at a resistance AOI ('Sell High').
+- **Testable:** True — zone = support level (e.g. prior swing low / PDL); prior trend down (e.g. lower highs over n bars); trigger = candle with low < zone_bottom (sweep) or low within zone, close > zone_bottom, lower_wick >= 2*body (rejection); enter long at close. Stop/target free parameters.
+- **Claimed:** None
+- **Source:** [Day 90: Breakout Trader Vs Reversal Trader](https://www.youtube.com/watch?v=9MontuYKzR4&t=53s) [00:53]
+
+### Third-touch bounce at area of interest with fixed R-multiple target
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** area of interest, support zone, multiple touches, risk-reward ratio
+- **Setup:** Price drops sharply into a drawn area of interest (green zone), bounces (1st bump), returns and bounces again (2nd bump).
+- **Entry:** On the 3rd touch of the zone a good candle forms (boxed candle in the sketch); entry appears to be at that candle.
+- **Stop loss:** Below the area of interest (marked 'SL' under the zone); example distance 10 rupees.
+- **Target:** Hold the winner to 2x the stop (20 rupees = 1:2) or 3x (30 rupees = 1:3).
+- **Filters:** None visible.
+- **Testable:** True — zone = rolling support (e.g. cluster of swing lows within tol); count touches; on 3rd touch, if bullish candle closes above zone -> long at close; SL = zone_low - buffer; TP = entry + 2*(entry-SL) or 3*(entry-SL). Zone definition is an assumption (only a sketch shown).
+- **Claimed:** None
+- **Source:** [Day 81: Risk Reward Ratio Explained](https://www.youtube.com/watch?v=ACDCE1omCGQ) [00:35]-[00:54]
+
+### Area of interest + reaction candle
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** area of interest, triple top / triple bottom, order block, previous day high/low, current day high/low, power candle, pin bar, LPR / HPR candle, boring candle / doji
+- **Setup:** Price reaches an area of interest: a triple top/bottom level, an order block, or a session high/low (current day high/low or previous day high/low).
+- **Entry:** Wait for a reaction candle at the AOI: a power candle (large body, e.g. strong green body) or a pin bar with a long lower wick (LPR) / upper wick (HPR). Do not act on boring candles (doji, small plus-shaped candles).
+- **Stop loss:** Not stated in the frames.
+- **Target:** Not stated in the frames.
+- **Filters:** Ignore doji / boring candles at the level. Speaker labels his trading as discretionary.
+- **Testable:** True — AOI = PDH/PDL (prior day high/low) or running CDH/CDL; touch = low <= level+tol (support) or high >= level-tol (resistance). Reaction at support: power candle = close>open and body/range >= x and range >= k*ATR; LPR pin bar = lower_wick >= 2*body and close in upper third. Mirror for resistance (HPR). Reject if body/range < 0.1 (doji). Stop/target are free parameters (not given). Triple tops and order blocks need extra swing/OB detection logic.
+- **Claimed:** None
+- **Source:** [Day 91: Area Of Interest And Reaction Candle Explained](https://www.youtube.com/watch?v=fBbwDhtER9c&t=17s) [00:17]
 
 ## Trap (4)
 ### Trap/sweep then 15m high break long (gold)
@@ -864,43 +937,6 @@ Extracted from 155 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — weekly: low <= EMA200 and low <= lower BB(20,2) and 3-candle morning star pattern -> long at close.
 - **Claimed:** Speaker says followers profited in NIFTY options the following week.
 - **Source:** [Should You Invest in the Stock Market Right Now? || ₹1 Cr Free Brokerage](https://www.youtube.com/watch?v=kbYrqnsQK2E&t=181s) [03:01]
-
-## Area Of Interest (3)
-### Breakout and retest of AOI with power candle
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** area of interest, consolidation below resistance, breakout, retest, power candle, buy higher sell lower
-- **Setup:** Price has tested a resistance AOI (hatched zone) before, pulls back, then returns and consolidates just below the zone (caption 'ya ek thoda sa consolidation').
-- **Entry:** Need a break of the zone by a power candle (captions 'need a break of', 'Which candle?', 'Power wala chahiye bhai'); entry drawn after the break, near a retest mark just above the zone (caption 'toh yahan pe tumhari entry').
-- **Stop loss:** Not stated in the frames.
-- **Target:** Not stated; drawing shows price rallying well above the zone.
-- **Filters:** Breakout candle must be a power (large-body) candle. Mirror for sells ('Sell Lower').
-- **Testable:** True — zone_top = prior swing high (or PDH); require >=1 earlier touch and a consolidation of n bars with high < zone_top and range small; trigger = bullish candle with close > zone_top and body/range >= x and range >= k*ATR; entry on retest: low <= zone_top + tol and close > zone_top within m bars, or at close of power candle. Stop/target free parameters.
-- **Claimed:** None
-- **Source:** [Day 90: Breakout Trader Vs Reversal Trader](https://www.youtube.com/watch?v=9MontuYKzR4&t=9s) [00:09]
-
-### Reversal at AOI after liquidity sweep / rejection candle
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** area of interest, liquidity sweep, trap, rejection candle, buy low sell high
-- **Setup:** Price falls in a zigzag down into a support AOI (hatched zone).
-- **Entry:** Wait for a good rejection candle at the AOI (captions 'AOI ke ... rejection candle', 'rejection candle milti badhiya wali'); the drawing also shows price wicking slightly below the zone (caption 'chahe toh thoda sa market ek aisi candle') before a green candle pushes back up.
-- **Stop loss:** Not stated in the frames.
-- **Target:** Not stated; drawing shows a green power candle moving up away from the zone.
-- **Filters:** Mirror for sells at a resistance AOI ('Sell High').
-- **Testable:** True — zone = support level (e.g. prior swing low / PDL); prior trend down (e.g. lower highs over n bars); trigger = candle with low < zone_bottom (sweep) or low within zone, close > zone_bottom, lower_wick >= 2*body (rejection); enter long at close. Stop/target free parameters.
-- **Claimed:** None
-- **Source:** [Day 90: Breakout Trader Vs Reversal Trader](https://www.youtube.com/watch?v=9MontuYKzR4&t=53s) [00:53]
-
-### Area of interest + reaction candle
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** area of interest, triple top / triple bottom, order block, previous day high/low, current day high/low, power candle, pin bar, LPR / HPR candle, boring candle / doji
-- **Setup:** Price reaches an area of interest: a triple top/bottom level, an order block, or a session high/low (current day high/low or previous day high/low).
-- **Entry:** Wait for a reaction candle at the AOI: a power candle (large body, e.g. strong green body) or a pin bar with a long lower wick (LPR) / upper wick (HPR). Do not act on boring candles (doji, small plus-shaped candles).
-- **Stop loss:** Not stated in the frames.
-- **Target:** Not stated in the frames.
-- **Filters:** Ignore doji / boring candles at the level. Speaker labels his trading as discretionary.
-- **Testable:** True — AOI = PDH/PDL (prior day high/low) or running CDH/CDL; touch = low <= level+tol (support) or high >= level-tol (resistance). Reaction at support: power candle = close>open and body/range >= x and range >= k*ATR; LPR pin bar = lower_wick >= 2*body and close in upper third. Mirror for resistance (HPR). Reject if body/range < 0.1 (doji). Stop/target are free parameters (not given). Triple tops and order blocks need extra swing/OB detection logic.
-- **Claimed:** None
-- **Source:** [Day 91: Area Of Interest And Reaction Candle Explained](https://www.youtube.com/watch?v=fBbwDhtER9c&t=17s) [00:17]
 
 ## Support (3)
 ### Bitcoin bias rule: avoid longs unless breakout-consolidation-green candle
@@ -2645,6 +2681,19 @@ Extracted from 155 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — uptrend: close > EMA_fast > EMA_slow and last K bars strongly bullish; wait for first red candle (close < open) whose low is near EMA_fast; buy next bar open; stop = entry*(1-0.0008) or below pullback low; target = entry*(1+0.0029) (~3.7R); optional: move stop to entry-0.03% after price gains X. MA periods unknown - parameterise.
 - **Claimed:** Open P&L on screen rose from 13.9 to 102.9 then 161.4 (RR-tool units) on qty ~4.6-12.8; no final booked P&L shown.
 - **Source:** [Avoid entering in FOMO #bitcoin #cryptocurrency #trading #scalping](https://www.youtube.com/watch?v=hizNnGf_Ggw) [00:31]-[00:58]
+
+## Trend Reversal (1)
+### Next-day reversal long after a full-day downtrend (as shown)
+- **Style / TF:** scalping · unknown (intraday, likely 1m-3m)
+- **Indicators / concepts:** two moving averages (type/length not labelled), trend reversal, risk-reward position tool
+- **Setup:** Previous session in a persistent downtrend with price below both moving averages; next session price turns up sharply from the lows and crosses above both moving averages.
+- **Entry:** Long during the reversal leg on the next morning (boxes drawn at about 09:33 and about 09:42-09:46). Exact trigger not visible.
+- **Stop loss:** Tight stop just below entry: shown as 0.11% (50.15 points) on trade 1 and 0.08% (37.55 points) on trade 2.
+- **Target:** Fixed RR target: 0.29% (137.70 points, RR 2.75) on trade 1 and 0.25% (119.85 points, RR 3.19) on trade 2.
+- **Filters:** Morning session after the open; the move faded later and dropped sharply around 10:45-11:00, after the targets.
+- **Testable:** True — Approximation only: if prior day close < prior day open and close below MA_fast and MA_slow for most of the day; on next day, go long when close crosses above both MAs before 10:00; stop = entry*(1-0.001); target = entry + 2.75*(entry-stop); exit at target, stop or 15:15. MA type/length and exact trigger must be guessed.
+- **Claimed:** P&L table shows four lines totalling about ₹1,88,706 (rows: 81,375.75; 78,515.25; 40,644.75; -11,829.75); not linked to specific chart trades.
+- **Source:** [Reversal trade 🔥🔥#banknifty #nifty #sharemarket #stockmarket #scalping](https://www.youtube.com/watch?v=iqgN0p7Ah1g) [00:35]-[00:56]
 
 ## Range / Consolidation (1)
 ### Descending trendline + flat support breakdown -> buy ATM put
