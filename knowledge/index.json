@@ -190,6 +190,35 @@
   "usefulness": 2
  },
  {
+  "name": "Negative/low RRR gold short after New York session marker candle",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "LuxAlgo Sessions (New York 13:00-22:00, London 07:00-16:00, Tokyo, Sydney)",
+   "Negative RRR (custom indicator, name partly visible)"
+  ],
+  "concepts": [
+   "session open",
+   "marker candle range",
+   "pullback entry",
+   "low risk/reward high win-rate"
+  ],
+  "setup": "XAUUSD 5m, inside the shaded New York session; a 2-candle block (green then red) is highlighted in pink near the session start with a horizontal line drawn from its low.",
+  "entry": "After price breaks below the highlighted candle's low line, short on a small pullback candle (examples 21 Oct 19:35 and 22 Oct 19:35 chart time). Exact trigger not stated on screen.",
+  "stop_loss": "Above the pullback / under the highlighted block; stop box labelled e.g. 'Stop 18.555 (0.445%), Amount 750' and 'Stop 14.518 (0.358%), Amount 750'.",
+  "target": "Target near 1:1: example 1 target 22.816 (RR 1.23), example 2 target 15.013 (RR 1.03, later shown as 16.552, RR 1.14). Example 1 box is then stretched to target 55.930 (RR 3.01).",
+  "filters": "New York session only (session shading); fixed risk amount 750 per trade shown.",
+  "testable": false,
+  "code_hint": "Partially codable: in NY session on 5m, mark highlighted candle pair low; short on first pullback after a close below that low; SL above pullback high; TP = 1.0-1.2R. The rule for which candles get highlighted and the exact entry trigger are not shown without audio.",
+  "claimed_performance": "Monthly table: Apr 17 TP/4 SL/0 BE 80.95%; May 12/10/0 54.54%; Jun 14/6/1 70%; Jul 13/8/2 62%; Aug 16/2/3 88.88%; Sep 12/6/3 66.66%; Oct 15/7/0 68.18%; Nov 6/4/1 60%.",
+  "timestamp": "[00:01-00:42]",
+  "source": "boomingbulls__2nI5FthxHA4",
+  "source_title": "A Brand New Trading Strategy is LIVE🔥",
+  "usefulness": 2
+ },
+ {
   "name": "Bearish SMT divergence between correlated pairs (with confirmations)",
   "style": "intraday",
   "timeframes": [
@@ -848,6 +877,35 @@
   "timestamp": "[06:08]-[07:10], [12:15]",
   "source": "boomingbulls__6npzNWbL9CY",
   "source_title": "Best Trading Setups This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Daily long from major multi-year support zone with partial booking at T1",
+  "style": "swing",
+  "timeframes": [
+   "1d"
+  ],
+  "indicators": [
+   "moving average line on daily chart (unlabelled)"
+  ],
+  "concepts": [
+   "support zone",
+   "range bottom",
+   "risk-reward box",
+   "partial profit booking",
+   "risk-free trade (stop to entry)"
+  ],
+  "setup": "Stock falls sharply from its highs back into a horizontal support zone that marked the bottom of a multi-year range (drawn as a purple band on the daily chart).",
+  "entry": "Long after price touches the zone and a green candle bounces from it; entry just above the zone (Telegram: 'Taking support from very important area, bullish momentum might come').",
+  "stop_loss": "Below the support zone (box label 'Stop: 128.50', apparently a distance, not a price).",
+  "target": "Box label 'Target: 388.55', apparently a distance; about 3:1 reward to risk by the labels. T1 hit at 6%+; book partial profits there and make the trade risk-free; final target hit at 11%+.",
+  "filters": "Daily timeframe; support must be a 'very important' long-term area.",
+  "testable": false,
+  "code_hint": "Zone is hand-drawn. Approximation: on daily bars, define support as the low band of the last N years; go long when low enters the band and the bar closes green above it; stop below band; T1 = +6%, move stop to entry, final target about 3R or +11%.",
+  "claimed_performance": "Telegram: T1 6%+ move, final target 11%+ move captured; broker row shows TCS DEC FUT P&L +6,98,214.99.",
+  "timestamp": "[00:14-01:24]",
+  "source": "boomingbulls__6qyYz9j27vM",
+  "source_title": "Swing #trading",
   "usefulness": 3
  },
  {
@@ -1921,6 +1979,34 @@
   "usefulness": 4
  },
  {
+  "name": "NY-session liquidity sweep + 5m IFVG short (Telegram post shown in promo)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "London high",
+   "liquidity sweep",
+   "NY session",
+   "inverse fair value gap (IFVG)",
+   "bearish fair value gap",
+   "previous candle low break"
+  ],
+  "setup": "Price trading above London session highs; multiple liquidity sweeps during the NY session; 5m IFVG confirmation.",
+  "entry": "Price retraces into a bearish FVG which triggers bearish momentum; entry on a new low of the previous candle.",
+  "stop_loss": "Not shown.",
+  "target": "Not stated; post says 'Target smashed in a single candle'.",
+  "filters": "London highs and NY session timing.",
+  "testable": false,
+  "code_hint": "Components are OHLCV-codable (London high = max high of London session; sweep = high above it then close back below; IFVG/FVG = 3-candle gap logic on 5m; entry = break below previous candle low) but stop and target are not given, so a full backtest needs assumptions.",
+  "claimed_performance": "Telegram post claims target hit in a single candle.",
+  "timestamp": "[01:11]",
+  "source": "boomingbulls__IlBzur9R624",
+  "source_title": "AI models and Strategies beat S&P 500! #trading",
+  "usefulness": 1
+ },
+ {
   "name": "Pre-US-open 2-hour window behaviour (crypto)",
   "style": "scalping",
   "timeframes": [
@@ -2535,6 +2621,35 @@
   "usefulness": 3
  },
  {
+  "name": "Gold sell-bias short from supply zone / descending trendline",
+  "style": "intraday",
+  "timeframes": [
+   "30m",
+   "15m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "directional bias",
+   "supply zone",
+   "descending trendline",
+   "fixed risk/reward",
+   "news calendar check"
+  ],
+  "setup": "Sell bias for the day (label 'BIAS- sell'); a red supply zone above price, and for the final trade a descending blue trendline drawn from higher highs above price.",
+  "entry": "Short as price rallies into the red supply zone / beneath the descending trendline after an up-leg; exact trigger candle not visible.",
+  "stop_loss": "Above the supply zone / recent high; final trade stop 5.08 points (about 0.102%).",
+  "target": "Fixed target below; final trade target 12.01 points (about 0.241%), risk/reward 2.36.",
+  "filters": "Economic calendar checked (FOMC minutes, US GDP, Core PCE, PMIs that week); daily/higher-timeframe candles reviewed; relation to entries not stated on screen.",
+  "testable": false,
+  "code_hint": "Partially codable: bias = short only; supply zone = base of prior sharp drop; enter short when price returns into zone below a descending trendline; SL = zone high, TP = 2.36R. Bias selection and zone drawing are discretionary and not explained on screen.",
+  "claimed_performance": "Three stop losses then one winner; title says the day was 'turned around in a single candle'. Final position shows closed P&L 12.01 points.",
+  "timestamp": "[00:00-01:01]",
+  "source": "boomingbulls__m9YZ3kVACUE",
+  "source_title": "Turned the day around in a single candle🎯🚀#Gold #trading",
+  "usefulness": 2
+ },
+ {
   "name": "Turning-point zone rejection (4th touch with HPR/LPR)",
   "style": "intraday",
   "timeframes": [
@@ -2829,13 +2944,13 @@
    "value area low",
    "risk-reward ratio"
   ],
-  "setup": "After a sharp decline, price trades back around the value area low (VAL) of a fixed-range volume profile; chart line labelled 'VAL-FRVP'.",
-  "entry": "Long position tool placed on the VAL-FRVP line (entry trigger candle not shown).",
+  "setup": "After a sharp decline, price trades back up to the value area low (VAL) of a fixed-range volume profile; chart line labelled 'VAL-FRVP'.",
+  "entry": "Long position tool placed on the VAL-FRVP line (entry trigger candle not shown or spoken).",
   "stop_loss": "Below entry (red box); exact level not readable, implied by RR 2.03 to be about half the target distance.",
-  "target": "Target 15.0 points (0.367%) above entry; risk/reward ratio 2.03.",
-  "filters": "None shown.",
+  "target": "Target 15.0 points (0.367%) above entry; risk/reward ratio 2.03. Speaker: take the trade only if the risk-reward makes sense.",
+  "filters": "None stated.",
   "testable": true,
-  "code_hint": "Approximate: choose a range (e.g. prior session), build volume-by-price from OHLCV bars, compute 70% value area -> VAL. Go long when close crosses back above VAL after touching it; SL = entry - (target/2), TP = entry + 0.367% (RR ~2). Range selection is discretionary in the video.",
+  "code_hint": "Approximate: choose a range (e.g. prior session), build volume-by-price from OHLCV bars, compute 70% value area -> VAL. Go long when close reclaims VAL after trading below it; SL = entry - (target/2), TP = entry + 0.367% (RR ~2). Range selection is discretionary in the video.",
   "claimed_performance": null,
   "timestamp": "[00:00]",
   "source": "boomingbulls__MrBvTodXB18",
@@ -2898,6 +3013,36 @@
   "source": "boomingbulls__Mu5LM_akbrI",
   "source_title": "Breakout vs Fakeout: How to Identify a Real Breakout and Avoid Traps!",
   "usefulness": 4
+ },
+ {
+  "name": "Long from demand-zone wick, hold for breakout above range top",
+  "style": "intraday",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "moving average (single blue line, period not visible)"
+  ],
+  "concepts": [
+   "demand zone",
+   "range / consolidation",
+   "resistance box",
+   "liquidity wick",
+   "breakout",
+   "patience"
+  ],
+  "setup": "Price consolidates under a red horizontal resistance box; a green demand zone is marked below the range. Price spikes down and wicks into the green zone.",
+  "entry": "Long after the wick into the green demand zone, entry inside the range below the red box (position tools shown at about 4,982-4,987).",
+  "stop_loss": "Below the wick low / at or under the demand zone; position tools show stops of about 0.159%-0.191% (7.9-9.5 points).",
+  "target": "Above the red range-top box; position tools show targets about 0.320%-0.356% (15.9-17.8 points), risk/reward about 1.6-2.0 shown.",
+  "filters": "None visible.",
+  "testable": false,
+  "code_hint": "Partially codable: define range high/low over N bars; demand zone = prior support below range; enter long when a bar wicks below range low into zone and closes back inside; SL below wick low; TP = entry + 2R (above range high). Zone drawing rules not stated on screen.",
+  "claimed_performance": null,
+  "timestamp": "[00:19-01:25]",
+  "source": "boomingbulls__NE9chLefcSg",
+  "source_title": "Patience in trading isn’t optional in Trading!📈 #trading",
+  "usefulness": 2
  },
  {
   "name": "COT speculator positioning as directional bias",
@@ -3119,6 +3264,34 @@
   "source": "boomingbulls__PtloOrPMD-Y",
   "source_title": "What is an Order Block? #forex #trading",
   "usefulness": 3
+ },
+ {
+  "name": "Gold demand-zone + rising trendline confluence long",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "rising trendline / channel",
+   "demand zone",
+   "pullback to zone",
+   "confluence",
+   "multiple take-profit levels"
+  ],
+  "setup": "Uptrend with a rising trendline drawn through higher lows; an impulsive bullish move leaves a demand zone (green box) at its base; price later pulls back into the zone where it meets the trendline.",
+  "entry": "Long inside / at the top of the demand zone where it overlaps the rising trendline (shown on 1m chart); exact trigger candle not visible without audio.",
+  "stop_loss": "Just below the demand zone; position tool shows stop of about 0.144% (6.544 points).",
+  "target": "Position tool target about 0.601% (27.320 points), risk/reward 4.17; TP1, TP2, TP3 horizontal levels drawn above, TP2 roughly at the prior swing high, TP3 higher.",
+  "filters": "None visible; trade taken in the afternoon session (chart times about 16:30-16:52 on 31 Mar 2026).",
+  "testable": false,
+  "code_hint": "Partially codable: detect rising trendline from swing lows and a demand zone = base of an impulsive bullish candle run; enter long when price returns into zone near trendline, SL below zone, TP at ~4R / prior swing high. Zone and trendline drawing rules are discretionary and not stated on screen.",
+  "claimed_performance": "Positions panel shows profit 67,840 (title '$67,000 booked live on YouTube from Bali'); three earlier buys lost 3,580, 5,150 and 7,880 before three buys won 22,200, 38,100 and 24,150.",
+  "timestamp": "[00:00-00:55]",
+  "source": "boomingbulls__Q3yz3jpf3a8",
+  "source_title": "$67,000 profit in GOLD 💰✨  Patience + strategy = results #trading",
+  "usefulness": 2
  },
  {
   "name": "Pullback to value-area low (VAL) of prior consolidation",
@@ -4267,6 +4440,32 @@
   "timestamp": "[00:02]-[01:02]",
   "source": "boomingbulls__YlA505Rgr58",
   "source_title": "What is a Hammer or Reversal Candle?",
+  "usefulness": 2
+ },
+ {
+  "name": "NY-session liquidity sweep + bearish FVG retrace short (from Telegram promo screenshot)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "inverse fair value gap (IFVG)",
+   "fair value gap",
+   "negative RRR strategy"
+  ],
+  "setup": "Multiple liquidity sweeps during the New York session; 5-minute IFVG confirmation; price retraces into a bearish FVG, which the post says triggers bearish momentum.",
+  "entry": "Enter short on new lows of the previous candle.",
+  "stop_loss": "Not visible.",
+  "target": "Not visible; post says 'Target smashed in a single candle'. It mentions a 'Negative RRR Strategy' but the text is cut off.",
+  "filters": "New York session only.",
+  "testable": true,
+  "code_hint": "On 5m bars in NY session: detect sweeps (high > prior swing high then close back below); detect bearish FVG (low[i-2] > high[i]); after an IFVG confirmation, when price retraces into the bearish FVG, sell stop at low of previous bar. Stop/target must be assumed.",
+  "claimed_performance": "'Target Smashed in a single candle!!' (single example, promotional).",
+  "timestamp": "[00:43]",
+  "source": "boomingbulls__Z4ohlP8M-8s",
+  "source_title": "Natural gas prices jumped ~60% in 48 hours amid record cold and soaring demand! #naturalgas",
   "usefulness": 2
  },
  {
@@ -6629,6 +6828,37 @@
   "timestamp": "[00:18]-[00:58]",
   "source": "thetraderoomsss__d1ZyL70nOuM",
   "source_title": "Scalping in Bitcoin 🔥🔥",
+  "usefulness": 2
+ },
+ {
+  "name": "NIFTY option scalp in uptrend with tight cover-order stop",
+  "style": "scalping",
+  "timeframes": [
+   "15m",
+   "5m",
+   "1m"
+  ],
+  "indicators": [
+   "two moving averages (type/length not labelled)"
+  ],
+  "concepts": [
+   "trend following",
+   "demand zone",
+   "pullback to moving average",
+   "small stop loss",
+   "cover order"
+  ],
+  "setup": "NIFTY futures in a clear uptrend on 15m, price above two rising moving averages, pink demand zones marked below price at earlier consolidation bases.",
+  "entry": "On the 1m option (ATM/near-ATM call) chart, buy as price holds above the moving averages after a small pullback/consolidation near 14:38; market buy around 97.85, second buy around 96.15.",
+  "stop_loss": "Cover-order stop about 3.6 points below entry (94.25 vs 97.85), placed under the recent 1m swing low / moving averages; later modified upward.",
+  "target": "No fixed target visible; position tool target box drawn above; exits at about 103.4 and 104.4 (roughly +6 to +7 points vs ~3.6 points risk).",
+  "filters": "Afternoon session (about 14:30-14:45 IST); trade in direction of higher-timeframe (15m) trend.",
+  "testable": false,
+  "code_hint": "Partially codable: if 15m close > MA_fast > MA_slow and rising, on 1m buy when price pulls back to the MAs and closes back up; SL = entry - ~3.5% of premium or below 1m swing low; trail stop. MA types/lengths, zone drawing rules and exit rule are not visible without audio.",
+  "claimed_performance": "Closed position shows a green (profitable) P&L; exact figure not legible.",
+  "timestamp": "[00:19-07:56]",
+  "source": "thetraderoomsss__DsZ0mYyQXec",
+  "source_title": "Master Scalping || How to work on small Stop loss || ~ Mayank Raj",
   "usefulness": 2
  },
  {
