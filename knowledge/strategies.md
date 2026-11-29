@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 434 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 450 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (24)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
@@ -291,7 +291,7 @@ Extracted from 434 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Nifty Secret Revealed](https://www.youtube.com/watch?v=qx16jIz1qjo) [00:13]-[01:16]
 
-## Liquidity (22)
+## Liquidity (23)
 ### Prior swing-high liquidity break (gold 1m)
 - **Style / TF:** scalping · 1m
 - **Indicators / concepts:** liquidity, prior swing high, breakout, pullback / higher low
@@ -375,6 +375,18 @@ Extracted from 434 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — 1m bars: swing_high = prior pivot high; if close > swing_high, wait for pullback forming a higher low; long at that pullback low level, stop = pullback_low - small buffer, target = new high or fixed RR. Parameters (buffer, RR) not stated.
 - **Claimed:** Position-tool readouts on screen show closed P&L positive with RR 1, 2.23, 4.78, 4.82, 4.85 on this single example; not a stated win rate.
 - **Source:** [Master Liquidity In Easy Way](https://www.youtube.com/watch?v=tusVNoLjnoM) [00:08]-[01:00]
+
+### Buy at 'destiny' liquidity level, exit at prior breakdown level (visual only)
+- **Style / TF:** intraday · unknown intraday
+- **Indicators / concepts:** liquidity, price action, horizontal levels, base after sell-off, break of middle level
+- **Setup:** Strong down-move into a horizontal level marked 'destiny' below the current price; a middle horizontal level and an upper horizontal level (where the sell-off accelerated) are marked.
+- **Entry:** Long at the low of the base where price touches the 'destiny' line ('great entry').
+- **Stop loss:** Not shown; a small red risk area sits just below the entry in the position box.
+- **Target:** Upper horizontal line labelled 'best exit' (the level from which the sell-off accelerated); middle line break circled on the way up.
+- **Filters:** None visible.
+- **Testable:** False — How the 'destiny' level is chosen is not visible; could approximate with a prior swing low / liquidity pool, long on touch, target the origin of the last impulsive down-leg, but this is guesswork without audio.
+- **Claimed:** None
+- **Source:** [Price action and liquidity🔥 #trading #live #crypto #liquidity](https://www.youtube.com/watch?v=Z2y7HfK6Nb4&t=0s) [00:00]
 
 ### Swing-low sweep long to prior swing high
 - **Style / TF:** scalping · 1m
@@ -1532,6 +1544,55 @@ Extracted from 434 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Simple Way To Mark Liquidity Levels](https://www.youtube.com/watch?v=nogTzeMdveg&t=27s) [00:27]
 
+## Downtrend (4)
+### Futures support-trendline break -> short call below 1m support zone
+- **Style / TF:** scalping · 5m (futures), 5m and 1m (call option)
+- **Indicators / concepts:** two moving-average lines (type/length not visible), downtrend, trendline break, support zone break, option selling, trailing stop
+- **Setup:** BANKNIFTY futures 5m: lower highs below falling MA lines, sideways base sitting on a rising trendline. Price closes below the trendline (00:00-00:27).
+- **Entry:** Sell the 46400 CE (900 qty) at about 544.45 after the futures trendline break, with call price below its MA lines (00:06). The 1m call chart shows the position held as price breaks below a pink support zone at about 540 and a falling trendline (00:30-00:43).
+- **Stop loss:** Buy StopLimit about 8 points above entry (about 552.9). Position tool shows 'Stop: 8.00 (1.10%)' on 1m (00:31) and 'Stop 8.65 (1.58%)' on 5m (00:07). Later the stop is moved down to about 538.15, below entry (00:45).
+- **Target:** Buy Limit at about 496.6. 'Target: 50.35 (9.21%)', R:R about 8.39.
+- **Filters:** Morning session ('LIVE MORNING SCALPING'). Trade taken with the futures downtrend.
+- **Testable:** False — Futures part is codable: 5m close below a rising trendline drawn from swing lows while close < falling MAs -> bearish signal. The option leg (short ATM call, stop about 8 points, target about 50 points) needs option premium data, and the MA settings are unknown.
+- **Claimed:** Single trade: open P&L about +45,413 at 00:46. Order list shows fills at 546.95, 550.25, 541.96, 505.50, 496.60.
+- **Source:** [Banknifty quick scalping 🔥🔥 #trading #banknifty #intradaytrading #nifty](https://www.youtube.com/watch?v=6szBtz2DHho&t=0s) [00:00]
+
+### Put buy in 5m futures downtrend below moving averages (visual only)
+- **Style / TF:** scalping · 5m, 1m
+- **Indicators / concepts:** two moving averages (type/period not shown), downtrend, lower highs, price below moving averages, option buying, risk-reward box
+- **Setup:** NIFTY futures 5m making lower highs below both moving averages.
+- **Entry:** Long near-ATM put (22100 PE) while the futures trend down; exact trigger not visible.
+- **Stop loss:** Red risk area in the drawn position box below entry (~107-108 on the option); exact value not readable.
+- **Target:** Green reward area to ~126 drawn; actual exit average 122.46.
+- **Filters:** None visible.
+- **Testable:** False — Trigger not visible; a proxy would be short futures when the 5m close is below both MAs after a lower high, but this is not shown as a rule.
+- **Claimed:** ₹43,080 on the put (3,600 qty, 110.49 to 122.46); screen total ₹74,027.50 with a second position.
+- **Source:** [Nifty and banknifty option scalping 🔥 #trading #banknifty #nifty #intradaytrading](https://www.youtube.com/watch?v=KoGl3nzPIGg) [00:24]-[00:52]
+
+### Bearish consolidation below MAs -> buy ATM put with ~1:4.8 RR
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** two moving averages (type/period not shown), trendline on option chart, downtrend, consolidation after large bearish candle, supply zone near moving averages, risk/reward box
+- **Setup:** BankNifty spot in a downtrend with price below both moving averages; a large bearish candle followed by a tight sideways range; range top marked as a pink zone near the moving averages and range bottom at the big candle's low.
+- **Entry:** Buy ATM put (49800 PE) while spot is still inside the consolidation; the option chart shows a rising trendline under its lows and entry near 99.15. Exact trigger not visible/stated.
+- **Stop loss:** Option premium stop about 6.5 points (6.56%) below entry (~92.65), just below the option's rising trendline.
+- **Target:** Option premium target about 31.35 points (31.62%) above entry (~130.50), RR shown as 4.82-4.83; position was partly booked as premium rose to ~112-123.
+- **Filters:** Trade only with spot below both moving averages (visible), intraday expiry-week option (14 Aug expiry).
+- **Testable:** False — Entry trigger and zone definitions are not stated (audio missing). Approximation on spot OHLCV: downtrend (close < EMA fast < EMA slow), large bearish candle (range > 2x ATR), then N-bar inside range; short on break of range low, stop = 6.5% option premium equivalent, target 4.8R. Option premium data needed for exact replication.
+- **Claimed:** On-screen P&L: +48,023 then +81,323; open P&L peaked at +1,53,773 on 9,000 qty; a positions table shows +61,073.25 on 9,000 qty (buy 99.17, sell 113.10). Same table also shows a separate 18,000-qty row with -1,58,220.75.
+- **Source:** [5star trade #banknifty #nifty #sharemarket #scalping](https://www.youtube.com/watch?v=SQl2NkFVCW4) [00:22]-[00:58]
+
+### Put buy at resistance zone under EMAs in downtrend
+- **Style / TF:** scalping · 
+- **Indicators / concepts:** EMA (two, lengths not labelled), downtrend, resistance zone, support zone, range
+- **Setup:** Spot in a downtrend with EMAs above price, ranging between a pink resistance zone (~12638) and support (~12625); price rejected at the resistance zone.
+- **Entry:** Put bought ~101-104 while spot is at the upper zone and the put premium is above its EMAs; scaled from 7,650 to 20,000 qty.
+- **Stop loss:** Not shown.
+- **Target:** Not shown; exit after a large green put candle (~118-121).
+- **Filters:** '09:59' overlay may indicate the time of the trade (not confirmed).
+- **Testable:** False — Zones hand-drawn; no trigger, stop or target stated.
+- **Claimed:** Trade +2,28,970; day total ₹3,07,826.50 (one row -96,172.50).
+- **Source:** [Low risk high reward 🤑🤑](https://www.youtube.com/watch?v=TSJKiefX1p0) [00:01]-[00:36]
+
 ## Retest (3)
 ### Order-block retest short in stock index (Dow Jones)
 - **Style / TF:** intraday · 5m
@@ -1864,43 +1925,6 @@ Extracted from 434 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — 1m index: trend filter close > EMA_fast > EMA_slow and N-bar higher highs; consolidation = last k bars range < x * ATR within y% of day high; enter long on close above consolidation's descending line (or above fast MA after touching it). Scale out 50% at +R; stop below rising trendline (assumed).
 - **Claimed:** Day P&L -1,13,692.25 before the trade; trade open P&L about +1,69,684 at the partial exit (title says big loss recovered).
 - **Source:** [Quick scalping 🔥🔥 #trading #stockmarket](https://www.youtube.com/watch?v=FZr1gMNyv9M) [00:01]-[00:58]
-
-## Downtrend (3)
-### Futures support-trendline break -> short call below 1m support zone
-- **Style / TF:** scalping · 5m (futures), 5m and 1m (call option)
-- **Indicators / concepts:** two moving-average lines (type/length not visible), downtrend, trendline break, support zone break, option selling, trailing stop
-- **Setup:** BANKNIFTY futures 5m: lower highs below falling MA lines, sideways base sitting on a rising trendline. Price closes below the trendline (00:00-00:27).
-- **Entry:** Sell the 46400 CE (900 qty) at about 544.45 after the futures trendline break, with call price below its MA lines (00:06). The 1m call chart shows the position held as price breaks below a pink support zone at about 540 and a falling trendline (00:30-00:43).
-- **Stop loss:** Buy StopLimit about 8 points above entry (about 552.9). Position tool shows 'Stop: 8.00 (1.10%)' on 1m (00:31) and 'Stop 8.65 (1.58%)' on 5m (00:07). Later the stop is moved down to about 538.15, below entry (00:45).
-- **Target:** Buy Limit at about 496.6. 'Target: 50.35 (9.21%)', R:R about 8.39.
-- **Filters:** Morning session ('LIVE MORNING SCALPING'). Trade taken with the futures downtrend.
-- **Testable:** False — Futures part is codable: 5m close below a rising trendline drawn from swing lows while close < falling MAs -> bearish signal. The option leg (short ATM call, stop about 8 points, target about 50 points) needs option premium data, and the MA settings are unknown.
-- **Claimed:** Single trade: open P&L about +45,413 at 00:46. Order list shows fills at 546.95, 550.25, 541.96, 505.50, 496.60.
-- **Source:** [Banknifty quick scalping 🔥🔥 #trading #banknifty #intradaytrading #nifty](https://www.youtube.com/watch?v=6szBtz2DHho&t=0s) [00:00]
-
-### Bearish consolidation below MAs -> buy ATM put with ~1:4.8 RR
-- **Style / TF:** scalping · 1m
-- **Indicators / concepts:** two moving averages (type/period not shown), trendline on option chart, downtrend, consolidation after large bearish candle, supply zone near moving averages, risk/reward box
-- **Setup:** BankNifty spot in a downtrend with price below both moving averages; a large bearish candle followed by a tight sideways range; range top marked as a pink zone near the moving averages and range bottom at the big candle's low.
-- **Entry:** Buy ATM put (49800 PE) while spot is still inside the consolidation; the option chart shows a rising trendline under its lows and entry near 99.15. Exact trigger not visible/stated.
-- **Stop loss:** Option premium stop about 6.5 points (6.56%) below entry (~92.65), just below the option's rising trendline.
-- **Target:** Option premium target about 31.35 points (31.62%) above entry (~130.50), RR shown as 4.82-4.83; position was partly booked as premium rose to ~112-123.
-- **Filters:** Trade only with spot below both moving averages (visible), intraday expiry-week option (14 Aug expiry).
-- **Testable:** False — Entry trigger and zone definitions are not stated (audio missing). Approximation on spot OHLCV: downtrend (close < EMA fast < EMA slow), large bearish candle (range > 2x ATR), then N-bar inside range; short on break of range low, stop = 6.5% option premium equivalent, target 4.8R. Option premium data needed for exact replication.
-- **Claimed:** On-screen P&L: +48,023 then +81,323; open P&L peaked at +1,53,773 on 9,000 qty; a positions table shows +61,073.25 on 9,000 qty (buy 99.17, sell 113.10). Same table also shows a separate 18,000-qty row with -1,58,220.75.
-- **Source:** [5star trade #banknifty #nifty #sharemarket #scalping](https://www.youtube.com/watch?v=SQl2NkFVCW4) [00:22]-[00:58]
-
-### Put buy at resistance zone under EMAs in downtrend
-- **Style / TF:** scalping · 
-- **Indicators / concepts:** EMA (two, lengths not labelled), downtrend, resistance zone, support zone, range
-- **Setup:** Spot in a downtrend with EMAs above price, ranging between a pink resistance zone (~12638) and support (~12625); price rejected at the resistance zone.
-- **Entry:** Put bought ~101-104 while spot is at the upper zone and the put premium is above its EMAs; scaled from 7,650 to 20,000 qty.
-- **Stop loss:** Not shown.
-- **Target:** Not shown; exit after a large green put candle (~118-121).
-- **Filters:** '09:59' overlay may indicate the time of the trade (not confirmed).
-- **Testable:** False — Zones hand-drawn; no trigger, stop or target stated.
-- **Claimed:** Trade +2,28,970; day total ₹3,07,826.50 (one row -96,172.50).
-- **Source:** [Low risk high reward 🤑🤑](https://www.youtube.com/watch?v=TSJKiefX1p0) [00:01]-[00:36]
 
 ## Option Selling (3)
 ### Sell near-ATM BANKNIFTY put when futures trend up on multiple timeframes and the put is below its moving averages
@@ -3503,6 +3527,19 @@ Extracted from 434 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Inverted Hammer Candlestick Pattern || Booming Bulls #shorts](https://www.youtube.com/watch?v=N-Vo-lQyBl0) [00:04]-[00:13]
 
+## Gap Up (1)
+### Gap-up consolidation zone breakdown short with T1 breakeven stop
+- **Style / TF:** intraday · intraday (exact timeframe not readable)
+- **Indicators / concepts:** Fibonacci retracement grid (levels not readable), gap up, consolidation zone, zone breakdown, risk-reward box, two targets, move stop to breakeven
+- **Setup:** NIFTY opens with a gap up after a prior down-move, makes a small rally and then drifts sideways/down into a shaded zone near the gap-up opening area.
+- **Entry:** Short NIFTY when a candle breaks below the shaded zone (Telegram 'Planning Short entry in NIFTY' then 'Sell Now', with '25350 PE' as the option instrument, ~11:15 AM).
+- **Stop loss:** Red box above the zone (just above the consolidation); after Target 1 hits, shift SL to breakeven.
+- **Target:** Two targets marked in the green box below entry (Target 1, Target 2); exact levels not readable. Book profits at Target 2.
+- **Filters:** Signal came late morning (11:11-11:15 AM); after a gap-up open.
+- **Testable:** False — Zone is hand-drawn and target levels unreadable. Approximation: on gap-up days, define range of bars after the opening push until ~11:00; short on close below range low; SL = range high; T1 = 1R (then SL to entry), T2 = 2R. Ratios are assumptions, not shown.
+- **Claimed:** Target 1 hit and Target 2 'smashed' on this trade; app shows realised returns +Rs 88,949.25 that day.
+- **Source:** [Great day in Indian Market 🚀 #trading #stockmarket #nifty](https://www.youtube.com/watch?v=N141zGUPjHc) [00:00]-[00:51.5]
+
 ## Smart Money Positioning (1)
 ### COT speculator positioning as directional bias
 - **Style / TF:** positional · 1w
@@ -4413,6 +4450,19 @@ Extracted from 434 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Runner lot can sometimes make $1000-2000; claims 1:30 bookings.
 - **Source:** [How to Manage Trading Quantity | Turn Every Trade Into a Risk-Free Trade #trading](https://www.youtube.com/watch?v=Xnz-hoOpxnA&t=23s) [00:23]
 
+## Rising Channel (1)
+### Opening gap-up call scalp with demand box (NIFTY)
+- **Style / TF:** scalping · 5m, 1m
+- **Indicators / concepts:** two moving averages (type/period not shown), rising channel, gap-up open, breakout above prior swing high zone, demand zone, trendline, averaging/adding
+- **Setup:** Futures 5m in a rising channel; open gaps above the prior swing-high zone toward the upper channel line, below a higher pink resistance zone.
+- **Entry:** Buy ATM call (21600 CE) in the first minutes after open while the option holds a consolidation above its rising moving averages; add a second 1,800 lot near the purple demand box (~185-191).
+- **Stop loss:** Not shown explicitly; purple demand box under the consolidation (~184-186 on the option) appears to be the invalidation area.
+- **Target:** No fixed target shown; exited on a strong green 1m candle (~199-200) about 3 minutes after entry.
+- **Filters:** Time-of-day: first ~10 minutes after market open (09:24-09:27 executions).
+- **Testable:** True — At open: if futures open > prior swing-high zone (e.g., previous day high) and inside rising channel, go long; stop below first 1m consolidation low; exit on first wide-range bullish bar or after N minutes.
+- **Claimed:** ₹29,985 on 3,600 qty (buy avg 190.76, sell avg 199.09).
+- **Source:** [Quick scalping option trading #banknifty #nifty #sharemarket #stockmarket](https://www.youtube.com/watch?v=1DkU8h9KiIE) [00:00]-[00:58]
+
 ## Momentum (1)
 ### Buy ATM call on momentum breakout from tight consolidation
 - **Style / TF:** scalping · unknown intraday (short, likely 1m)
@@ -4439,6 +4489,19 @@ Extracted from 434 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** P&L screen shows Rs 31,915 on the 21800 PUT trade and Rs 21,610 on the 21700 PUT trade, Rs 53,525 total for the day.
 - **Source:** [Option scalping 🔥🔥 #trading #sharemarket #stockmarket #banknifty #nifty](https://www.youtube.com/watch?v=3ZiURi-UFMg) [00:00]-[00:34]
 
+## Falling Trendline Resistance (1)
+### Opening put scalp on 15m trendline rejection with EMA 9
+- **Style / TF:** scalping · 15m, 1m
+- **Indicators / concepts:** EMA 9, second moving average (red, likely MA 15 per Part 3), trendline, falling trendline resistance, rejection at open, option buying, momentum
+- **Setup:** BANKNIFTY 15m: falling trendline drawn from previous day's swing high; price rallies into it and gets rejected at the open (09:15 candle), with price turning below EMA 9. Put option 1m chart trending up above EMA 9.
+- **Entry:** Buy near-ATM put (44900 PE) with a limit order on a small pullback in the option (limit 274.2, filled 273.75) shortly after the open.
+- **Stop loss:** Not shown (SL/SL-M fields visible but trigger left at 0).
+- **Target:** Not stated; exited at market at 285.66 (~+12 points) about 4 minutes after entry.
+- **Filters:** First 15 minutes of session (09:15-09:30 IST); underlying at falling trendline resistance.
+- **Testable:** True — Underlying 15m: compute trendline through two prior swing highs; at 09:15-09:30 if high >= trendline and 1m close < EMA9 -> buy ATM put (or short underlying). Exit at fixed +~12 option points / ~4% or time stop ~5 min. Trendline construction is discretionary; thresholds inferred.
+- **Claimed:** Single trade: 900 qty, 273.75 -> 285.66, P&L +10,716.75.
+- **Source:** [Scalping strategy 🔥🔥 #stockmarket #nifty #trading #banknifty #intradaytrading #scalping](https://www.youtube.com/watch?v=BDZ0qTE-8cc) [00:00-00:58]
+
 ## Supply/Resistance Zone (1)
 ### Rejection at resistance zone + trendline, buy put on 1m support break
 - **Style / TF:** scalping · 5m, 1m
@@ -4451,6 +4514,19 @@ Extracted from 434 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Zones and trendline are hand-drawn; no rule for drawing them or for exit is given. Approximation: on 5m, high touches prior swing-high zone and closes red; then on 1m, close < recent consolidation low and close < both MAs -> short NIFTY / long put proxy; exit at fixed points (undefined).
 - **Claimed:** Two winning put trades shown: +29,985 and +33,000, total +62,985 (3,600 qty).
 - **Source:** [Morning quick scalp 🔥🔥#banknifty #nifty #intradaytrading #sharemarket #stockmarket](https://www.youtube.com/watch?v=cBJ9iXA8h7M) [00:00]-[00:28]
+
+## Btst (Buy Today Sell Tomorrow) (1)
+### BTST call buy in strong uptrend
+- **Style / TF:** swing · 1d, 15m
+- **Indicators / concepts:** two moving averages (settings not shown), BTST (buy today sell tomorrow), uptrend, support zone, option buying
+- **Setup:** NIFTY in a steep uptrend with price above two rising moving averages; a small pink zone is marked just below the latest few topping candles.
+- **Entry:** Buy NIFTY 14 DEC (weekly expiry) CALL near the close on 13 Dec and hold overnight; exact trigger not stated.
+- **Stop loss:** Not shown.
+- **Target:** Not shown; position exited next day (exit price unreadable).
+- **Filters:** Trade taken the day before weekly expiry; uptrend context.
+- **Testable:** False — No explicit rule visible. Rough approximation only: if daily close > both MAs and MAs rising, buy at close, sell at next open/day; unconfirmed without audio.
+- **Claimed:** None
+- **Source:** [Btst trade 14th dec #livetrading #optionstrading #banknifty #nifty50](https://www.youtube.com/watch?v=CdmzQ_vkuG4) [00:00-00:55]
 
 ## Trendline Support (1)
 ### Call buy on trendline/EMA pullback with tight option stop
@@ -4477,6 +4553,32 @@ Extracted from 434 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Zones and trendlines hand-drawn; values blurry; no exact trigger. Approximation would need swing-based trendline detection.
 - **Claimed:** Positions screen total about ₹5,10,636 for the day.
 - **Source:** [Scalping 🔥🔥 #trading #banknifty #nifty #scalping](https://www.youtube.com/watch?v=f51vF8I2fgw) [00:25]-[00:39]
+
+## Rising Trendline Support (1)
+### Buy pullback to rising trendline / zone on 5m
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** two moving averages (settings not shown), trendline, rising channel, rising trendline support, pullback, support zone, channel
+- **Setup:** BANKNIFTY 5m making higher lows along a rising trendline drawn from the session swing low; price above two moving averages; shaded demand zones below.
+- **Entry:** Sketched expectation: after the up-move, wait for a pullback toward the rising trendline / zone, then look for continuation up (exact trigger not stated).
+- **Stop loss:** Not shown (implied below the trendline, not stated).
+- **Target:** Not shown; price later reached the upper channel line ~43,760-43,770.
+- **Filters:** Trend up (higher lows, price above MAs).
+- **Testable:** False — Trendline and zones are hand-drawn; no explicit trigger. Approximation: in 5m uptrend (close > EMA fast > EMA slow), buy when low touches a linear regression/swing-low trendline and the bar closes green; unconfirmed.
+- **Claimed:** None
+- **Source:** [Happy Diwali everyone 🪔🎇❣️ #banknifty #nifty #nifty50 #trading #trader #sharemarket #stockmarket](https://www.youtube.com/watch?v=G3tu8-ACvQs) [00:04-00:58]
+
+## Rising Trendline Break (1)
+### 3 PM trendline-breakdown put buy (BankNifty futures 1m)
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** two moving averages (type/period not shown), rising trendline break, supply zone, support zone break, expiry-week option buying, pyramiding, trailing stop
+- **Setup:** Around 3 PM, BANKNIFTY futures 1m chart consolidating in a rising wedge below a pink resistance zone, with a small pink support zone at the trendline.
+- **Entry:** Buy ATM-ish put (46100 PE) after a strong red candle closes below the rising trendline and support zone; add a second lot when the put pulls back and holds near its moving averages.
+- **Stop loss:** Sell stop-limit placed below the recent put swing low (~369-384 on the option), later raised to ~384-385.
+- **Target:** No fixed target shown; exited into a sharp spike in the put (~469-480).
+- **Filters:** Time-of-day: 3 PM (late session), 2 days before weekly expiry.
+- **Testable:** True — On index futures 1m after 15:00: fit rising trendline from swing lows; if close < trendline and close < recent support zone with a large-range red bar, go short (proxy for long put); stop above breakdown bar high or below put swing low; trail; exit at session end or on spike.
+- **Claimed:** P&L screen total ₹69,350 for the shown positions (one row -₹21,945).
+- **Source:** [3pm Hero zero 🔥🔥 #trading #sharemarket #stockmarket #banknifty #nifty #scalping](https://www.youtube.com/watch?v=h-cAk7QcJ44) [00:04]-[00:57]
 
 ## Expiry-Day Scalping (1)
 ### Expiry-day ATM put buy on premium reversal above MAs, exit on break of prior high
@@ -4594,6 +4696,19 @@ Extracted from 434 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — pin_bar = (min(open,close)-low) >= 2*abs(close-open) and (high-max(open,close)) <= 0.3*(high-low) and body in upper third; support = prior consolidation zone or EMA_fast/EMA_slow band; long when pin_bar low touches support and close > EMA_slow; stop = pin low - tick; target = next swing-high resistance zone (or fixed R multiple). Parameters for zones/MAs are assumptions.
 - **Claimed:** Total unrealised P&L on screen rose from 295.18 to 559.78 USD across two positions (one +6.68%, one +27.35% on margin); RR ~17-21 claimed on the RR tool.
 - **Source:** [Best entry candle 🔥🔥#bitcoin #cryptocurrency #crypto #scalping](https://www.youtube.com/watch?v=slUuTYS7RUQ) [00:06]-[00:54]
+
+## Option Buying (1)
+### 1m option scalp with EMA 9 / MA 15 trend
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** EMA 9, SMA 15, option buying, trend following, moving average alignment, stop-loss market order
+- **Setup:** Underlying BANKNIFTY 1m trending down below EMA 9 and MA 15 (both sloping down, EMA 9 below MA 15); the put option 1m chart trending up with price above EMA 9 > MA 15.
+- **Entry:** Buy the ATM-ish put (44700 PE) via limit order near the EMA 9 on a small pullback (filled at 258.65 after price had touched ~275).
+- **Stop loss:** SL-M order placed at 243.5 (below EMA 9 / near MA 15 on the option chart); a modify-sell at 224.15 also shown.
+- **Target:** Not stated; exited at 273.28 (about +14.6 points) as price pushed toward ~275-280.
+- **Filters:** Morning session (~10:30-10:45 IST); strong directional trend on underlying.
+- **Testable:** True — On 1m bars of the option (or inverse of underlying): ema9=EMA(close,9), ma15=SMA(close,15). Long when ema9>ma15, both rising, and low touches/near ema9 (pullback); stop = below ma15 (or fixed ~15 points); exit on fixed target ~+15 points or close<ema9. Entry/exit specifics inferred from screens, not stated.
+- **Claimed:** Single trade: 450 qty bought 258.65, sold 273.28 (+6,592 shown). Day total P&L +26,083.50 across 44700 PE, 44900 PE, 45000 CE.
+- **Source:** [scalping strategy 🔥 #stockmarket #trading #nifty #banknifty #intradaytrading #scalpingstrategy](https://www.youtube.com/watch?v=u7Npiub4iAA) [00:00-00:58]
 
 ## Trend Pullback (1)
 ### Buy call on pullback to 9/15 EMA in uptrend
