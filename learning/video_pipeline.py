@@ -79,6 +79,7 @@ def main():
     ap.add_argument("--no-audio", action="store_true", help="frames only (audio from captions if already fetched)")
     ap.add_argument("--tier", type=int, default=0, help="with --priority: 1=<=3min 2=3-20min 3=>20min (0=all)")
     ap.add_argument("--shard", default="", help="k/N: this helper only takes videos whose id hashes to k of N")
+    ap.add_argument("--pause", type=float, default=8, help="average seconds to wait between videos (gentler on PC/data)")
     a = ap.parse_args()
     global NO_AUDIO
     NO_AUDIO = a.no_audio
@@ -144,7 +145,7 @@ def main():
             print("3 failures in a row - cooling down 30 min", flush=True)
             time.sleep(1800)
             fails = 0
-        time.sleep(random.uniform(5, 12))
+        time.sleep(random.uniform(a.pause * 0.6, a.pause * 1.4))
 
 
 if __name__ == "__main__":
