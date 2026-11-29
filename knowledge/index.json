@@ -202,18 +202,19 @@
    "SMT divergence",
    "higher high vs lower high",
    "correlated pairs",
+   "common driver (USD)",
    "liquidity sweep",
    "market structure shift"
   ],
-  "setup": "Two positively correlated pairs (example EUR/USD and GBP/USD). Pair A breaks its previous swing high (higher high) while pair B fails to break its corresponding previous high (lower high) = bearish SMT divergence, read as weakening upside momentum / potential reversal.",
-  "entry": "Not on divergence alone. Checklist shown: SMT divergence (tick), liquidity sweep (tick), market structure shift (tick) -> 'Entry ready' at 3/3. Exact trigger candle not shown.",
-  "stop_loss": "Not shown on screen.",
-  "target": "Not shown on screen; graphic only marks 'potential reversal' downward.",
-  "filters": "Correlation must be stable; on-screen gauge shows +0.92 as normal, readings like +0.52 / +0.12 flagged as unstable. 15M label on the EUR/USD sweep panel.",
+  "setup": "Two positively correlated pairs that share a common driver (example EUR/USD and GBP/USD, both driven by USD). Pair A breaks its previous high and makes a new high (HH) while pair B fails to break its corresponding previous high (LH). Speaker: this mismatch can be seen as a potential bearish SMT divergence signal, hinting that upside momentum is weakening.",
+  "entry": "Never on divergence alone. Speaker says a professional waits for a liquidity sweep, a market structure shift and other confirmations; on-screen checklist: SMT divergence + liquidity sweep + market structure shift -> 'Entry ready' at 3/3. Exact trigger candle not stated or shown.",
+  "stop_loss": "Not stated or shown.",
+  "target": "Not stated; graphic only marks 'potential reversal' downward.",
+  "filters": "Correlation between the two pairs must hold; speaker warns correlation will not always be stable. On-screen gauge example: +0.92 normal, +0.52/+0.51 drifting, +0.12 flagged 'UNSTABLE'. A '15M' label appears on the EUR/USD sweep panel only.",
   "testable": true,
-  "code_hint": "For pairs A,B on same timeframe: swingHighA_prev, swingHighB_prev at aligned times; if high_A > swingHighA_prev and high_B < swingHighB_prev within the same window -> bearish SMT. Confirm: price sweeps above a recent high then closes back below (liquidity sweep) and breaks the last swing low (MSS). Require rolling corr(returns_A, returns_B, N) > ~0.8. Stop/target must be chosen by tester.",
-  "claimed_performance": "None; screen says 'There's no guarantee'.",
-  "timestamp": "[00:28]",
+  "code_hint": "For pairs A,B on the same timeframe: prevHighA, prevHighB = last confirmed swing highs at aligned times; bearish SMT if high_A > prevHighA and max(high_B since prevHighB) < prevHighB within the same window. Confirm: liquidity sweep (wick through a recent swing level then close back) and MSS (close below last swing low). Require rolling corr(returns_A, returns_B, N) high (example ~0.9; threshold not stated). Stop/target must be chosen by tester.",
+  "claimed_performance": "None; speaker says there is no guarantee.",
+  "timestamp": "[00:26]",
   "source": "boomingbulls__2vpuDzAhCLU",
   "source_title": "SMT Divergence Explained 🔥 | Smart Money Concepts (SMC) in Forex Trading",
   "usefulness": 3
@@ -939,6 +940,33 @@
   "usefulness": 3
  },
  {
+  "name": "Head and shoulders neckline break (bearish)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "head and shoulders",
+   "inverted head and shoulders",
+   "neckline",
+   "retest",
+   "double top / double bottom"
+  ],
+  "setup": "Uptrend; left shoulder high; head makes a higher high and falls back below the left-shoulder level; right shoulder forms when price retests the left-shoulder level from below and fails. Neckline = line through the two troughs. Shoulders need not be equal.",
+  "entry": "Drawn sequence: break below the neckline, then a pullback up to the neckline (shown as a hook). Whether he enters on the break or on the neckline retest is not stated on screen.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown (an arrow points down after the neckline break).",
+  "filters": "None visible.",
+  "testable": true,
+  "code_hint": "Find swing highs LS < H > RS with RS high <= H and roughly near the LS high; troughs T1 (between LS and H) and T2 (between H and RS); neckline = line through T1 and T2; short on close < neckline (optionally on the first pullback to the neckline). Stop and target are not given in the video.",
+  "claimed_performance": null,
+  "timestamp": "[00:12]-[01:03]",
+  "source": "boomingbulls__9DdSVFskc7Y",
+  "source_title": "Head & Shoulders Chart Pattern in 60 Seconds ⏱️",
+  "usefulness": 2
+ },
+ {
   "name": "Breakout and retest of AOI with power candle",
   "style": "intraday",
   "timeframes": [],
@@ -1157,6 +1185,60 @@
   "source": "boomingbulls__9sfHLfRgnZM",
   "source_title": "Psychology Behind My $1,50,000+ Bitcoin & NASDAQ Trade.",
   "usefulness": 2
+ },
+ {
+  "name": "Double top (M-pattern) neckline breakdown short",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "double top",
+   "M-pattern",
+   "neckline",
+   "breakdown candle",
+   "resistance"
+  ],
+  "setup": "Price rallies, makes a high, pulls back, then makes a second high at the same level (red horizontal line drawn across both peaks, about 1,337.87). The low of the pullback between the peaks is marked as the green 'Neckline' (about 1,333.26).",
+  "entry": "Short when a candle closes below the neckline (red candle box drawn under the neckline after the second peak); position-tool entry about 1,331.97.",
+  "stop_loss": "Shown variants: just above the breakdown candle (RR about 1.1), above the double-top line at 1,338.44 (RR 0.4), and the final choice about 1,335.00, above the breakdown candle / below the peaks (stop 3.03 pts, 0.23%). Which one is recommended is not stated on screen; the final drawing used 1,335.00.",
+  "target": "Final position box target about 1,325.29 (6.68 pts, 0.50%), Risk/Reward 2.2. Rule for choosing target not shown.",
+  "filters": "None visible.",
+  "testable": true,
+  "code_hint": "Find swing high H1, swing low N, swing high H2 with |H2-H1| <= tol*H1 (tol not given); neckline = N. Short on first 5m close < N after H2; SL = max(high of breakdown candle, mid-level) e.g. a level between neckline and H1; TP = entry - 2.2*risk.",
+  "claimed_performance": null,
+  "timestamp": "[00:23]-[01:13]",
+  "source": "boomingbulls___ohNDbtfoQA",
+  "source_title": "Let's learn Chart Patterns! #trading #forex",
+  "usefulness": 3
+ },
+ {
+  "name": "Double bottom (W) neckline breakout with power candle long",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "double bottom",
+   "neckline",
+   "power candle",
+   "breakout",
+   "support"
+  ],
+  "setup": "Sharp fall into a low (blue support line), bounce to a peak (red horizontal neckline at the peak), fall back to the same support, then rally back toward the neckline.",
+  "entry": "A large bullish candle labelled 'Power candle' closes above the red neckline; implied long entry on that breakout (no position box drawn).",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Caption stresses 'Power candle' (strong breakout candle); size threshold not given.",
+  "testable": true,
+  "code_hint": "Swing low L1, swing high N, swing low L2 ~= L1; long when a candle with large body closes > N. SL/TP unknown - needs audio.",
+  "claimed_performance": null,
+  "timestamp": "[01:19]-[01:34]",
+  "source": "boomingbulls___ohNDbtfoQA",
+  "source_title": "Let's learn Chart Patterns! #trading #forex",
+  "usefulness": 3
  },
  {
   "name": "Higher-TF liquidity sweep, 5m pullback/retest short",
@@ -1984,6 +2066,35 @@
   "source": "boomingbulls__iTWMIaqYLJg",
   "source_title": "Best Nifty Intraday Trading Strategy || Beginner's Guide",
   "usefulness": 4
+ },
+ {
+  "name": "Symmetrical (converging) triangle breakout, SBI 1m example",
+  "style": "intraday",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "trendlines"
+  ],
+  "concepts": [
+   "symmetrical triangle",
+   "ascending triangle",
+   "descending triangle",
+   "breakout",
+   "fake breakout"
+  ],
+  "setup": "Price contracts between a falling upper trendline (lower highs) and a rising lower trendline (higher lows), with several touches of each line (about 3-4 in the SBI example). Swings get smaller toward the apex.",
+  "entry": "Breakout candle closing beyond the trendline near the apex (upside in both the drawing and the SBI example). The exact trigger (close vs retest) is not visible.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown; in the SBI example price rallied well above the breakout.",
+  "filters": "Captions warn there are many fake breakouts; how he filters them is not visible.",
+  "testable": true,
+  "code_hint": "Fit lines to the last k swing highs (negative slope) and swing lows (positive slope), each with >=3 touches; when close > upper line value, go long (or short on close < lower line). Stop and target are undefined in the video and must be chosen.",
+  "claimed_performance": null,
+  "timestamp": "[00:35]-[01:07]",
+  "source": "boomingbulls__jhxQSEsud04",
+  "source_title": "Let's Master Triangle Patterns 📊 #trading",
+  "usefulness": 2
  },
  {
   "name": "Dow Jones 5m big-body inside-candle box breakout",
@@ -3041,6 +3152,33 @@
   "usefulness": 2
  },
  {
+  "name": "Retest of impulse-base zone (order block / FVG) long, gold 5m",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "order block",
+   "fair value gap",
+   "impulse move",
+   "retest",
+   "sniper entry"
+  ],
+  "setup": "A strong impulsive bullish leg (gold rose about 130 points in a few 5m candles). Mark a zone at the base of the impulse leg, where the rally started (about 4,537-4,548 in the example), not over the later consolidation.",
+  "entry": "Long when price comes back into the zone and reacts (the example entry is about 4,548.6, at the top of the zone after a wick into it). Whether he enters on the touch or waits for a confirmation candle is not visible.",
+  "stop_loss": "Just below the zone low (about 4,537.3; 0.249%, about 11.3 points).",
+  "target": "RR boxes shown at about 1.8R (4,569) and about 4R (4,593.7, RR 3.99). Price reached the 4R target.",
+  "filters": "None visible. The retest happened many hours (about 10 h) after the impulse.",
+  "testable": true,
+  "code_hint": "Detect an impulse: N consecutive bullish 5m bars with range > k*ATR. Zone = high/low of the last bars before or at the start of the impulse (or the FVG between bar1.high and bar3.low). Enter long on the first later touch of the zone top; stop = zone low minus a buffer; target = 2R-4R. How the zone is defined (OB vs FVG) must be confirmed from the audio.",
+  "claimed_performance": "Overlay '$67000' at the start (context unclear, probably a profit claim). One example trade at 3.99 RR shown as reaching target.",
+  "timestamp": "[00:12]-[01:09]",
+  "source": "boomingbulls__R_9sMl4crLU",
+  "source_title": "FVG or Order Block? The Truth Traders Need to Know! #trading",
+  "usefulness": 2
+ },
+ {
   "name": "Daily breakout above multi-tested high (gold)",
   "style": "swing",
   "timeframes": [
@@ -3573,6 +3711,33 @@
   "usefulness": 1
  },
  {
+  "name": "Wait for confirmation after a liquidity sweep (concept only)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [
+   "volume"
+  ],
+  "concepts": [
+   "liquidity sweep",
+   "liquidity grab",
+   "stop-loss hunting",
+   "fake breakout",
+   "support/resistance"
+  ],
+  "setup": "Price breaks a visible support or resistance level where retail stop losses are expected to sit (gold resistance and bitcoin support are the caption examples).",
+  "entry": "Captions say experienced traders do not enter on the breakout immediately; they wait for confirmation, the market reaction and volume. The exact confirmation trigger is not shown.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown; captions say that after the sweep the market recovers and moves the other way.",
+  "filters": "Volume observation is mentioned; no numbers given.",
+  "testable": false,
+  "code_hint": "Only a generic idea: level break followed by a close back inside the range. The video gives no confirmation rule, volume threshold, stop or target, so it cannot be coded as stated.",
+  "claimed_performance": null,
+  "timestamp": "[00:03]-[01:06]",
+  "source": "boomingbulls__WaW2vvqONI4",
+  "source_title": "What Is Liquidity Sweep in Trading? (Easy Explanation)",
+  "usefulness": 1
+ },
+ {
   "name": "Multi-test resistance breakout with rising lows (A-B-C-D)",
   "style": "intraday",
   "timeframes": [],
@@ -4026,6 +4191,32 @@
   "usefulness": 3
  },
  {
+  "name": "Hammer (long lower wick) reversal candle",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "hammer",
+   "reversal candle",
+   "long lower wick",
+   "rejection of lows"
+  ],
+  "setup": "A candle whose open is near the top, price falls far during the candle, then recovers and closes near the high, leaving a small (green) body at the top and a long lower wick.",
+  "entry": "Not shown; the candle is labelled 'REVERSAL' and 'BU...' (likely bullish).",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "None shown. The example is drawn after an up move on the Nifty chart, but whether prior trend matters is not stated on screen.",
+  "testable": true,
+  "code_hint": "Candle detection only: lower_wick = min(O,C) - L; body = |C-O|; hammer if lower_wick >= k*body and (H - max(O,C)) small and C near H. k not given. Entry/exit rules need audio.",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[01:02]",
+  "source": "boomingbulls__YlA505Rgr58",
+  "source_title": "What is a Hammer or Reversal Candle?",
+  "usefulness": 2
+ },
+ {
   "name": "Breaker block retest (ICT) - 1m",
   "style": "scalping",
   "timeframes": [
@@ -4230,6 +4421,33 @@
   "timestamp": "[00:09]",
   "source": "gautammjhaa__-ZCpQybWr_g",
   "source_title": "liquidity hidden trick",
+  "usefulness": 2
+ },
+ {
+  "name": "Daily-open liquidity sweep on 1m (XAUUSD)",
+  "style": "intraday",
+  "timeframes": [
+   "1d",
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity level",
+   "daily open",
+   "liquidity sweep",
+   "previous/current day high-low"
+  ],
+  "setup": "Mark the current daily candle's open price as a liquidity level on the daily chart (along with the day's high and low and a level labelled 'destiny'). Price trades above the open on the lower timeframe.",
+  "entry": "Not stated on screen. Drawing shows price dipping slightly below the daily-open line and turning back up; 1m chart shows wicks into the line followed by a bounce (implied long after the sweep).",
+  "stop_loss": "Not shown.",
+  "target": "Not shown; a level labelled 'destiny' near 4,019-4,023 and the day high near 4,040 are marked above price.",
+  "filters": "None visible.",
+  "testable": true,
+  "code_hint": "On 1m bars: daily_open = first open of the session; signal long when low < daily_open and close > daily_open (sweep and reclaim). SL/TP unknown; could test SL below sweep low, TP at prior intraday high. Needs audio to confirm direction rules.",
+  "claimed_performance": null,
+  "timestamp": "[01:40]-[03:10]",
+  "source": "gautammjhaa__2ZhQndoS9kA",
+  "source_title": "How To Mark Perfect Liquidity Levels 🎯",
   "usefulness": 2
  },
  {
