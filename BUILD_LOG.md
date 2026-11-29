@@ -30,6 +30,37 @@
   not viable (i3-7100U, 8 GB, no GPU). Fetcher now uses adaptive `Pacer`: 20 s base delay, ×1.5 after each
   block, cooldown 30→120 min, retries the same video, never stops. Block lifts after ~30–60 min.
 
+## 2026-11-29 — Phase 3: Learning from YouTube (in progress)
+**Done**
+- 4th channel added: @gautammjhaa (247 videos). Total 3522 videos, ~881 h. Strategy-titled (priority) = 739 videos, ~119 h
+  (405 Shorts ≈ 0.4 h, 210 mid 3–20 min ≈ 42 h, 124 long >20 min ≈ 83 h).
+- 31 transcripts → 4 parallel extraction agents → `knowledge/strategies.md`, `principles.md`, `index.json`
+  (110 strategy rules, 85 testable). Two Shorts watched via frames + audio, extracted by hand (`visual__*.json`).
+- `learning/visual.py` (download, scene/periodic frames, contact sheets, local Whisper, storyboard),
+  `learning/video_pipeline.py` (`--priority --tier N --no-audio`, channels interleaved, resumable, status in `_status.jsonl`).
+- `learning/backtest.py` (next-bar-open entries, stop-first, 0.05% cost, degenerate-trade guard), `strategies.py` (8 families + baselines),
+  `run_backtests.py` → `knowledge/backtests.md`.
+- Backend `/api/knowledge/*` + dashboard **Knowledge** tab (Coverage, Strategies+backtests, Principles, Videos). Verified in browser.
+  Verdict compares to the BEST random baseline of the same market (a first version overstated edges; fixed).
+- Fixed: backtest R explosion on flat data; intraday "indices" row mixed US/IST sessions (now Indian indices only).
+
+**Backtest findings (honest)**
+- Daily NSE/US/SGX: pdl sweep, equal-lows sweep, zone wick rejection, fib golden zone, breakout-retest all ≈ random (avg R −0.08…+0.08). No edge.
+- Weekly 200-MA touch beats matched random entries: NSE 1.337 vs 0.944 R, US 0.916 vs 0.586 R (+0.33–0.39R). Caveats: survivorship bias,
+  signals clustered in few market episodes, negative in 2018–19 on NSE. Treat as "watch", not BUY.
+- Intraday: 60 days of 5m only. Nifty50 stocks no edge (−0.055 vs −0.088). Indian indices PDL sweep 54% win but n=63 → inconclusive.
+
+**Limits discovered**
+- Local Whisper `small` on i3-7100U: >10 min for a 71 s clip, and Hindi output with music is poor. Not viable beyond a few clips.
+- YouTube captions: IP blocks after ~30 requests; only ~45/3522 transcripts so far. Needs new IP/proxy for speed.
+- Coverage tab shows the real numbers (audio 1%, video watched <1% at this point).
+
+**Pending**
+- Frames for 405 priority Shorts running (~20–40 s each); captions fetcher running with cooldowns.
+- Interpret processed Shorts (Claude views contact sheets via subagents) → extend knowledge → re-backtest.
+- Daily scheduler for 5m data so intraday evidence accumulates (needs user OK).
+- Nothing from video strategies is wired into live signals yet (none passed).
+
 **Run**: `cd frontend; npm run build` then `.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --port 8000` → http://localhost:8000
 
 **Pending / known gaps**

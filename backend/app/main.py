@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import auth, market
+from . import auth, knowledge, market
 from .db import init_db
 from .settings import FRONTEND_DIST
 
@@ -13,6 +13,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allo
                    allow_methods=["*"], allow_headers=["*"])
 app.include_router(auth.router)
 app.include_router(market.router)
+app.include_router(knowledge.router)
 
 
 @app.on_event("startup")

@@ -38,6 +38,14 @@
 - Faster options if needed: mobile hotspot (new IP, free) or paid rotating proxy (youtube-transcript-api supports Webshare).
 - User wants thorough learning from all videos and improvements applied to the system.
 
+## Learning pipeline (FAQ)
+- 4 channels: @boomingbulls, @learner_gautammm, @thetraderoomsss, @gautammjhaa. 3522 videos, ~881 h; 739 priority (strategy-titled), 119 h.
+- User chose "priority videos first". User wants video+audio synced learning, "no mistakes"; be honest about coverage.
+- Tools: learning/visual.py, video_pipeline.py, backtest.py, strategies.py, run_backtests.py, merge.py. Knowledge output in knowledge/ (committed); raw in data/knowledge (ignored).
+- Whisper local too slow (i3, 8 GB); captions IP-blocked. Frames-only for Shorts works (~20–40 s each).
+- Backtest result: only weekly 200-MA touch beats matched random; daily/intraday video strategies show no edge so far. Don't wire unproven strategies into signals.
+- Test account for local browser checks: devtest@example.com (users.db deleted after; never the user's real email).
+
 ## Status
 - Phase 1 data pipeline built (see BUILD_LOG.md, README.md). Data in D:\Sharemarket\data (gitignored).
 - Phase 2 dashboard MVP built (backend/, frontend/). Run steps in BUILD_LOG.md.

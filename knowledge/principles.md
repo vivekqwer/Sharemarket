@@ -1,0 +1,426 @@
+# Trading Principles & System Ideas
+
+## Risk management (113)
+- Long-term investing only; do not use leverage or treat it as gambling [03:06].  _(src: 03vmP-pS7AY)_
+- Take max two trades (one NQ, one gold) in the session [00:00].  _(src: 1UZ-_nwjSDY)_
+- After a stop-out on a trade, do not re-enter the same idea ('when a trade wounds you, don't enter it again') [02:01].  _(src: 1UZ-_nwjSDY)_
+- Early trailing caused an SL hunt on a trade that later hit target; avoid trailing too early [02:01].  _(src: 1UZ-_nwjSDY)_
+- On breakouts, plan for two SLs, or give the stop good space and plan one [03:02].  _(src: 1UZ-_nwjSDY)_
+- Don't change stop-loss repeatedly; one exception made to widen by $2 beyond liquidity [15:14].  _(src: 1UZ-_nwjSDY)_
+- Book part of the position and trail the rest [19:20]-[20:22].  _(src: 1UZ-_nwjSDY)_
+- Scale risk by location: example given of $1000 risk in premium, $2000 in discount, $3000 at OTE [13:22].  _(src: 37uPX6Li-xE)_
+- If an order block forms in premium, avoid the trade or reduce the usual daily risk (e.g., $30/$50/$100) [14:22].  _(src: 37uPX6Li-xE)_
+- Deliberately skip trades; trying to catch every trade leads to many stop losses [12:20].  _(src: 37uPX6Li-xE)_
+- Trade more liquid assets (gold, Nasdaq) especially when size grows [41:05].  _(src: 37uPX6Li-xE)_
+- Leave money on the table: deliberately skip 38.2% and 78.6% trades [08:05]-[09:05].  _(src: 3gj7MbZ0vHs)_
+- Expect 2-4 SLs out of 10 trades; keep trading and protect capital [13:07].  _(src: 3gj7MbZ0vHs)_
+- Keep stop in system during news; worst case is a slightly bigger loss [07:06].  _(src: 6jiD-AwViKA)_
+- Big wins/small losses approach: don't flip-flop with multiple trades [08:08].  _(src: 6jiD-AwViKA)_
+- Rarely, reduce risk when price is at the exact day top to avoid a winner turning to loss [07:06].  _(src: 6jiD-AwViKA)_
+- Out of 10 trades perhaps 5-7 reach target; it's a risk-reward game; losses are normal [12:15].  _(src: 6npzNWbL9CY)_
+- Tighten stop after the move; breakeven exits happen [06:08].  _(src: 6npzNWbL9CY)_
+- In low-volatility sideways NIFTY: use smaller timeframe, smaller stops and smaller targets, a few trades only [14:16].  _(src: 6npzNWbL9CY)_
+- Stop trading for the day after consecutive losses (he was taught this, ignored it, and took a bigger loss) [07:08].  _(src: 7iQBKh-aGtc)_
+- Never give account access or money to third-party traders/tip providers promising profit sharing [01:01]-[02:03], [13:13].  _(src: 7iQBKh-aGtc)_
+- Plan a maximum of two stop losses per day; after a third SL, emotional capital is exhausted, do not take a fourth. [02:02], [24:29]  _(src: 9oGcdVP7kAI)_
+- Always keep stop loss placed in the system. [16:17], [22:25]  _(src: 9oGcdVP7kAI)_
+- Give the stop loss good space at the start of a trade (market often hunts a little), include spread; trailing too tight has ruined many good winners. [17:19]-[18:20]  _(src: 9oGcdVP7kAI)_
+- Move to breakeven only when price breaks the zone / makes a new low, not before. [17:19]-[19:22]  _(src: 9oGcdVP7kAI)_
+- With large lot size, hold and trail; with normal lot size, book at target. [13:13]  _(src: 9oGcdVP7kAI)_
+- Take trades only when stop loss is small; with large stops his success is lower so he avoids them. [10:10]  _(src: 9oGcdVP7kAI)_
+- Trade is a risk-reward game: risking $1000 can make 2000-4000; no trade is guaranteed. [12:13]  _(src: 9oGcdVP7kAI)_
+- Use part of the day's profit for a final risky trade only if you can accept losing that amount. [23:27]-[24:29]  _(src: 9oGcdVP7kAI)_
+- Don't overload lots when returning after a break. [15:15]  _(src: 9oGcdVP7kAI)_
+- Always keep a stop loss in the system; risk management is the trader's biggest skill [03:03].  _(src: 9sfHLfRgnZM)_
+- Add quantity only when the trade works in your favour; cut at a predefined loss when it doesn't [05:05].  _(src: 9sfHLfRgnZM)_
+- Use trailing stop and multiple TPs; let the system exit [08:09]-[09:11].  _(src: 9sfHLfRgnZM)_
+- 'Greed has a limit' - booked BTC instead of holding further [11:12].  _(src: 9sfHLfRgnZM)_
+- Move stop to breakeven after 50% of target is reached [07:09].  _(src: a2I5lOYiV4s)_
+- Give breakeven/stop some space; overly tight breakeven caused premature exits [08:10], [13:16].  _(src: a2I5lOYiV4s)_
+- Always use a stop loss; technical analysis is not a law like gravity, so risk management is required [09:11]-[10:13].  _(src: a2I5lOYiV4s)_
+- Example leverage math: 5% move with 10x = 50% loss, 50x = blow-up; high leverage without stops wipes out crypto traders [02:02]-[03:03].  _(src: a2I5lOYiV4s)_
+- NIFTY options traded with reduced capital, small targets and small stops [10:13].  _(src: a2I5lOYiV4s)_
+- Keep RPT (risk per trade) constant regardless of points available [03:02]-[04:03].  _(src: bwDoe0lH0Dw)_
+- Move to breakeven at 50% of target, but do it smartly — too-cheap breakeven gets wicked out and can cost a much bigger winner (~$890 vs ~$8,000) [02:02]-[03:02], [08:08].  _(src: bwDoe0lH0Dw)_
+- Two losing intraday trades in a week (~₹1.4-1.5 lakh) is acceptable as long as risk management is followed and you survive [06:05].  _(src: bwDoe0lH0Dw)_
+- Keep money with established international brokers; be wary of brokers offering deposit bonuses (100-200%), fee rebates or zero spreads. [00:00]-[01:00]  _(src: fYXcAWFxyg0)_
+- Scalping final rules: max daily loss $10,000 (rendered as '$00' in captions), minimum five trades in 3 hours; trades at SL/breakeven count; trades that moved 50% may be managed/adjusted. [10:14]-[11:17]  _(src: I76rHQoUOag)_
+- Exceeding risk-per-trade limit through miscalculated quantity led to a 20,000-point penalty; fix by reducing quantity or tightening the stop. [21:27]-[22:28]  _(src: I76rHQoUOag)_
+- Divide remaining risk budget into three, pick quality trades and press them. [20:27]  _(src: I76rHQoUOag)_
+- Having a target placed during news saved one contestant from a full reversal; another split position with two lots on target and one at cost-to-cost (breakeven). [14:21], [19:25]  _(src: I76rHQoUOag)_
+- Contestant praised for fixing a daily max loss in advance (2,000-2,500, then 5,000 when limit was raised) and executing within it. [19:25]  _(src: I76rHQoUOag)_
+- When needing a comeback with limited risk left, the host advised letting winners run to 1:5 or 1:10 rather than closing early at 1:2. [21:27]  _(src: I76rHQoUOag)_
+- Minimum account of $100 suggested; below that risk cannot be managed. [36:37]  _(src: I76rHQoUOag)_
+- Double the usual risk-per-trade only on the rare 5-star absorption setup (speaker's personal practice) [09:09].  _(src: ieZ--wMeSxE)_
+- Stop above/below the trap candle with a safety buffer; no big stop needed [09:09].  _(src: ieZ--wMeSxE)_
+- Competition-specific: with 1 hour and no second chance he used full 50x leverage and no stop loss; he explicitly ties risk approach to the contest format (1 hour = aggressive scalping, 6 hours or 3 months = different/risk-per-day focus) [05:03]-[06:05], [11:10].  _(src: ILYNUsfqTEs)_
+- Used a trailing stop loss to protect open profit [09:07].  _(src: ILYNUsfqTEs)_
+- Leave something on the table; trying to catch every move leads to overtrading and losses [07:09].  _(src: IOBoaM71MUA)_
+- If the stop is larger, reduce quantity via a risk calculator to keep the same risk with RR 1:2 [21:24].  _(src: IOBoaM71MUA)_
+- Do not place stop exactly at the level; add buffer beyond round numbers [18:21].  _(src: IOBoaM71MUA)_
+- Take one trade a day when the setup appears [11:12].  _(src: IOBoaM71MUA)_
+- Take only one, maximum two, trades a day [05:07].  _(src: iTWMIaqYLJg)_
+- Accept an SL on the first sweep; re-enter on the next valid sweep [03:02].  _(src: iTWMIaqYLJg)_
+- Cut the loss at the stop (~$4000) instead of hoping; it could have become 6-15k [05:05].  _(src: kbrLS_6TmQA)_
+- Losses of $4000-4500 are acceptable when winners are $3000-7500; it is maths of risk-reward [12:11].  _(src: kbrLS_6TmQA)_
+- Keep breakeven stops with a little buffer space [12:11].  _(src: kbrLS_6TmQA)_
+- Accept the loss and stop for the day when stop hits (NIFTY loss) [09:09].  _(src: kbrLS_6TmQA)_
+- No trade on days without setups [11:10].  _(src: kbrLS_6TmQA)_
+- Speaker says he takes only one or two trades a day for the last 1.5-2 months [01:01].  _(src: kbYrqnsQK2E)_
+- NIFTY options: reduced capital, small fixed stops and quick targets in low-volatility conditions; widen and add quantity when range expands [07:06], [08:08]-[09:08].  _(src: kE4g95uzqTc)_
+- Example fixed RR: 14-point SL / 35-point target; 20-point SL / 43-point target [08:08], [09:08].  _(src: kE4g95uzqTc)_
+- Widening a stop to survive noise worsens RR - a trade-off acknowledged [05:06].  _(src: kE4g95uzqTc)_
+- Losses are a normal weekly part of trading; follow the system [05:06], [10:09].  _(src: kE4g95uzqTc)_
+- Standard target 1:2 RR; beginners should always aim for at least 1:2 [32:35], [35:37].  _(src: mb0AeY9YyPg)_
+- Do not use tight stops; add buffer beyond the structural stop (e.g. 5.2 -> 6.2, 6.5 -> 7.5/8) [32:35], [34:36].  _(src: mb0AeY9YyPg)_
+- Can move to breakeven after progress; losses happen most in confusing structure, hence risk management [20:20], [42:45].  _(src: mb0AeY9YyPg)_
+- Always place the stop loss in the system [05:06].  _(src: nixQw4GKuOU)_
+- Maximum three stop losses per day; never exceed, to avoid revenge trading [05:06].  _(src: nixQw4GKuOU)_
+- Trade only when your defined setup forms; stop low-quality trading [04:04].  _(src: nixQw4GKuOU)_
+- After a losing streak, cut capital (e.g., Rs 10 lakh to 4-5 lakh), risk and quantity for 1-2 weeks until confidence returns; then scale up [08:06].  _(src: rWBH5R8myU4)_
+- Small stop with small target is fine but do not compromise risk-reward [10:08].  _(src: rWBH5R8myU4)_
+- Skip 50% partial booking when targets are already small [11:10].  _(src: rWBH5R8myU4)_
+- Always keep a stop loss even though SL-then-target happens; holding below SL eventually destroys capital and RR [08:06].  _(src: rWBH5R8myU4)_
+- Put small amounts each time; size up only for exceptional setups [13:12].  _(src: rWBH5R8myU4)_
+- Move stop to breakeven after price covers 50% of the distance to target. [04:03]  _(src: T04vDiuAG4w)_
+- Use VWAP targets at about 1:2 risk-reward. [01:00]-[02:00]  _(src: T04vDiuAG4w)_
+- Competition rules: $100k account, $5,000 daily risk/loss limit, maximum two stop-losses per day [08:09]-[09:10].  _(src: TiAKZTYq0dY)_
+- Contestant: split the $5,000 risk across multiple instruments at one lot each rather than 2-3 lots at once; avoid drawdown [10:12].  _(src: TiAKZTYq0dY)_
+- Contestant view: 1:1 RR gives higher win rate than 1:2 because targets are hit more often [10:12].  _(src: TiAKZTYq0dY)_
+- Aggressive trader held 80 lots short but moved most of them to breakeven so open risk was only about $1,000 — 'trading is more about management' [14:17].  _(src: TiAKZTYq0dY)_
+- Host: on big moves avoid cheap/tight trailing; keep stop at cost-to-cost and let it run; trail more in small moves [29:41].  _(src: TiAKZTYq0dY)_
+- Stops need space; several contestants were wicked out by tiny margins [31:43]-[33:44].  _(src: TiAKZTYq0dY)_
+- Competition rules: $100k account, max daily loss $5,000, only two stop losses per day (plus one extra SL allowed only for the event trade). [03:05]-[05:07]  _(src: UjAUyTUgG-I)_
+- Host suggested risking about $1,000 on the news-event trade. [05:07]  _(src: UjAUyTUgG-I)_
+- Pyramiding in the same asset and direction counts as the same trade. [05:07]  _(src: UjAUyTUgG-I)_
+- On news, when good profit comes, book it and exit; do not wait for 1:2/1:3 targets which are for regular setups. [09:11]  _(src: UjAUyTUgG-I)_
+- Even when every technical aspect is right a trade can lose; risk management (fixed max risk, breakeven, cutting) is what protects you. [23:32]  _(src: UjAUyTUgG-I)_
+- Win/loss on a few charts does not prove skill; one can be wrong five times and still make money with risk-reward. [20:24]  _(src: UjAUyTUgG-I)_
+- Those who have already gained should play risk-free; those needing a comeback can be aggressive while following rules. [10:13]  _(src: UjAUyTUgG-I)_
+- Use broker risk calculator: example risk $500 to make $1000 (1:2), lot size computed from stop distance; 1 lot gold needed ~$2000 margin near event [05:04].  _(src: URwSTeF5RJM)_
+- Move stop to breakeven at major support; reduce stop after consolidation before adding lots [03:01], [08:07].  _(src: URwSTeF5RJM)_
+- Never get ruined in a single trade; preserve capital [08:07].  _(src: URwSTeF5RJM)_
+- Don't take news-trading wins or losses seriously; follow the regular process [04:03].  _(src: URwSTeF5RJM)_
+- Competition rule: max 2 trades and a total drawdown limit on the $100k account [02:01].  _(src: vQ33R1JwjFs)_
+- Quiz facts: 50% loss needs 100% gain to break even; at 1:2 RR, 33% win rate is break-even [20:31], [23:32].  _(src: vQ33R1JwjFs)_
+- Currently trading small capital, capturing small moves, exiting early to breakeven after target 1; he acknowledges this cost target 2 on multiple trades and plans to become slightly more aggressive. [04:03]-[07:06]  _(src: wxirWNzVr28)_
+- Holding 12 lots through NFP caused ~38,000 loss via slippage; slippage happens at every broker during events. [09:08]  _(src: wxirWNzVr28)_
+- Increase capital and points captured only after the market reverses and ranges widen. [07:06]  _(src: wxirWNzVr28)_
+- Capital increased on NIFTY (8-10 lakh); losses scale accordingly (~56k loss, 94k mention) [05:04].  _(src: YEmDA434atA)_
+- Use system TPs (systematic trading) rather than manual exits [07:07].  _(src: YEmDA434atA)_
+- Same setup gives wins and losses; evaluate by win rate, not single trades. [02:02]-[03:03]  _(src: ZCioXqVCP9c)_
+- When giving signals on Telegram he books rather than holding long. [06:06]  _(src: ZCioXqVCP9c)_
+- Swing trade: hold to stop loss and beyond target so reward exceeds risk; add quantity on new breakout. [05:05]  _(src: ZCioXqVCP9c)_
+- Bigger stop losses would avoid one-candle stop-outs but he dislikes large stops. [05:05]  _(src: ZCioXqVCP9c)_
+- Stop goes beyond the zone, not at the obvious level where everyone's stop is.  _(src: -0LWyewSWzw)_
+- Tight stop just below the option low; small risk vs large reward (RR box > 1:5).  _(src: qx16jIz1qjo)_
+
+## Psychology & discipline (91)
+- Buy low, sell high: people buy at all-time highs due to media euphoria and avoid buying in crashes due to fear [00:00], [07:12]-[08:13].  _(src: 03vmP-pS7AY)_
+- The market bounces when news is most negative [04:08].  _(src: 03vmP-pS7AY)_
+- Fear breaking risk management, not taking trades; after an SL confidence drops and traders become fearful [06:05].  _(src: 1UZ-_nwjSDY)_
+- Accept when your view is wrong; don't let it spoil execution [06:05].  _(src: 1UZ-_nwjSDY)_
+- Trust your strategy even when a pattern (e.g. double top) tempts the other way [08:06].  _(src: 1UZ-_nwjSDY)_
+- Win rate is not the parameter; execution and trade handling are [14:12].  _(src: 1UZ-_nwjSDY)_
+- Follow the process; don't judge yourself only by SL or target outcomes [17:17].  _(src: 1UZ-_nwjSDY)_
+- Need courage to hold winners; be extremely stingy with a running winner [18:19].  _(src: 1UZ-_nwjSDY)_
+- Do not buy in premium out of FOMO; let premium trades go [12:20].  _(src: 37uPX6Li-xE)_
+- Backtest all models, then forward test for 1-3 months without money before trading [53:21].  _(src: 37uPX6Li-xE)_
+- Focus on what makes money rather than debating definitions [23:31].  _(src: 37uPX6Li-xE)_
+- Don't expect perfection; double top/bottom textbook patterns rarely work now — trade traps instead [11:06].  _(src: 3gj7MbZ0vHs)_
+- After a loss take the next trade; don't sit crying [13:07].  _(src: 3gj7MbZ0vHs)_
+- After entry, stop watching everything except stop and target; all OBs/supports can break [09:10].  _(src: 6jiD-AwViKA)_
+- Sit tight and don't tamper with a good trade [08:08].  _(src: 6jiD-AwViKA)_
+- Focus on skill rather than turning tiny capital into huge amounts [10:10].  _(src: 6jiD-AwViKA)_
+- Accept small profits/losses while waiting for the big win day [07:06].  _(src: 6jiD-AwViKA)_
+- Don't act as an astrologer when the next move is unclear; draw both trigger lines and follow the break [10:13]-[11:14].  _(src: 6npzNWbL9CY)_
+- Don't sell at lows in a bearish market and don't buy pullbacks against bias; wait for the logical level [13:15].  _(src: 6npzNWbL9CY)_
+- Reviewing journal vs order book revealed overtrading (30-40 trades/day) as main cause of losses [16:14].  _(src: 7iQBKh-aGtc)_
+- Profits came from improving as a person (journaling, planning, discipline, routine), not a new strategy [17:14].  _(src: 7iQBKh-aGtc)_
+- Greed after early profits led to adding more capital and larger losses [12:11]-[13:13].  _(src: 7iQBKh-aGtc)_
+- Trade with a fresh mind; wake up before market open [17:14].  _(src: 7iQBKh-aGtc)_
+- FOMO is the biggest killer of traders; a move that did not fit the entry plan is not a 'miss'. [09:09], [11:11]  _(src: 9oGcdVP7kAI)_
+- Do not watch PnL; focus on process (where is SL, where is TP). [17:19]  _(src: 9oGcdVP7kAI)_
+- Learn to close the day with a stop loss; money is not made every day. [16:17]  _(src: 9oGcdVP7kAI)_
+- Accept stop losses no matter how experienced you are; after the planned loss, shut down the computer. [24:29]  _(src: 9oGcdVP7kAI)_
+- Knowing what to avoid (e.g. no nearby heatmap liquidity) is a skill. [07:07]  _(src: 9oGcdVP7kAI)_
+- Mistakes (entering before candle close) must be paid for; accept the loss. [21:23]  _(src: 9oGcdVP7kAI)_
+- Never cut a trade manually; let the system (SL/TP/trailing) close it - manual cuts followed by a move in your direction cause regret and overtrading [08:09].  _(src: 9sfHLfRgnZM)_
+- After a stop loss, pause a few minutes and reset before the next trade; manage emotions when logic stops working [04:04]-[05:05], [07:09].  _(src: 9sfHLfRgnZM)_
+- You cannot control the market, only yourself [08:09].  _(src: 9sfHLfRgnZM)_
+- Once a trade is taken, treat it as set in stone; do not reverse on a scary candle - holding per system is better ~80% of the time [07:09].  _(src: a2I5lOYiV4s)_
+- A first loss ruins the day/week for many traders and leads to overtrading [07:09].  _(src: a2I5lOYiV4s)_
+- One trade and done; avoid overtrading [12:15].  _(src: a2I5lOYiV4s)_
+- Don't pre-decide direction based on scary news; market often reacts and then does the opposite; bias blinds you [00:00].  _(src: bwDoe0lH0Dw)_
+- Losses are part of trading; no shame in a losing week [06:05].  _(src: bwDoe0lH0Dw)_
+- Be prepared to take posted trades instead of watching [04:03].  _(src: bwDoe0lH0Dw)_
+- Do not compete with others; just give your best. [02:02]  _(src: I76rHQoUOag)_
+- After a stop loss right before news, panic adding multiple orders in the same direction in a running candle wiped out the whole daily risk. [17:24]  _(src: I76rHQoUOag)_
+- Discipline of waiting for candle close / proper setup is good for personal trading; mentor opined competition requires more risk. [16:24]  _(src: I76rHQoUOag)_
+- Losing weeks can be recovered in one good week. [26:29]  _(src: I76rHQoUOag)_
+- Don't use every concept you learn everywhere; learn where to apply it [00:00].  _(src: ieZ--wMeSxE)_
+- Trading on confirmation yields fewer stop-losses [11:11].  _(src: ieZ--wMeSxE)_
+- Stuck to the plan (wait for US open momentum) despite being last (10th) with a ~$1,700 loss; did not flip direction [07:06].  _(src: ILYNUsfqTEs)_
+- Kept eyes on own screen, did not copy others; 'one direction, one trade, don't be afraid' [08:06].  _(src: ILYNUsfqTEs)_
+- Regret about not booking at ~$6,000-7,600 profit at a level; lost rank 1 by ~$30 at the end [08:06]-[10:09].  _(src: ILYNUsfqTEs)_
+- Don't mix 14 different concepts; pick a few favourites and execute them [06:07]-[07:09].  _(src: IOBoaM71MUA)_
+- Know your trader identity (sweep/trap vs retest) and do not switch mid-trade [17:19]-[18:21].  _(src: IOBoaM71MUA)_
+- Never be over-confident that a level cannot break; news can break it [17:19].  _(src: IOBoaM71MUA)_
+- Accept SL hits; learnings stay intact [19:22].  _(src: IOBoaM71MUA)_
+- Don't complicate by mixing four different things; keep it simple [07:08].  _(src: iTWMIaqYLJg)_
+- Learn yourself rather than depending only on VIP trade calls [05:07]-[06:08].  _(src: iTWMIaqYLJg)_
+- A 'good loss' is when rules were followed; trading is an art, not a science [05:05].  _(src: kbrLS_6TmQA)_
+- Without risk management one wrong trade wipes out many winners [06:06].  _(src: kbrLS_6TmQA)_
+- Focus on your own numbers, not the mentor's size [12:11].  _(src: kbrLS_6TmQA)_
+- Intraday traders should not take on swing traders' directional view; trade the intraday setup [05:06]-[06:06].  _(src: kE4g95uzqTc)_
+- Trading means saying no to the market ~8 out of 10 times; avoid buying/selling every 5 minutes [12:10].  _(src: mb0AeY9YyPg)_
+- Only trade when confident; if any other pattern forms or structure is unclear, do nothing [12:10], [15:16].  _(src: mb0AeY9YyPg)_
+- Most people sell late into lower lows after a crash and become exit liquidity; short at lower highs instead [17:17]-[19:19].  _(src: mb0AeY9YyPg)_
+- Intraday is called the least profitable style because excitement overrides logic; ~75% of forex traders lose [03:02]-[04:03].  _(src: mb0AeY9YyPg)_
+- Knowing too many concepts (FVG, OB, MSS, BSL/SSL) causes losses; keep it simple [36:38], [37:39].  _(src: mb0AeY9YyPg)_
+- Setup is more important than psychology; good psychology cannot survive daily losses [03:03].  _(src: nixQw4GKuOU)_
+- If no single high-win-rate setup, use about three setups with 40-60% win rate, fully tested on demo first [03:03].  _(src: nixQw4GKuOU)_
+- Do not rush to make money for loans/purchases; go back to demo until setup is fixed [04:04].  _(src: nixQw4GKuOU)_
+- Don't marry your setup; cut at the stop when price goes against you [04:04].  _(src: nixQw4GKuOU)_
+- After the trade is done (win or loss), close the computer and don't look at the market again that day [05:06].  _(src: nixQw4GKuOU)_
+- Losses are part of the process; don't change bias after one loss on the same day if setup persists [12:10].  _(src: rWBH5R8myU4)_
+- Assets often shake out retail before rallying [04:03].  _(src: rWBH5R8myU4)_
+- Over-risking to make all profit in a few days ruins sleep and weeks [13:12].  _(src: rWBH5R8myU4)_
+- Watching videos alone does not make anyone profitable; backtest examples, make notes, find your own examples, forward test live. [05:04]-[06:05]  _(src: T04vDiuAG4w)_
+- One indicator alone is not enough; combine indicator with a theory (levels, liquidity). [00:00]  _(src: T04vDiuAG4w)_
+- Once a trade is placed, relax; the outcome is up to the market [16:19].  _(src: TiAKZTYq0dY)_
+- Come in with a plan and believe your setups; ending the day with two stop-losses is acceptable [17:21].  _(src: TiAKZTYq0dY)_
+- Stop-loss hit then target reached produces strong emotions; accept emotionally and move on [12:15].  _(src: TiAKZTYq0dY)_
+- Discretionary trading relies on experience; for a relaxed career use fixed rule-based strategies with fixed session/timing rules [11:13].  _(src: TiAKZTYq0dY)_
+- Event (news) trading is called total gambling, no skill; anyone claiming to know the move is talking nonsense. [09:11]  _(src: UjAUyTUgG-I)_
+- Less is more; wait at your levels rather than trading in between. [10:13]  _(src: UjAUyTUgG-I)_
+- Market does not stop for you; accept the pressure of being a trader. [14:16]  _(src: UjAUyTUgG-I)_
+- Avoid watching P&L during the trade; it is the biggest source of pain [11:12].  _(src: URwSTeF5RJM)_
+- Expect results over a week/10 days/month, not daily; daily planning leads to demotivation [07:07].  _(src: URwSTeF5RJM)_
+- Holding style misses some targets but enables big winners [08:07].  _(src: URwSTeF5RJM)_
+- Plan must be clear in advance (where to hold, when to trail) [11:12].  _(src: URwSTeF5RJM)_
+- A planned, disciplined trade can still lose [19:29].  _(src: vQ33R1JwjFs)_
+- Even following rules you can be punished; profits and losses are part of trading life. [04:03]  _(src: wxirWNzVr28)_
+- Everything can be right and the stop can still be hit. [08:07]  _(src: wxirWNzVr28)_
+- Missing a big move creates regret that pushes overtrading; drop it and accept the market will give another opportunity [00:00]-[01:00].  _(src: YEmDA434atA)_
+- Accept whatever happens in trading [07:07].  _(src: YEmDA434atA)_
+- Accept losses on valid setups as normal for intraday traders. [02:02]  _(src: ZCioXqVCP9c)_
+- As a technical trader he only reads the current chart and changes view as market changes. [00:00]  _(src: ZCioXqVCP9c)_
+- Obvious support/resistance with many touches is where retail stops cluster; expect it to be hunted.  _(src: -0LWyewSWzw)_
+
+## Ideas to improve the platform (102)
+- Regime alert: Nifty weekly close at/below 200-week MA or below weekly lower Bollinger Band as long-term accumulation signal.  _(src: 03vmP-pS7AY)_
+- Add Nifty P/E valuation band (e.g. <=19-20x) as a fundamental filter for long-term buys.  _(src: 03vmP-pS7AY)_
+- Historical drawdown table cited: 2021-22 -17%, COVID -38%, 2018 -14%, commodity downturn -22%, 2010-11 debt crisis, GFC -60%, dot-com -53%/-39%.  _(src: 03vmP-pS7AY)_
+- Rule: no re-entry on same setup after stop-out.  _(src: 1UZ-_nwjSDY)_
+- Optional half-R exit if price fails to break the first nearby level.  _(src: 1UZ-_nwjSDY)_
+- Auto-plot previous day and previous week high/low as ERL levels and alert on wick sweeps.  _(src: 37uPX6Li-xE)_
+- Detect FVGs and count touches; flag the third tap after two respected touches.  _(src: 37uPX6Li-xE)_
+- CISD detector: body of first opposite-colour candle in the swing into a sweep, alert on close beyond it.  _(src: 37uPX6Li-xE)_
+- Session/kill zone tagging in IST (Asian 5:30-9:30, London 10:30-2:30, NY to 7:30, silver bullet 7:30-8:30 PM; macros 12:03-12:30, 1:33-2:00 PM, 6:20-6:40, 7:20-7:40, 8:20-8:40, 9:20-9:40, 10:40-11:00 PM) as signal filters.  _(src: 37uPX6Li-xE)_
+- Premium/discount filter: only longs below range 50%, shorts above.  _(src: 37uPX6Li-xE)_
+- SMT divergence scanner across correlated pairs (gold/silver, EURUSD/GBPUSD, Nasdaq/Dow).  _(src: 37uPX6Li-xE)_
+- Auto-draw 1h Fibonacci on latest confirmed swing and alert when price enters 50-61.8% zone.  _(src: 3gj7MbZ0vHs)_
+- Second-stage 5m trigger: sweep of zone + close back across level.  _(src: 3gj7MbZ0vHs)_
+- Track per-level hit statistics (38.2/50/61.8/78.6) to validate the claimed win rates.  _(src: 3gj7MbZ0vHs)_
+- Signal: bearish engulf of a bullish engulfing candle at session high after a news spike.  _(src: 6jiD-AwViKA)_
+- Combine heatmap/order-book liquidity with candle triggers.  _(src: 6jiD-AwViKA)_
+- Instrument-specific setup weighting: speaker claims retests work better on stock indices, while breakouts/traps/order blocks work better on gold.  _(src: 6npzNWbL9CY)_
+- OCO bracket signal when price is undecided after an N-pattern (buy above high / sell below last green candle low).  _(src: 6npzNWbL9CY)_
+- FVG 'proven' filter: only use HTF FVGs that have rejected price at least once without a close through.  _(src: 6npzNWbL9CY)_
+- Volatility regime filter for NIFTY to reduce targets/stops in sideways conditions.  _(src: 6npzNWbL9CY)_
+- Track trades-per-day and flag overtrading in a journal/analytics feature.  _(src: 7iQBKh-aGtc)_
+- Daily loss-streak stop rule (halt after N consecutive losses).  _(src: 7iQBKh-aGtc)_
+- Require candle close confirmation before signal fires (trader lost on a BTC trade entered pre-close). [21:23]  _(src: 9oGcdVP7kAI)_
+- Asset-specific behavior flag: gold signals should prefer pullback entries over breakout entries. [06:07]  _(src: 9oGcdVP7kAI)_
+- Skip signals when stop distance is too large relative to typical risk. [10:10]  _(src: 9oGcdVP7kAI)_
+- Daily stop-loss counter that halts signals after 2-3 losses. [24:29]  _(src: 9oGcdVP7kAI)_
+- Track 'extreme volume' bars and treat retests of their location as reaction zones. [16:17]  _(src: 9oGcdVP7kAI)_
+- Breakeven automation only after a new structural low/high, not at fixed R. [19:22]  _(src: 9oGcdVP7kAI)_
+- Absorption detector: high-volume candle at session open whose low is broken soon after -> trapped-buyer short signal.  _(src: 9sfHLfRgnZM)_
+- Scale-in-on-profit position manager with multiple TPs and trailing stop.  _(src: 9sfHLfRgnZM)_
+- Cross-asset confirmation (BTC with NASDAQ) for momentum shorts.  _(src: 9sfHLfRgnZM)_
+- Plot fixed-range volume profile (VAL/VAH/POC) over the latest consolidation as weekly levels; flag when price is outside value area (speaker says it rarely stays there).  _(src: a2I5lOYiV4s)_
+- Weekly 200 EMA proximity alert for indices.  _(src: a2I5lOYiV4s)_
+- Breakeven automation at 50% of target with configurable buffer.  _(src: a2I5lOYiV4s)_
+- Round-number failed-breakout detector for NIFTY.  _(src: a2I5lOYiV4s)_
+- Timeframe-specific confirmation: open-candle trigger on 1m, close-based trigger on 5m/15m.  _(src: bwDoe0lH0Dw)_
+- Breakeven rule at 50% of target with a buffer to avoid wick-outs.  _(src: bwDoe0lH0Dw)_
+- Nifty lesson: trigger immediately on liquidity sweep rather than waiting for round number [06:05].  _(src: bwDoe0lH0Dw)_
+- Event filter: avoid signals in the event minute and roughly 15-30 minutes after a major release (CPI) since the move is random. [15:23]  _(src: I76rHQoUOag)_
+- Daily candle read used by host: a candle with long lower wick (LPR, lower price rejection) is bullish intraday even if open≈close; equal doji would be neutral. [07:10]-[08:12]  _(src: I76rHQoUOag)_
+- Enforce risk-per-trade check before order placement (position size vs stop) to prevent sizing errors. [21:27]  _(src: I76rHQoUOag)_
+- If a futures data feed with aggressor-side volume is available (CME/COMEX, NSE tick data), compute per-bar delta and flag price/delta divergences at key levels.  _(src: ieZ--wMeSxE)_
+- Use delta divergence as a quality filter on existing reversal patterns (stars, hammers, sweeps).  _(src: ieZ--wMeSxE)_
+- Data quality note: retail broker (OANDA) volume ~80% representative vs exchange data.  _(src: ieZ--wMeSxE)_
+- Time-of-day session study tool: classify the pre-US-open 2-hour box (up / down-recover / consolidate) and report next-hour outcome statistics for BTC/ETH.  _(src: ILYNUsfqTEs)_
+- Use BTC as signal instrument and ETH as execution instrument for higher beta (ETH ~1.5x BTC moves per speaker).  _(src: ILYNUsfqTEs)_
+- Level engine: PDH/PDL (wick-based), CDH/CDL gated by day range >= 70-80% of daily ATR, VAH/VAL, HTF swing-extreme order blocks.  _(src: IOBoaM71MUA)_
+- Signal only on sweep-and-close-back, not on touch.  _(src: IOBoaM71MUA)_
+- Stop placement helper: add buffer beyond nearest round number.  _(src: IOBoaM71MUA)_
+- Session-open relevance flag: use prior open/close only for exchange-traded instruments (Nifty, NASDAQ), not 24h spot gold.  _(src: IOBoaM71MUA)_
+- Session high/low (London/Asia) sweeps described as 'very poor working' — deprioritise.  _(src: IOBoaM71MUA)_
+- Nifty level engine: PDH/PDL/PDC zone, equal highs/lows detector (>=2 touches), 1H swing pivots.  _(src: iTWMIaqYLJg)_
+- Block first 5m candle signals; reject plain breakout signals unless retest occurs.  _(src: iTWMIaqYLJg)_
+- Confluence score: number of liquidity levels + EMA/200 MA within a band.  _(src: iTWMIaqYLJg)_
+- Round-number target helper (e.g. nearest 50/100 Nifty points).  _(src: iTWMIaqYLJg)_
+- FVG 'respect' confirmation filter: require a rejection candle from the FVG before entry.  _(src: kbrLS_6TmQA)_
+- Auto stop-tightening when price reaches 50% of the distance to target.  _(src: kbrLS_6TmQA)_
+- Multi-timeframe zone stacking: higher-TF OB + 1m FVG.  _(src: kbrLS_6TmQA)_
+- Volume profile POC/VAH/VAL as target levels after consolidation breaks.  _(src: kbrLS_6TmQA)_
+- Weekly scan: price at 200 EMA plus lower Bollinger Band plus morning star pattern.  _(src: kbYrqnsQK2E)_
+- NIFTY 5m EMA50/EMA200 pullback signal with fixed point SL/TP, scaled by volatility regime.  _(src: kE4g95uzqTc)_
+- Track 'first breakout fails' statistics around previous-day low/high for NIFTY.  _(src: kE4g95uzqTc)_
+- Compare 15m-pattern entries vs 5m-refined entries for order block rejections.  _(src: kE4g95uzqTc)_
+- Use 15m swing structure as bias filter and 5m for entries; speaker claims 5m structure fails often while 15m rarely does.  _(src: mb0AeY9YyPg)_
+- Auto-detect zones from clustered swing pivots (>=3 touches) drawn body-to-wick as rectangles; alert on 4th touch with wick-rejection candle.  _(src: mb0AeY9YyPg)_
+- Candle classifier: power candle (large body), LPR (long lower wick), HPR (long upper wick) as confirmation flags.  _(src: mb0AeY9YyPg)_
+- Breakout filter: require N-shape (higher-low pullback) before trusting a level break; flag failed breakouts as liquidity-sweep reversal signals.  _(src: mb0AeY9YyPg)_
+- Pattern scanner for triple top/bottom rather than double.  _(src: mb0AeY9YyPg)_
+- Daily circuit breaker: block new signals after 3 stop-outs in a day.  _(src: nixQw4GKuOU)_
+- Mandatory hard stop on every signal.  _(src: nixQw4GKuOU)_
+- Track per-setup win rate and profit factor (speaker's own: 42% win rate, PF 1.3).  _(src: nixQw4GKuOU)_
+- Round-number liquidity sweep detector (e.g., gold 4300/4400).  _(src: rWBH5R8myU4)_
+- Confirmation-candle quality filter (reject breakout candles with large upper wicks).  _(src: rWBH5R8myU4)_
+- Drawdown-based position size reduction after losing streaks.  _(src: rWBH5R8myU4)_
+- VWAP side filter: suppress longs below VWAP and shorts above VWAP unless VWAP is the target. [03:02]  _(src: T04vDiuAG4w)_
+- Choose entry mode by distance from VWAP: near VWAP -> breakout/retest; far -> mean-reversion toward VWAP. [03:02]  _(src: T04vDiuAG4w)_
+- Default timeframe 5m for signals; offer 3m (aggressive) and 15m (slow) variants. [04:03]  _(src: T04vDiuAG4w)_
+- Use NIFTY index data (centralized NSE) for VWAP reliability. [00:00]  _(src: T04vDiuAG4w)_
+- Mentor workflow: write rules per strategy (opening range breakout, gold reversal, etc.), collect examples, compute win rate, cross-check it, then apply live; no big money before backtesting [11:13].  _(src: TiAKZTYq0dY)_
+- Higher timeframe (15m) trades suffered less from volatility than 1m trades in the same session [13:17].  _(src: TiAKZTYq0dY)_
+- Chart-quiz observations (host commentary): opening-session moves often trap; previous-day-low trap followed by previous-day-high and current-day-high breakout was a buy. [23:32]  _(src: UjAUyTUgG-I)_
+- Pre-market / low-volume session breakouts cannot be trusted. [26:34]  _(src: UjAUyTUgG-I)_
+- 1-minute timeframe signals are unreliable ('anything can happen on 1 min'); prefer a sensible timeframe like 5m/15m. [21:25]  _(src: UjAUyTUgG-I)_
+- Crude oil tends to keep following the higher-timeframe trend even after traps. [19:23]  _(src: UjAUyTUgG-I)_
+- Breakout and retest after a day-low sweep with an engulfing candle should be taken, not waited on. [15:19]  _(src: UjAUyTUgG-I)_
+- Flag news events (e.g. PPI) and suppress or separately handle signals around them.  _(src: UjAUyTUgG-I)_
+- Integrate liquidity heatmap and options GEX put/call support levels as target/stop references.  _(src: URwSTeF5RJM)_
+- Automatic position sizing from risk amount and stop distance.  _(src: URwSTeF5RJM)_
+- Trailing stop automation after first target.  _(src: URwSTeF5RJM)_
+- Backtest breakeven-after-T1 vs holding to T2 for gap-zone setups; author's experience suggests holding outperformed.  _(src: wxirWNzVr28)_
+- NFP/event filter: close or reduce positions before major releases to avoid slippage. [09:08]  _(src: wxirWNzVr28)_
+- Require higher-timeframe pattern to repeat on lower timeframe (5m preferred over 1m) before signalling. [08:07]  _(src: wxirWNzVr28)_
+- Volume-profile features (VAL/VAH/POC) combined with Fib levels as confluence zones. [01:00]  _(src: wxirWNzVr28)_
+- Regime note: after a fast move through a low-volume (non-consolidated) area into a high-volume area, expect slower price - reduce targets.  _(src: YEmDA434atA)_
+- Event filter: reduce expectations/position size before Fed rate decision.  _(src: YEmDA434atA)_
+- Instrument-specific strategy whitelist (e.g. only inverse H&S on Dow, only breakdown-retest on crude) based on per-instrument performance.  _(src: YEmDA434atA)_
+- Breaker-block detection as a signal feature. [07:08]  _(src: ZCioXqVCP9c)_
+- Bias filter from 1h wick rejection candle. [01:01]  _(src: ZCioXqVCP9c)_
+- Trap detection around PDC and round numbers (Nifty 100-point levels). [04:04]  _(src: ZCioXqVCP9c)_
+- Flag 'obvious' multi-touch levels as liquidity pools rather than entry levels; alert when swept into a demand zone.  _(src: -0LWyewSWzw)_
+- Show ATM option premium alongside the index and flag when the index holds its low while the option makes a new low (or vice versa) - needs option chain data.  _(src: qx16jIz1qjo)_
+- Mark previous day high/low automatically on intraday charts and alert on sweeps in the first hour.  _(src: qx16jIz1qjo)_
+
+## Caveats noted (111)
+- MA type inconsistent (says '200 moving average' then 'weekly EMA').  _(src: 03vmP-pS7AY)_
+- Drawdown/rally percentages quoted loosely and partly garbled in captions.  _(src: 03vmP-pS7AY)_
+- Promotional: Lemon broker referral, VIP channel, Telegram/YouTube options channel; disclaimer 'do your own research'.  _(src: 03vmP-pS7AY)_
+- Live discretionary scalping; most levels shown on screen only.  _(src: 1UZ-_nwjSDY)_
+- Heatmap, order-flow and gamma 'call wall' data not available from OHLCV.  _(src: 1UZ-_nwjSDY)_
+- Broker promotion (Superior) and channel promotion; dollar P&L claims not verifiable.  _(src: 1UZ-_nwjSDY)_
+- Most example trades are chart visuals; stop and target levels are rarely stated numerically.  _(src: 37uPX6Li-xE)_
+- Kill zone times are stated loosely and some appear garbled in captions (e.g., 'silver bullet 7:30 to 7:30', later 7:30-8:30 PM IST; NY kill zone 4:30 to 7:30 unclear AM/PM).  _(src: 37uPX6Li-xE)_
+- Internal range liquidity target definition is vague (any internal swing/BOS level).  _(src: 37uPX6Li-xE)_
+- Promotional segments for Zoom classes requiring funded accounts at referred brokers (Exness/Superior) and a VIP app section.  _(src: 37uPX6Li-xE)_
+- Speaker says the content is terminology for price action and that ICT may only be 30-40% useful to an individual trader.  _(src: 37uPX6Li-xE)_
+- Which swing to anchor is ambiguous; speaker says both classic (top-to-bottom) and 'new wave' anchors are OK.  _(src: 3gj7MbZ0vHs)_
+- Stop-loss rule not explicitly specified.  _(src: 3gj7MbZ0vHs)_
+- Win-rate figures are anecdotal estimates.  _(src: 3gj7MbZ0vHs)_
+- Promotes PDF via Telegram, WhatsApp community and Instagram.  _(src: 3gj7MbZ0vHs)_
+- Live clip; levels are visual; risk figures inconsistent ($2000 vs $15,000 risk vs $8000 for 10 lots).  _(src: 6jiD-AwViKA)_
+- Order-flow/heatmap inputs not available from OHLCV.  _(src: 6jiD-AwViKA)_
+- Broker promotion (Exness, Superior).  _(src: 6jiD-AwViKA)_
+- Most levels/zones are drawn on screen; many entries are visual.  _(src: 6npzNWbL9CY)_
+- Date of video not stated; market views are time-bound.  _(src: 6npzNWbL9CY)_
+- Promotion of Market Genius app, Telegram/WhatsApp communities and Traders Battle game show.  _(src: 6npzNWbL9CY)_
+- 'Second top' rule and 'N-pattern breakouts usually successful' are unquantified claims.  _(src: 6npzNWbL9CY)_
+- Story/promotional video; profit figures (2-3 lakh to 12-14 lakh) are self-reported.  _(src: 7iQBKh-aGtc)_
+- Mentions a Bollinger Band idea from a seminar (price below band tends to go up) only anecdotally, not as a taught rule [04:05].  _(src: 7iQBKh-aGtc)_
+- Levels and zones were drawn on screen; most rules depend on visual chart/heatmap reading.  _(src: 9oGcdVP7kAI)_
+- Profit figures in captions are garbled and inconsistent (17,000 / 1.17 lakh / 33,000 / 1 lakh).  _(src: 9oGcdVP7kAI)_
+- Promotes broker accounts (XNS/Exness, Superior), VIP website, Market Genius app and prop firm.  _(src: 9oGcdVP7kAI)_
+- Stop-loss sizes mentioned as rupee/dollar amounts, not price distances.  _(src: 9oGcdVP7kAI)_
+- Live-trading clip; entries largely visual and narrated in real time.  _(src: 9sfHLfRgnZM)_
+- Large profit claim ($130,000 / '$1.5 lakh+') and account/withdrawal display are promotional and unverified.  _(src: 9sfHLfRgnZM)_
+- Volume threshold for 'absorption' not quantified; heatmap data not available from OHLCV alone.  _(src: 9sfHLfRgnZM)_
+- Most entries/levels are drawn on screen; many are visual-only.  _(src: a2I5lOYiV4s)_
+- Several numbers are garbled in auto-captions (BTC bullish trigger level, gold POC, profit figures).  _(src: a2I5lOYiV4s)_
+- Heavy promotion: Market Genius app VIP trades, Exness/Superior/Lemon broker links, Telegram channels.  _(src: a2I5lOYiV4s)_
+- Market views are time-bound (October 2025).  _(src: a2I5lOYiV4s)_
+- Target for the 4031 breakdown sell is not spoken explicitly (visual).  _(src: bwDoe0lH0Dw)_
+- Stop-loss levels for reviewed trades mostly not stated.  _(src: bwDoe0lH0Dw)_
+- Heavy promotion: Funded Friday prop firm code, Market Genius VIP app, Telegram, broker giveaway (pridepool.in / Lemon).  _(src: bwDoe0lH0Dw)_
+- Entirely promotional (affiliate/IB partner change instructions, VIP access, Market Genius app).  _(src: fYXcAWFxyg0)_
+- Broker safety claims are the host's opinion, with an explicit financial interest.  _(src: fYXcAWFxyg0)_
+- Competition/entertainment episode; chart-guess answers refer to on-screen charts and are untestable.  _(src: I76rHQoUOag)_
+- No full entry setup is described for any scalp trade.  _(src: I76rHQoUOag)_
+- Some figures are garbled in captions (e.g. '$00' max loss).  _(src: I76rHQoUOag)_
+- Large portion is prize announcements and promotion of broker account via the host's IB, prop firm and crypto exchange.  _(src: I76rHQoUOag)_
+- Not testable on OHLCV-only data; requires footprint/delta data.  _(src: ieZ--wMeSxE)_
+- Examples were visual on charts; numbers shown (e.g. -730 delta, -20,000 delta) are illustrative.  _(src: ieZ--wMeSxE)_
+- Promotion for Telegram, Zoom classes, Exness/Superior referral accounts and a trade-copy app.  _(src: ieZ--wMeSxE)_
+- Competition approach (full leverage, no stop) is not a normal trading method.  _(src: ILYNUsfqTEs)_
+- The 70-80% statistic is from the speaker's own manual 2-month study, not verified.  _(src: ILYNUsfqTEs)_
+- Speaker states US market opens at 7:00 PM IST; actual US cash open is 7:00 PM IST only during US daylight time - window timing should be verified per date.  _(src: ILYNUsfqTEs)_
+- Large part of video is story, promotion of 'Traders Battle' series and community remarks.  _(src: ILYNUsfqTEs)_
+- ATR period not stated; default assumed by platform.  _(src: IOBoaM71MUA)_
+- Value area high/low and swing POC were listed but explanation deferred to another class.  _(src: IOBoaM71MUA)_
+- Order-block examples and many SL/target placements were visual only.  _(src: IOBoaM71MUA)_
+- Ends with promotion of Telegram channel and Exness/Superior broker referral accounts.  _(src: IOBoaM71MUA)_
+- Speaker admits uncertainty on whether liquidity below CDL is buy-side or sell-side [17:19].  _(src: IOBoaM71MUA)_
+- Stop-loss and exact target rules not explicitly stated.  _(src: iTWMIaqYLJg)_
+- EMA period not specified (200 MA mentioned).  _(src: iTWMIaqYLJg)_
+- Dates in captions ('22 Sept 2026', video shot 21 Oct) may be mis-transcribed.  _(src: iTWMIaqYLJg)_
+- Heavy promotion: Lemon broker, pridepool.in giveaway, VIP (claimed SEBI-registered) channel, Telegram PDF.  _(src: iTWMIaqYLJg)_
+- BTC levels in captions look garbled (82911/83510 vs 8830/79817); verify before use.  _(src: kbrLS_6TmQA)_
+- Many trade details are chart-visual; NIFTY P&L numbers are unclear in captions.  _(src: kbrLS_6TmQA)_
+- Speaker shows selected trades (not all losses).  _(src: kbrLS_6TmQA)_
+- Promotional content for Market Genius app VIP, free Telegram/WhatsApp, broker referral brokerage pool.  _(src: kbrLS_6TmQA)_
+- Primarily promotional (brokerage pool, laptop giveaway, VIP Telegram).  _(src: kbYrqnsQK2E)_
+- Reliance profit percentage garbled in captions.  _(src: kbYrqnsQK2E)_
+- Trade levels are chart-visual only.  _(src: kbYrqnsQK2E)_
+- Most levels are visual; gold/BTC weekly levels are not given numerically.  _(src: kE4g95uzqTc)_
+- Profit numbers are self-reported; heavy promotion (Market Genius VIP, Exness/Superior/Lemon brokers, Telegram, giveaways).  _(src: kE4g95uzqTc)_
+- The '14/35' and '20/43' points likely refer to option premium points, not explicitly clarified.  _(src: kE4g95uzqTc)_
+- Most examples are drawn on screen; exact levels, stop placements and targets per example are visual-only.  _(src: mb0AeY9YyPg)_
+- Exact candle thresholds for 'power candle', LPR, HPR not quantified.  _(src: mb0AeY9YyPg)_
+- Stop-loss buffer amounts are in gold $ points and given ad hoc.  _(src: mb0AeY9YyPg)_
+- Win-rate claims (8/10 vs 6/10) are illustrative statements, not backtested.  _(src: mb0AeY9YyPg)_
+- Contains broker promotion (account opening for Zoom classes/VIP trades) and a claim of making $1 lakh on a live stream.  _(src: mb0AeY9YyPg)_
+- P&L claims (about $1M all-time, $170k in 30 days) shown on screen, not verifiable from transcript.  _(src: nixQw4GKuOU)_
+- Speaker mentions 15 system strategies and one high-win-rate discretionary setup but does not describe them.  _(src: nixQw4GKuOU)_
+- Promotion of Telegram, VIP and Zoom classes.  _(src: nixQw4GKuOU)_
+- Price levels (gold 4300/4400 in September, BTC 82,410) are as captioned; date year unclear.  _(src: rWBH5R8myU4)_
+- Many targets and zones are chart-visual only.  _(src: rWBH5R8myU4)_
+- NIFTY P&L figures are unclear in captions.  _(src: rWBH5R8myU4)_
+- Promotional mentions of Telegram, premium community and live sessions.  _(src: rWBH5R8myU4)_
+- Examples are on-screen in a PDF; specific example dates (e.g. '4 June 2026' as captioned, 6 October) not verifiable from transcript.  _(src: T04vDiuAG4w)_
+- Stop-loss rule never explicitly stated.  _(src: T04vDiuAG4w)_
+- Promotes broker (account opening for free VIP Telegram, brokerage pool, laptop giveaway) and Telegram channel.  _(src: T04vDiuAG4w)_
+- Promotional reality-show content (Booming Bulls, broker demo account); most of the video is travel/entertainment.  _(src: TiAKZTYq0dY)_
+- All chart levels (order blocks, FVGs, Fibonacci golden ratio placement) were shown on screen and are not reproducible from transcript.  _(src: TiAKZTYq0dY)_
+- Contestant remarks are not vetted strategies; no performance statistics given.  _(src: TiAKZTYq0dY)_
+- Competition/entertainment episode; most content is travel, games and banter.  _(src: UjAUyTUgG-I)_
+- All chart-quiz reasoning refers to on-screen charts; not testable from transcript.  _(src: UjAUyTUgG-I)_
+- No complete entry/SL/target rule stated for any setup.  _(src: UjAUyTUgG-I)_
+- Ends with promotion to open a broker account via the host's IB link.  _(src: UjAUyTUgG-I)_
+- Live trading clip; rules are discretionary and depend on heatmap/GEX data not available in OHLCV.  _(src: URwSTeF5RJM)_
+- Profit figures inconsistent ($32k booked vs $64k title).  _(src: URwSTeF5RJM)_
+- Heavy broker promotion (Exness partner change, Superior, Market Genius VIP) and combative statements.  _(src: URwSTeF5RJM)_
+- A BTC long mentioned is from a system strategy not explained.  _(src: URwSTeF5RJM)_
+- Competition/entertainment episode; trade rationales are one-line descriptions by contestants, not taught rules.  _(src: vQ33R1JwjFs)_
+- Other contestant setups (order block rejection, head and shoulders, inverted H&S on Nasdaq 4H with pyramiding) are too vague to code.  _(src: vQ33R1JwjFs)_
+- Levels drawn on screen; numeric levels in captions are partly garbled (e.g. Bitcoin support).  _(src: wxirWNzVr28)_
+- Entry triggers often described loosely ('when market makes a high').  _(src: wxirWNzVr28)_
+- Stop-loss placement rarely stated precisely.  _(src: wxirWNzVr28)_
+- Promotes premium Indian-market community, free Telegram, Market Genius.  _(src: wxirWNzVr28)_
+- No numeric levels given for gold/BTC.  _(src: YEmDA434atA)_
+- Trade entries mostly visual; several stop/target details omitted.  _(src: YEmDA434atA)_
+- Promotion of Telegram/VIP website, Market Genius app, Lemon broker giveaways; profit claims (e.g. $130,000 BTC) unverified.  _(src: YEmDA434atA)_
+- Shot while travelling; levels shown on screen not fully described.  _(src: ZCioXqVCP9c)_
+- Stop/target specifics rarely stated.  _(src: ZCioXqVCP9c)_
+- Promotes Market Genius VIP, broker accounts, broker giveaway.  _(src: ZCioXqVCP9c)_
+- No spoken explanation captured (transcript blocked); rules inferred from on-screen labels and drawings.  _(src: -0LWyewSWzw)_
+- Audio has background music; Whisper transcript is partial. Exact entry wording inferred from frames + audio at 01:04-01:12.  _(src: qx16jIz1qjo)_
+- Single example day (10 Aug); no win-rate claimed.  _(src: qx16jIz1qjo)_

@@ -8,6 +8,7 @@ import Stock from "./pages/Stock";
 import News from "./pages/News";
 import Watchlist from "./pages/Watchlist";
 import Admin from "./pages/Admin";
+import Knowledge from "./pages/Knowledge";
 import { ReactNode } from "react";
 
 function Protected({ children, admin }: { children: ReactNode; admin?: boolean }) {
@@ -28,6 +29,7 @@ export default function App() {
       <Route path="/stock/:ticker" element={<Protected><Stock /></Protected>} />
       <Route path="/news" element={<Protected><News /></Protected>} />
       <Route path="/watchlist" element={<Protected><Watchlist /></Protected>} />
+      <Route path="/knowledge" element={<Protected><Knowledge /></Protected>} />
       <Route path="/admin" element={<Protected admin><Admin /></Protected>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -1,0 +1,2927 @@
+[
+ {
+  "name": "Nifty weekly 200 MA touch long-term buy",
+  "style": "long-term",
+  "timeframes": [
+   "1w"
+  ],
+  "indicators": [
+   "Moving average 200 (weekly)"
+  ],
+  "concepts": [
+   "mean reversion",
+   "buy the fear"
+  ],
+  "setup": "Nifty falls to its 200-period moving average on the weekly chart (rare event: ~2011, 2013, 2016, 2020 COVID, now).",
+  "entry": "Invest for the long term when the weekly 200 MA is reached; may still dip/consolidate a few weeks.",
+  "stop_loss": "None stated (long-term investing, no leverage).",
+  "target": "None stated; cites past rallies after such touches: ~62% (2016 low-to-high), 80-146% after COVID.",
+  "filters": "Long-term investment only; no gambling or leverage.",
+  "testable": true,
+  "code_hint": "weekly: ma=SMA(close,200) (speaker also says 'weekly EMA' later); signal when low<=ma*(1+tol) after prior period above; measure forward 52/104-week returns",
+  "claimed_performance": "Past touches followed by large rallies (62%, 80-146%); 'no guarantee'.",
+  "timestamp": "[01:05]-[03:06]",
+  "source": "boomingbulls__03vmP-pS7AY",
+  "source_title": "Should You Invest in the Stock Market Right Now?",
+  "usefulness": 3
+ },
+ {
+  "name": "Nifty weekly lower Bollinger Band bounce",
+  "style": "swing",
+  "timeframes": [
+   "1w"
+  ],
+  "indicators": [
+   "Bollinger Bands (middle band hidden; default settings implied)"
+  ],
+  "concepts": [
+   "oversold",
+   "mean reversion"
+  ],
+  "setup": "Nifty touches or closes below the lower Bollinger Band on the weekly chart (oversold).",
+  "entry": "Expect a bounce; can be used as a swing/long-term buying opportunity; takes weeks, not days.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated (historical bounces after lower-band touches).",
+  "filters": null,
+  "testable": true,
+  "code_hint": "weekly: bb=BB(close,20,2); signal when close<lower or low<=lower; evaluate forward returns over 4-26 weeks",
+  "claimed_performance": "Each lower-band touch historically gave a bounce (per speaker).",
+  "timestamp": "[03:06]-[04:08]",
+  "source": "boomingbulls__03vmP-pS7AY",
+  "source_title": "Should You Invest in the Stock Market Right Now?",
+  "usefulness": 3
+ },
+ {
+  "name": "Gold range breakout-retest long with breaker block scale-in (1m scalp)",
+  "style": "scalping",
+  "timeframes": [
+   "1m",
+   "5m",
+   "1h"
+  ],
+  "indicators": [
+   "liquidity heatmap",
+   "order flow / delta",
+   "gamma call wall",
+   "volume"
+  ],
+  "concepts": [
+   "range breakout",
+   "retest",
+   "liquidity sweep",
+   "order block",
+   "breaker block",
+   "fair value gap",
+   "absorption"
+  ],
+  "setup": "Gold ranged all day, broke out of the range high/low and retested; liquidity grabbed below; bias bullish. Price action, order flow and heatmap (more liquidity above) all pointed to buy, despite a visible 5m double-top 'sell setup'.",
+  "entry": "Wait for a green candle to close at the level, then enter on break of that candle's high; small initial quantity. Add quantity above a marked line / when the 1m order block breaks and becomes a breaker block, and again on its retest.",
+  "stop_loss": "Initially below the level; later moved to breakeven, then deliberately widened ~$2 below the liquidity low (treated as the 'genuine' SL) because price was hunting liquidity — re-entry after a stop-out was ruled out, so $2 extra was preferred over a second $5 SL.",
+  "target": "Heatmap liquidity above (~4152, 4157, '$5 above'), day high; book partially, then trail on 5m retest levels / FVG that should not break.",
+  "filters": "US market opening time; plan for possibly two SLs on breakouts because stops get hunted before breakouts.",
+  "testable": false,
+  "code_hint": "Discretionary; relies on heatmap, order flow and on-screen levels. Only the generic 'enter on break of high of a green confirmation candle at level' piece is codable.",
+  "claimed_performance": "Trade made roughly $40k-60k+ (title claims $60,000+); speaker says this kind of hold-through usually fails for him '99% of times'.",
+  "timestamp": "[03:02]-[20:22]",
+  "source": "boomingbulls__1UZ-_nwjSDY",
+  "source_title": "Psychology Behind My $60,000+ Gold Trade.",
+  "usefulness": 2
+ },
+ {
+  "name": "Half stop-loss cut on failed sweep short (NQ 1m)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "support near entry"
+  ],
+  "setup": "Short NQ after liquidity hunt above zones and retest; an important support lies right near the entry.",
+  "entry": "Sell on the retest after sweep (speaker admits slightly early entry).",
+  "stop_loss": "Original at the sweep high; if price fails to break the nearby support, cut at half SL rather than waiting.",
+  "target": "Break of that support is the target trigger.",
+  "filters": "US market open timing.",
+  "testable": false,
+  "code_hint": "Levels visual; the half-SL rule could be coded as: exit at -0.5R if price fails to break first support within N bars.",
+  "claimed_performance": "This instance lost (~$4,000 half SL).",
+  "timestamp": "[00:00]-[02:01]",
+  "source": "boomingbulls__1UZ-_nwjSDY",
+  "source_title": "Psychology Behind My $60,000+ Gold Trade.",
+  "usefulness": 2
+ },
+ {
+  "name": "Previous day/week high-low (ERL) sweep to internal range liquidity (IRL)",
+  "style": "intraday",
+  "timeframes": [
+   "15m",
+   "5m",
+   "1m"
+  ],
+  "indicators": [
+   "previous day high/low",
+   "previous week high/low"
+  ],
+  "concepts": [
+   "external range liquidity",
+   "internal range liquidity",
+   "draw on liquidity",
+   "liquidity sweep"
+  ],
+  "setup": "Mark previous day high and low (and previous week high/low, most useful on Monday-Tuesday) as external range liquidity. Market sweeps that level (a wick sweep is acceptable).",
+  "entry": "After the ERL level is swept, take the reversal trade (short after PDH/PWH sweep, long after PDL/PWL sweep), either immediately or on a pullback into an order block/FVG.",
+  "stop_loss": "Beyond the sweep (implied; shown on chart, not stated numerically).",
+  "target": "The nearest internal range liquidity level inside the range; example trade shown was 1:2 RR. One trade per move; then build a new trade.",
+  "filters": "Levels often get swept in London or Asian session (useful for early-morning trading in India). Speaker says draw-on-liquidity behaviour holds roughly 60-70% of the time.",
+  "testable": true,
+  "code_hint": "if high > prev_day_high and close < prev_day_high (wick sweep on 15m): short; target = most recent internal swing low inside the prior range; stop = sweep high; mirror for PDL. Same with prev_week high/low.",
+  "claimed_performance": "Draw on liquidity cycle works about 60-70% of the time (not 100%).",
+  "timestamp": "[08:11]",
+  "source": "boomingbulls__37uPX6Li-xE",
+  "source_title": "Complete ICT Trading Guide for Beginners",
+  "usefulness": 4
+ },
+ {
+  "name": "Fair value gap retest entry (with 2-respect rule on 1m/5m)",
+  "style": "intraday",
+  "timeframes": [
+   "1m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "fair value gap",
+   "imbalance"
+  ],
+  "setup": "Three-candle pattern: bullish FVG exists when candle 3's low wick is above candle 1's high wick (space between them); bearish is the mirror. Only unfilled gaps count. Some FVGs may be drawn body-to-body.",
+  "entry": "Buy when price enters the bullish FVG (around its 50% shown). Advanced rule: on 1m/5m do not buy the first or second touch; if the FVG has held (been respected) twice, the third or fourth tap that sweeps those two touches without fully invalidating the FVG is the trade.",
+  "stop_loss": "Below the FVG (for bullish).",
+  "target": "Not numerically stated; shown on chart.",
+  "filters": "Speaker trades 1m and 5m by default.",
+  "testable": true,
+  "code_hint": "bull_fvg if low[i] > high[i-2]; zone=[high[i-2], low[i]]; count touches; enter long on touch #3 if price never closed below zone low; stop = zone low - buffer.",
+  "claimed_performance": null,
+  "timestamp": "[20:28]",
+  "source": "boomingbulls__37uPX6Li-xE",
+  "source_title": "Complete ICT Trading Guide for Beginners",
+  "usefulness": 4
+ },
+ {
+  "name": "Order block (FVG-backed) in discount",
+  "style": "intraday",
+  "timeframes": [
+   "1m",
+   "5m"
+  ],
+  "indicators": [
+   "Fibonacci 50% (premium/discount)"
+  ],
+  "concepts": [
+   "order block",
+   "fair value gap",
+   "premium and discount"
+  ],
+  "setup": "Order block = candle 1 of a three-candle FVG (speaker focuses only on OBs that come with an FVG). Range high/low marked; buy only in the discount half (below 50%) of the range, sell only in premium.",
+  "entry": "Buy when price returns into a bullish OB located in the discount zone. Advanced: within the OB, the high-quality entry is its discount half (below OB 50%); let price test or sweep that lower half.",
+  "stop_loss": "Not explicitly stated (below OB implied).",
+  "target": "Not stated numerically.",
+  "filters": "If the OB forms in premium, avoid the trade or cut risk. Premium trades: skip them deliberately.",
+  "testable": true,
+  "code_hint": "ob = candle[i-2] when FVG forms at i; require ob_mid < (range_high+range_low)/2 for longs; limit buy at ob 50%; stop below ob low.",
+  "claimed_performance": "Premium trades would only be missed 1-2 out of 10 times.",
+  "timestamp": "[23:31]",
+  "source": "boomingbulls__37uPX6Li-xE",
+  "source_title": "Complete ICT Trading Guide for Beginners",
+  "usefulness": 4
+ },
+ {
+  "name": "Inverse fair value gap (IFVG) confirmation",
+  "style": "intraday",
+  "timeframes": [
+   "1m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "inverse fair value gap",
+   "CISD",
+   "market structure shift"
+  ],
+  "setup": "A bearish FVG that was expected to push price down is broken (closed through) upward, or a bullish FVG is broken downward. Used when trader already has a directional bias from other factors.",
+  "entry": "Enter in the direction of the break, on the retest of the broken FVG or directly on the break when bias is already set.",
+  "stop_loss": "Beyond the candle that broke the FVG.",
+  "target": "Not stated.",
+  "filters": "Acts as confirmation for an existing bias; usually a retest occurs.",
+  "testable": true,
+  "code_hint": "bear_fvg zone; if close > zone_high: mark bullish IFVG; long on retest of zone_high; stop below breaking candle low.",
+  "claimed_performance": null,
+  "timestamp": "[27:38]",
+  "source": "boomingbulls__37uPX6Li-xE",
+  "source_title": "Complete ICT Trading Guide for Beginners",
+  "usefulness": 4
+ },
+ {
+  "name": "Breaker block retest",
+  "style": "intraday",
+  "timeframes": [
+   "1m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "breaker block",
+   "order block"
+  ],
+  "setup": "A bullish order block fails (price breaks below it) or a bearish order block fails (price breaks above it); the OB flips role.",
+  "entry": "Trade in break direction on retest of the broken OB, or directly on the breakout.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "Retest is safer: fewer trades but higher quality/win rate; direct breakout entry gives some extra targets but lower win rate.",
+  "testable": true,
+  "code_hint": "if close < bullish_ob_low: breaker; short when price retraces to ob_low and rejects.",
+  "claimed_performance": "Win rate is definitely lower without waiting for the retest.",
+  "timestamp": "[28:40]",
+  "source": "boomingbulls__37uPX6Li-xE",
+  "source_title": "Complete ICT Trading Guide for Beginners",
+  "usefulness": 4
+ },
+ {
+  "name": "CISD reversal after liquidity sweep",
+  "style": "intraday",
+  "timeframes": [
+   "1m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "change in state of delivery",
+   "liquidity sweep",
+   "fair value gap",
+   "MSS"
+  ],
+  "setup": "Liquidity (e.g., ERL swing high) is swept. In the swing that delivered price into the sweep, find the first candle of the opposite colour (for a short after a high sweep: the first red candle of the rally; for a long after a low sweep: the first green candle of the decline).",
+  "entry": "Mark a line at that candle's body (not wick). CISD is confirmed only when a candle CLOSES beyond that body line. Then either enter immediately (larger stop) or wait for the FVG created by the move and enter on its retest (smaller stop, preferred).",
+  "stop_loss": "Above/below the sweep, or tighter at the FVG; exact placement shown on chart.",
+  "target": "Not numerically stated (same target in both entry variants).",
+  "filters": "CISD uses candle body; MSS is the wick-based version (a wick touch counts) and is treated as practically the same.",
+  "testable": true,
+  "code_hint": "after high sweep at bar s: find first bearish candle k in the up-swing before s; line=open[k] (body); if close < line: CISD short; wait for bearish FVG in that leg and short on retest; stop above sweep high.",
+  "claimed_performance": null,
+  "timestamp": "[30:42]",
+  "source": "boomingbulls__37uPX6Li-xE",
+  "source_title": "Complete ICT Trading Guide for Beginners",
+  "usefulness": 4
+ },
+ {
+  "name": "Inducement hunt then order block entry",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "inducement",
+   "break of structure",
+   "order block"
+  ],
+  "setup": "Identify where a break of structure (wick-based) occurred; mark the low of the swing that produced that BOS as the inducement level.",
+  "entry": "Do not trade until the inducement level is hunted (swept). After it is swept, look for a long from a deeper order block support.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "No trade before inducement level is taken.",
+  "testable": true,
+  "code_hint": "on bullish BOS, inducement = low of the swing leg that broke structure; wait until low < inducement; then long on touch of nearest bullish OB below.",
+  "claimed_performance": null,
+  "timestamp": "[34:47]",
+  "source": "boomingbulls__37uPX6Li-xE",
+  "source_title": "Complete ICT Trading Guide for Beginners",
+  "usefulness": 4
+ },
+ {
+  "name": "SMT divergence between correlated assets",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "SMT divergence",
+   "correlation"
+  ],
+  "setup": "Compare two correlated assets (gold vs silver, EURUSD vs GBPUSD, Nasdaq vs Dow Jones). One makes a higher high while the other makes a lower high (or mirror at lows).",
+  "entry": "Take the reversal expecting a bigger move; the less liquid asset (silver, Dow) tends to show the divergence first.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated; 'big moves'.",
+  "filters": "Not 100% reliable.",
+  "testable": true,
+  "code_hint": "if assetA makes new swing high and assetB fails to exceed its prior swing high in same window: bearish SMT -> short signal.",
+  "claimed_performance": "Does not work 100% of the time.",
+  "timestamp": "[37:53]",
+  "source": "boomingbulls__37uPX6Li-xE",
+  "source_title": "Complete ICT Trading Guide for Beginners",
+  "usefulness": 4
+ },
+ {
+  "name": "Optimal trade entry (OTE) 0.705-0.79 Fibonacci",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [
+   "Fibonacci 0.705",
+   "Fibonacci 0.79"
+  ],
+  "concepts": [
+   "optimal trade entry",
+   "extreme discount"
+  ],
+  "setup": "Draw Fibonacci on the range; ignore the 61.8% golden zone.",
+  "entry": "Buy (or sell) only when price retraces into 0.705-0.79 of the range.",
+  "stop_loss": "Beyond the range extreme (shown as ~90-100 pips in example).",
+  "target": "At least 1:2; example reached about 430 pips vs ~90-100 pip risk.",
+  "filters": "Fewer but higher-quality trades; suits patient traders (example setup took ~3 days).",
+  "testable": true,
+  "code_hint": "swing range lo..hi; long limit when price in [hi-0.79*(hi-lo), hi-0.705*(hi-lo)]; stop below lo; target >= 2R.",
+  "claimed_performance": "Example: risk ~90-100 pips, target ~430 pips.",
+  "timestamp": "[42:06]",
+  "source": "boomingbulls__37uPX6Li-xE",
+  "source_title": "Complete ICT Trading Guide for Beginners",
+  "usefulness": 4
+ },
+ {
+  "name": "Unicorn model / Silver bullet",
+  "style": "intraday",
+  "timeframes": [
+   "1m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "market structure shift",
+   "displacement",
+   "fair value gap",
+   "order block",
+   "breaker block"
+  ],
+  "setup": "Step 1: liquidity sweep of a swing. Step 2: market structure shift (wick-based MSS, or CISD/CHoCH) Step 3: the shift happens with displacement (mostly large same-colour candles).",
+  "entry": "Enter on the retest of an FVG (or order block) left by the displacement leg; if several FVGs, use the one that is respected.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "Silver bullet = the same model occurring within 7:30-8:30 PM IST window, considered higher probability.",
+  "testable": true,
+  "code_hint": "sweep of swing high -> within N bars close below last swing low with >=k large bearish candles -> short limit at nearest bearish FVG in that leg; silver bullet: only if setup time between 19:30-20:30 IST.",
+  "claimed_performance": "Silver bullet setups described as very high probability.",
+  "timestamp": "[50:19]",
+  "source": "boomingbulls__37uPX6Li-xE",
+  "source_title": "Complete ICT Trading Guide for Beginners",
+  "usefulness": 4
+ },
+ {
+  "name": "Turtle soup (wick liquidity sweep)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "turtle soup",
+   "liquidity sweep"
+  ],
+  "setup": "Price wicks beyond a liquidity level but closes back on the other side of it.",
+  "entry": "Implied reversal trade; no explicit entry rule given.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": null,
+  "testable": true,
+  "code_hint": "high > level and close < level => bearish turtle soup signal.",
+  "claimed_performance": null,
+  "timestamp": "[49:18]",
+  "source": "boomingbulls__37uPX6Li-xE",
+  "source_title": "Complete ICT Trading Guide for Beginners",
+  "usefulness": 4
+ },
+ {
+  "name": "1H Fibonacci golden zone (50-61.8%) retracement with lower-timeframe sweep entry",
+  "style": "intraday",
+  "timeframes": [
+   "1h",
+   "15m",
+   "5m"
+  ],
+  "indicators": [
+   "Fibonacci retracement (0, 0.382, 0.5, 0.618, 0.786, 1)"
+  ],
+  "concepts": [
+   "retracement/pullback",
+   "golden zone",
+   "liquidity sweep",
+   "double top/bottom",
+   "trap",
+   "higher-timeframe bias"
+  ],
+  "setup": "Take trend bias from the 1-hour chart. Draw Fib on the last clear swing wick to wick: downtrend from swing high to swing low; uptrend from swing low to swing high. Use default settings, disable levels above 1 and 0.236. Wait for price to retrace into 50%-61.8%.",
+  "entry": "At the 50-61.8% zone shift to 5m (or 15m) and enter only on confirmation: liquidity sweep of the zone, double top/bottom, a trap, or a candle closing back below (for shorts) / above (for longs) the level after sweeping it. Example: crude oil 50% gave no support -> SL; then 61.8% was swept and the buy hit full target. Alternatively after HTF zone, wait for break of a level and FVG/price-action retest on 15m to buy.",
+  "stop_loss": "Not stated numerically; beyond the sweep/zone (examples visual).",
+  "target": "Back toward the swing extreme (new low in downtrend / prior high in uptrend) or beyond.",
+  "filters": "Skip 38.2% (approx 5-6 of 10 hit SL) and 78.6% (rare, about once a week). Use only on 1h (15m possible); lower timeframes are dominated by liquidity sweeps. Opportunities about once every 2-3 days per instrument; use multiple watchlists.",
+  "testable": true,
+  "code_hint": "On 1h detect last swing (pivot high/low). If downtrend: fib from swing_high to swing_low; zone=[low+0.5*(H-L), low+0.618*(H-L)]. On 5m: short when high enters/sweeps zone and a candle closes back below 0.5 (or below swept level); sl=above sweep high (or above 0.618/0.786); tp=swing_low. Mirror for longs.",
+  "claimed_performance": "50-61.8% zone: roughly 3 of 10 trades hit SL; 38.2%: maybe 5-6 of 10 SL; 61.8% currently has the best win rate in his examples.",
+  "timestamp": "[01:00]-[10:05], examples [10:05]-[14:07]",
+  "source": "boomingbulls__3gj7MbZ0vHs",
+  "source_title": "Fibonacci Trading Strategy 2026 || Masterclass",
+  "usefulness": 4
+ },
+ {
+  "name": "Fade news-driven breakout at extreme top: engulf the bullish engulfing",
+  "style": "intraday",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "liquidity heatmap",
+   "order flow (passive vs aggressive orders)"
+  ],
+  "concepts": [
+   "liquidity hunt",
+   "trap",
+   "engulfing candle",
+   "order block"
+  ],
+  "setup": "Gold breaks out technically while news is positive (where traders get trapped); price reaches a heatmap liquidity cluster/top with many passive buy orders resting.",
+  "entry": "Sell only when price closes below the red line (low of the bullish engulfing candle), i.e., the engulfing candle is itself engulfed, even if by multiple candles. Placed as a 10-lot sell. Add 5 lots if price returns to an order block above.",
+  "stop_loss": "About $6-8 above (day's top); ~$8000 risk on 10 lots; SL kept in system during news.",
+  "target": "TP left open; trailing stop (blue line) used; booked at a liquidity area after a large move.",
+  "filters": "Do nothing (neither buy nor sell) until the red line breaks. Do not change the trade because of news (e.g., Trump live).",
+  "testable": true,
+  "code_hint": "after bullish engulfing candle E at new intraday high: short when close < low[E]; stop = high of day + buffer; trail stop by swing highs.",
+  "claimed_performance": "$100k booked on Exness with ~$2000-15000 risk stated; $25k on Superior; total ~$125k.",
+  "timestamp": "[04:03]",
+  "source": "boomingbulls__6jiD-AwViKA",
+  "source_title": "Psychology Behind My $125,000 Gold Trade || Live Trading",
+  "usefulness": 2
+ },
+ {
+  "name": "Nasdaq short at resistance with stop at day high",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "resistance"
+  ],
+  "setup": "Price trades above a marked resistance after US open.",
+  "entry": "Sell when price taps the level and moves back inside.",
+  "stop_loss": "At the day's high.",
+  "target": "Not stated; trade was moved to breakeven/zero and stopped.",
+  "filters": "After US market open.",
+  "testable": false,
+  "code_hint": "Resistance level visual only.",
+  "claimed_performance": null,
+  "timestamp": "[01:00]",
+  "source": "boomingbulls__6jiD-AwViKA",
+  "source_title": "Psychology Behind My $125,000 Gold Trade || Live Trading",
+  "usefulness": 2
+ },
+ {
+  "name": "Small gold breakout scalp on new high",
+  "style": "scalping",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "breakout"
+  ],
+  "setup": "Gold near a high before US open.",
+  "entry": "Long only on a new high.",
+  "stop_loss": "About $3-5.",
+  "target": "About $6-7 (1:2).",
+  "filters": "Small quantity.",
+  "testable": true,
+  "code_hint": "long when high > session high; SL 3, TP 6-7 (gold dollars).",
+  "claimed_performance": null,
+  "timestamp": "[00:00]",
+  "source": "boomingbulls__6jiD-AwViKA",
+  "source_title": "Psychology Behind My $125,000 Gold Trade || Live Trading",
+  "usefulness": 2
+ },
+ {
+  "name": "Sniper entry (liquidity sweep into order block, break of doji high)",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "order block",
+   "doji",
+   "confirmation"
+  ],
+  "setup": "Order block marked. Price first sweeps liquidity, then reaches the order block.",
+  "entry": "On the lower timeframe a doji forms at the order block; buy only when a following candle breaks the doji's high (do not enter early on hope; wait through any red shake-out candle).",
+  "stop_loss": "At the proper low of the setup (not stingy).",
+  "target": "Not stated (example stopped out).",
+  "filters": "Said to work well in gold; stock indices respect retests more.",
+  "testable": true,
+  "code_hint": "Define bullish OB = last down candle before impulsive up move; require prior sweep of a swing low; when price enters OB and a doji (body < 0.1*range) prints, place buy stop at doji high; SL = setup low.",
+  "claimed_performance": "Example trade hit stop loss; speaker calls this normal.",
+  "timestamp": "[05:06]-[06:08]",
+  "source": "boomingbulls__6npzNWbL9CY",
+  "source_title": "Best Trading Setups This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Trend line 3rd touch + proven HTF FVG, LTF low-break short",
+  "style": "intraday",
+  "timeframes": [
+   "1h",
+   "15m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "trend line third touch",
+   "lower highs",
+   "fair value gap",
+   "head and shoulders",
+   "break of low",
+   "retest"
+  ],
+  "setup": "On 1h, a descending trend line gets its 3rd touch (lower highs) AND price is at a higher-timeframe (min 15m/1h) bearish FVG that has already proven itself (price enters and gets rejected repeatedly without closing through). Two confirmations required.",
+  "entry": "Drop to the small timeframe; after a head-and-shoulders-like structure, short when the low breaks (or on the retest, then on the next new low).",
+  "stop_loss": "Not specified (visual).",
+  "target": "Not specified; reached quickly.",
+  "filters": "Speaker says first-touch FVGs on small timeframes usually do not work; use only HTF FVGs that have proven to hold.",
+  "testable": true,
+  "code_hint": "1h: fit line through 2 prior swing highs, flag 3rd touch; 1h bearish FVG with >=2 rejections (wick into gap, close below). 5m: short on close below last swing low; SL above recent swing high; TP 2R.",
+  "claimed_performance": null,
+  "timestamp": "[07:10]-[08:12]",
+  "source": "boomingbulls__6npzNWbL9CY",
+  "source_title": "Best Trading Setups This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Fibonacci 50/61.8 rejection short in bearish market (NIFTY)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "Fibonacci"
+  ],
+  "concepts": [
+   "Fibonacci retracement",
+   "zone",
+   "rejection candle",
+   "gap down"
+  ],
+  "setup": "Market bearish (e.g. opened lower / after a fall). Don't sell at the lows; don't buy pullbacks. Draw Fibonacci on the fall; only trade if price reaches the 50% or 61.8% zone (which also coincides with a marked zone).",
+  "entry": "At the 50/61.8 zone, short (buy puts) after a 5m bearish rejection candle / doji, or a red candle close.",
+  "stop_loss": "Not specified (above zone implied).",
+  "target": "Not specified; one example made ~3,100, another stopped out in sideways chop.",
+  "filters": "Sideways low-volatility NIFTY caused losses; plan to use smaller timeframe, smaller stops and targets until volatility returns.",
+  "testable": true,
+  "code_hint": "Identify last swing high->low leg; zone = 0.5-0.618 retracement; when high enters zone and bar closes red with upper wick, short; SL above 0.786 or bar high; TP = swing low / 2R.",
+  "claimed_performance": "One win (~3,100), one loss in NIFTY that week.",
+  "timestamp": "[09:12], [13:15]-[14:16]",
+  "source": "boomingbulls__6npzNWbL9CY",
+  "source_title": "Best Trading Setups This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Wait for second top; trade break of N-pattern either way",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "second top",
+   "N-pattern",
+   "breakout",
+   "order block"
+  ],
+  "setup": "Never short the first top; wait to see if a second top forms. When bias is bullish (order block support held, sniper entry earlier) and price makes a new high with an N-shape followed by a confusing red candle.",
+  "entry": "Instead of predicting, draw a buy line above the high and a sell line below the low of the last green candle; take whichever breaks (example: buy on breakout).",
+  "stop_loss": "Not specified.",
+  "target": "Not specified; such breakouts after N-pattern said to be usually very successful.",
+  "filters": "Bias bullish from order block.",
+  "testable": true,
+  "code_hint": "OCO: buy stop above recent high, sell stop below low of last green candle; cancel other on fill; SL = opposite line.",
+  "claimed_performance": "Speaker: breakouts like this are usually very successful.",
+  "timestamp": "[09:12]-[11:14]",
+  "source": "boomingbulls__6npzNWbL9CY",
+  "source_title": "Best Trading Setups This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Order-block retest short in stock index (Dow Jones)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "retest",
+   "order block",
+   "break of low"
+  ],
+  "setup": "Bearish market falls, then retests up into an order block.",
+  "entry": "Sell at the order block retest / when a new low breaks.",
+  "stop_loss": "Not specified.",
+  "target": "Booked after breakdown following a short sideways phase.",
+  "filters": "Speaker: stock indices (India/US) respect retests well; gold respects retests less, and breakouts, traps, sniper entries and order blocks work better in gold.",
+  "testable": true,
+  "code_hint": "After bearish BOS, wait for return into bearish OB; short on close below prior minor low; SL above OB.",
+  "claimed_performance": null,
+  "timestamp": "[11:14]-[12:15]",
+  "source": "boomingbulls__6npzNWbL9CY",
+  "source_title": "Best Trading Setups This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Morning star at zone / Fib golden zone buy",
+  "style": "intraday",
+  "timeframes": [
+   "1h",
+   "5m"
+  ],
+  "indicators": [
+   "Fibonacci"
+  ],
+  "concepts": [
+   "morning star",
+   "zone",
+   "golden zone"
+  ],
+  "setup": "Zone built from wick/body touches, or hourly Fib golden zone level.",
+  "entry": "Buy if a morning star forms and its high breaks (one entry taken at the open).",
+  "stop_loss": "Below the setup; tightened after move (one exited at breakeven, one hit stop).",
+  "target": "Not specified.",
+  "filters": "None stated.",
+  "testable": true,
+  "code_hint": "Morning star at zone low -> buy stop above third candle high; SL below pattern low.",
+  "claimed_performance": "Both examples failed (one breakeven, one stop loss); speaker says roughly 5-7 out of 10 hit target, it is a risk-reward game.",
+  "timestamp": "[06:08]-[07:10], [12:15]",
+  "source": "boomingbulls__6npzNWbL9CY",
+  "source_title": "Best Trading Setups This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Gold pullback sell after breakout failure in downtrend (break of candle low)",
+  "style": "intraday",
+  "timeframes": [
+   "1d",
+   "5m",
+   "1m"
+  ],
+  "indicators": [
+   "volume",
+   "liquidity heatmap"
+  ],
+  "concepts": [
+   "trend following",
+   "breakout failure",
+   "order block",
+   "fair value gap",
+   "liquidity",
+   "retest of high-volume zone",
+   "lower high"
+  ],
+  "setup": "Gold in a downtrend with sell bias (daily breakdown, marked supply zones/order block). Wait for a pullback up into a level where extreme seller volume previously appeared; a bullish 'lollipop' candle tempts buyers. A breakout then breakout-failure occurs at the level.",
+  "entry": "Sell when price breaks the low of the failure candle (he waited for the candle to close before adding size).",
+  "stop_loss": "Above the pullback swing with extra space for liquidity hunts and spread; ~stated risk around 3000 on 5 lots. Do not trail tight early.",
+  "target": "Initial 1:2, then hold for liquidity target (3430 gold, which was hit). Move to breakeven only after price breaks the zone / makes a new low; afterwards trail.",
+  "filters": "Trade with the trend; gold works best on pullbacks, rarely on breakouts/breakdowns; around US market open; skip if price builds good action above and then directly breaks the low (would not trade, wait).",
+  "testable": false,
+  "code_hint": "Partially codable: downtrend (e.g. lower highs) + pullback into prior high-volume bar zone + bullish candle followed by close below its low => short; SL above pullback high + buffer; TP 2R or prior liquidity. Volume-heatmap liquidity levels and visual zones not reproducible from OHLCV.",
+  "claimed_performance": "Booked about 1.17 lakh on 40 lots and 33,000 on 10 lots on this trade (verbatim figures in captions are inconsistent).",
+  "timestamp": "[14:13]-[20:23]",
+  "source": "boomingbulls__9oGcdVP7kAI",
+  "source_title": "Psychology Behind My $1,40,000+ Gold & Bitcoin Trade",
+  "usefulness": 3
+ },
+ {
+  "name": "Retest + lower high + breakdown short (gold, last trade)",
+  "style": "intraday",
+  "timeframes": [
+   "1m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "retest",
+   "lower high",
+   "breakdown"
+  ],
+  "setup": "After a big fall, price returns to retest the same point and forms a lower high.",
+  "entry": "Short on breakdown after the lower high.",
+  "stop_loss": "Very small stop (stated ~28,000 INR risk, framed as 'can I afford to give this').",
+  "target": "1:2 to 1:3 / 1:2.5, trailing.",
+  "filters": "Taken as a risky last trade funded from day's profits; if stopped (third SL) he shuts down for the day.",
+  "testable": true,
+  "code_hint": "After large down impulse: detect pullback to breakdown level forming lower high; enter short on close below pullback low; SL above lower high; TP 2-3R.",
+  "claimed_performance": null,
+  "timestamp": "[23:27]-[24:29]",
+  "source": "boomingbulls__9oGcdVP7kAI",
+  "source_title": "Psychology Behind My $1,40,000+ Gold & Bitcoin Trade",
+  "usefulness": 3
+ },
+ {
+  "name": "Bitcoin bias rule: avoid longs unless breakout-consolidation-green candle",
+  "style": "intraday",
+  "timeframes": [
+   "1d",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "support",
+   "breakout",
+   "consolidation",
+   "pullback"
+  ],
+  "setup": "BTC at daily support tested twice; bias sell.",
+  "entry": "Sell on retest from above with bigger size, or on breakdown of support. Buy only after a breakout, then consolidation, then a green candle; a breakout followed by a pullback is best.",
+  "stop_loss": "BTC short taken had stop where a high break invalidates it (risk 6,000-6,800 on 20 lots).",
+  "target": "$500-600 target stated for the planned sell.",
+  "filters": "Trader's BTC short was taken before candle close and failed; he labels not waiting for the close as the mistake.",
+  "testable": false,
+  "code_hint": "Levels visual; buy condition (breakout->consolidation->green candle) could be approximated but lengths not specified.",
+  "claimed_performance": null,
+  "timestamp": "[03:04], [20:23]-[21:23]",
+  "source": "boomingbulls__9oGcdVP7kAI",
+  "source_title": "Psychology Behind My $1,40,000+ Gold & Bitcoin Trade",
+  "usefulness": 3
+ },
+ {
+  "name": "US-open absorption failure short",
+  "style": "scalping",
+  "timeframes": [
+   "5m",
+   "1m"
+  ],
+  "indicators": [
+   "volume",
+   "liquidity heatmap"
+  ],
+  "concepts": [
+   "absorption",
+   "trapped buyers",
+   "US market open",
+   "liquidity"
+  ],
+  "setup": "Bearish view at a marked level/liquidity area. At the US open a green candle prints with very high buyer volume.",
+  "entry": "Short only if that green candle fails - i.e. price breaks below its low (the 'blue line'); buyers are then absorbed/trapped. A small position can be taken if a proper red candle forms and price returns into the green candle's area.",
+  "stop_loss": "Small, just above the body of the candle with slight space (example stop was hunted).",
+  "target": "Not specified for gold; levels 3850 zone below.",
+  "filters": "Wait if absorption has not happened (buyers winning).",
+  "testable": true,
+  "code_hint": "At US open bar(s): if bar is green with volume > k*avg volume, set trigger = bar low; short on close below trigger within N bars; SL above bar body high + buffer; TP next level/2R.",
+  "claimed_performance": "Gold example was stopped out.",
+  "timestamp": "[01:02]-[04:04]",
+  "source": "boomingbulls__9sfHLfRgnZM",
+  "source_title": "Psychology Behind My $1,50,000+ Bitcoin & NASDAQ Trade.",
+  "usefulness": 2
+ },
+ {
+  "name": "Break of low at support, scale-in, fixed 200-point target (NASDAQ)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "support break",
+   "scaling in",
+   "trailing stop",
+   "market structure"
+  ],
+  "setup": "NASDAQ sitting on an important support; sell plan stands unless price moves above the level that would change structure.",
+  "entry": "Sell when the low breaks; place first quantity, add second and third only when the trade moves in your favour (or when a counter candle fails).",
+  "stop_loss": "If it goes against you, cut at a predefined loss (~1,700 in example); SL above structure level; later trailed.",
+  "target": "Exactly 200 points from entry.",
+  "filters": "None stated.",
+  "testable": true,
+  "code_hint": "Short on close below support low; add size at +0.5R and +1R; SL above structure high; TP = entry - 200 pts; trailing stop after +1R.",
+  "claimed_performance": "Part of the claimed ~$130,000 day.",
+  "timestamp": "[05:05]-[08:09]",
+  "source": "boomingbulls__9sfHLfRgnZM",
+  "source_title": "Psychology Behind My $1,50,000+ Bitcoin & NASDAQ Trade.",
+  "usefulness": 2
+ },
+ {
+  "name": "5m lower high + 1m doji then aggressive sell (BTC)",
+  "style": "scalping",
+  "timeframes": [
+   "5m",
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "lower high",
+   "doji",
+   "momentum"
+  ],
+  "setup": "BTC makes a good lower high on 5m (in sync with NASDAQ weakness).",
+  "entry": "On 1m: fast momentum, a doji, then an aggressive sell candle -> short.",
+  "stop_loss": "Not stated.",
+  "target": "Multiple take-profits (TP1, TP2, TP3) placed at different levels and left to hit automatically.",
+  "filters": "Correlated move with NASDAQ.",
+  "testable": true,
+  "code_hint": "5m swing high lower than prior swing high; on 1m after doji (body<0.1 range) a bearish bar with range > 2x ATR(1m) -> short; scale out at 1R/2R/3R.",
+  "claimed_performance": "Claimed ~$130,000 profit on 200 lots (self-reported).",
+  "timestamp": "[08:09]-[10:12]",
+  "source": "boomingbulls__9sfHLfRgnZM",
+  "source_title": "Psychology Behind My $1,50,000+ Bitcoin & NASDAQ Trade.",
+  "usefulness": 2
+ },
+ {
+  "name": "Higher-TF liquidity sweep, 5m pullback/retest short",
+  "style": "intraday",
+  "timeframes": [
+   "15m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "false breakout",
+   "retest",
+   "fair value gap"
+  ],
+  "setup": "On 15m, price breaks out above a level and falls back below it (sweep). If price is already far from the level on 5m, do not chase.",
+  "entry": "Wait for a pullback on 5m to the retest level / FVG just above, then short on breakdown after the retest.",
+  "stop_loss": "Above the retest/FVG area (visual).",
+  "target": "Pre-defined target; hold to target. Move to breakeven only after 50% of target is reached.",
+  "filters": "Once taken, do not reverse the trade on a big counter candle; hold per system.",
+  "testable": true,
+  "code_hint": "15m: bar closes above swing-high level then a later bar closes back below it; on 5m wait for price to revisit the level (or bearish FVG) and close below it -> short; SL above retest high; BE when price reaches 0.5*target distance.",
+  "claimed_performance": "Gold 6 Oct trade claimed ~$299? / ~half-lakh profit (garbled figure); holding by system claimed to be the better decision ~80% of the time.",
+  "timestamp": "[06:07]-[07:09]",
+  "source": "boomingbulls__a2I5lOYiV4s",
+  "source_title": "Gold Price Prediction This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Breakout-pullback buy after over-extended sell-off",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "over-extension",
+   "breakout",
+   "pullback",
+   "fair value gap",
+   "breakeven"
+  ],
+  "setup": "Market over-extended to the downside, broke all levels (news of 'gold crashing'). Then gave an upside breakout and a pullback.",
+  "entry": "Buy when price goes above the marked level after the pullback.",
+  "stop_loss": "Tightened stop but kept it below the bullish fair value gap near entry.",
+  "target": "Target hit; speaker notes breakeven was nearly hit and breakeven should be given some space.",
+  "filters": "None stated.",
+  "testable": false,
+  "code_hint": "Levels and FVG are visual; 'over-extended' not quantified.",
+  "claimed_performance": "~$6,000 profit claimed on this trade.",
+  "timestamp": "[08:10]-[09:11]",
+  "source": "boomingbulls__a2I5lOYiV4s",
+  "source_title": "Gold Price Prediction This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY round-number liquidity sweep short",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "round number",
+   "zone",
+   "gap up"
+  ],
+  "setup": "Gap-up open prevents straight short. Mark zone; plan: if high breaks, buy the retest; if price rejects at the zone, sell. Price attempts breakout and fails.",
+  "entry": "After a candle closes back below the round number, wait for one more confirming candle (to get a smaller stop), then short.",
+  "stop_loss": "Small, above the sweep (exact not stated).",
+  "target": "Small target, about 45 NIFTY points in the example.",
+  "filters": "NIFTY traded with small capital/small targets; retest trades said to work very well in Indian and US markets.",
+  "testable": true,
+  "code_hint": "5m NIFTY: price trades above a round number (multiple of 100) near a zone then closes below it; next bar confirms (bearish close) -> short; SL = sweep high; TP = 45 pts.",
+  "claimed_performance": null,
+  "timestamp": "[10:13]-[11:14]",
+  "source": "boomingbulls__a2I5lOYiV4s",
+  "source_title": "Gold Price Prediction This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY reversal at previous-day support / opening range (break of opening candle high)",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "previous day support",
+   "opening range",
+   "reversal"
+  ],
+  "setup": "Price falls directly to the previous day's support / opening range area and forms a good bullish candle.",
+  "entry": "Buy when the high of the (opening) candle is broken.",
+  "stop_loss": "Below the reversal candle (stop was slightly tight; got pressured).",
+  "target": "Target hit; one trade then stop for the day.",
+  "filters": "No overtrading: one trade, day finished.",
+  "testable": true,
+  "code_hint": "If price reaches prior day's low/opening-range low and prints bullish candle, buy stop above its high; SL below its low; TP fixed R.",
+  "claimed_performance": null,
+  "timestamp": "[12:15]",
+  "source": "boomingbulls__a2I5lOYiV4s",
+  "source_title": "Gold Price Prediction This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY morning-star buy at zone in bullish trend",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "morning star",
+   "zone",
+   "breakeven"
+  ],
+  "setup": "Market bullish; zones marked; price returns to zone.",
+  "entry": "Buy after a morning-star-like formation at the zone.",
+  "stop_loss": "Not stated; moved to breakeven after a rejection (exited at breakeven), market later hit target.",
+  "target": "Not specified.",
+  "filters": "Speaker intends to give breakeven more space in options as volatility rises.",
+  "testable": true,
+  "code_hint": "Detect 3-candle morning star with low inside support zone in uptrend; enter long on close of third candle.",
+  "claimed_performance": null,
+  "timestamp": "[12:15]-[13:16]",
+  "source": "boomingbulls__a2I5lOYiV4s",
+  "source_title": "Gold Price Prediction This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "FVG retest / bear flag short (NASDAQ)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "fair value gap",
+   "retest",
+   "bear flag"
+  ],
+  "setup": "Market falling with no support nearby.",
+  "entry": "Mark bearish FVG; short after price retests it and turns down (bear flag visible).",
+  "stop_loss": "Above FVG; this example was stopped out (~$300 loss).",
+  "target": "Not stated.",
+  "filters": "None.",
+  "testable": true,
+  "code_hint": "Bearish FVG = low[t-2] > high[t]; short when price re-enters gap and closes below its lower bound; SL above gap top.",
+  "claimed_performance": "This trade lost ~$300.",
+  "timestamp": "[09:11]-[10:13]",
+  "source": "boomingbulls__a2I5lOYiV4s",
+  "source_title": "Gold Price Prediction This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Break-retest candle-close short (1H)",
+  "style": "intraday",
+  "timeframes": [
+   "1h"
+  ],
+  "indicators": [],
+  "concepts": [
+   "break and retest",
+   "breakeven management"
+  ],
+  "setup": "Price breaks an important level on 1H and returns to retest it.",
+  "entry": "Mark a big candle at the retest; sell when price closes below that candle.",
+  "stop_loss": "Not stated; moved to breakeven at 50% of target.",
+  "target": "Not stated numerically.",
+  "filters": null,
+  "testable": true,
+  "code_hint": "level broken (close<level) then high>=level within N bars; trigger close<low of retest candle; be_move when price reaches entry-0.5*(entry-target)",
+  "claimed_performance": "Dow example stopped at breakeven (~$890 small loss).",
+  "timestamp": "[02:02]-[03:02]",
+  "source": "boomingbulls__bwDoe0lH0Dw",
+  "source_title": "Gold Trading Plan This Week || Trade Logic Series",
+  "usefulness": 2
+ },
+ {
+  "name": "1-minute breakout scalp on open candle (wick-based levels)",
+  "style": "scalping",
+  "timeframes": [
+   "1m",
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "breaker block",
+   "order block retest",
+   "new high breakout",
+   "wick-based levels"
+  ],
+  "setup": "Price at support/zone after consolidation and breakout (or broken order block retested). Levels marked using wicks.",
+  "entry": "On 1m enter on the open (live) candle as soon as price breaks the wick-based level / new high (or below wick for shorts) — no need to wait for close. On 15m wait for candle close; on 5m waiting for close also makes sense.",
+  "stop_loss": "Not specified numerically; breakeven considered at 50% of target.",
+  "target": "Not specified numerically (examples hit 'big target' within two candles).",
+  "filters": "Keep risk-per-trade constant (e.g. ~5,000) regardless of points.",
+  "testable": true,
+  "code_hint": "1m bars: if high > level (wick-based prior high) -> buy stop at level+tick; sl below zone; move sl to entry when price reaches 50% of target distance (avoid too tight).",
+  "claimed_performance": "Example risked ~5,000 to make ~10,000; another ~$7,000 gain.",
+  "timestamp": "[03:02]-[05:04], [08:08]",
+  "source": "boomingbulls__bwDoe0lH0Dw",
+  "source_title": "Gold Trading Plan This Week || Trade Logic Series",
+  "usefulness": 2
+ },
+ {
+  "name": "Bull trap / bear trap swing (stocks)",
+  "style": "swing",
+  "timeframes": [
+   "1d"
+  ],
+  "indicators": [],
+  "concepts": [
+   "bull trap",
+   "bear trap",
+   "false breakdown"
+  ],
+  "setup": "Market gives a closing below support (breakdown).",
+  "entry": "Buy if price comes back above the level (bear trap). Used on Reliance and HDFC futures.",
+  "stop_loss": "Not stated (Reliance came near SL but rule followed).",
+  "target": "Not stated; Reliance booked at 378 points after Jio-IPO gap-up.",
+  "filters": null,
+  "testable": true,
+  "code_hint": "daily: close<support then later close>support -> buy; sl=below trap low (assumption not stated)",
+  "claimed_performance": "HDFC: ~₹4 lakh in 5 days on ₹10 lakh (5x futures leverage); swing earned ~4x the intraday losses.",
+  "timestamp": "[07:06]-[08:08]",
+  "source": "boomingbulls__bwDoe0lH0Dw",
+  "source_title": "Gold Trading Plan This Week || Trade Logic Series",
+  "usefulness": 2
+ },
+ {
+  "name": "Scalp trade management: breakeven at 50%, trail after 80% (mentor example)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "breakeven",
+   "trailing stop",
+   "trade management"
+  ],
+  "setup": "Any open scalp trade with a defined target (example was a long in US Tech / Nasdaq).",
+  "entry": "Not stated (entry setup not described).",
+  "stop_loss": "Move stop to breakeven once 50% of the target distance is reached.",
+  "target": "After 80% of the target distance, exit via trailing stop.",
+  "filters": "None stated.",
+  "testable": true,
+  "code_hint": "Overlay on any entry: if (price - entry) >= 0.5*(target - entry): sl = entry; if >= 0.8*(target - entry): trail sl (trail method not specified).",
+  "claimed_performance": null,
+  "timestamp": "[20:27]",
+  "source": "boomingbulls__I76rHQoUOag",
+  "source_title": "The Traders Battle || Episode 4 || Booming Bulls",
+  "usefulness": 1
+ },
+ {
+  "name": "News-candle order timing rule (host)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "news trading",
+   "event candle"
+  ],
+  "setup": "Scheduled high-impact release (CPI).",
+  "entry": "Do not keep orders pre-placed before the news; place the order only when the event candle forms / after seeing it, at most a few seconds (about 5s) before the candle closes, never a minute before.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated; separately, real trading starts roughly 15-30 minutes after the event and one should plan only small moves after a big event move.",
+  "filters": "Event time.",
+  "testable": false,
+  "code_hint": "Requires news calendar and sub-minute execution; rule is about order timing, not an OHLCV signal.",
+  "claimed_performance": null,
+  "timestamp": "[17:24]",
+  "source": "boomingbulls__I76rHQoUOag",
+  "source_title": "The Traders Battle || Episode 4 || Booming Bulls",
+  "usefulness": 1
+ },
+ {
+  "name": "Delta divergence absorption reversal (short at top)",
+  "style": "intraday",
+  "timeframes": [
+   "15m",
+   "5m"
+  ],
+  "indicators": [
+   "volume delta (footprint)",
+   "volume"
+  ],
+  "concepts": [
+   "order flow",
+   "delta divergence",
+   "absorption",
+   "trapped buyers",
+   "effort vs result"
+  ],
+  "setup": "At a top / area of interest (order block, supply zone, VAH, POC), a candle forms with an upper wick and negative price action (red body or wick-dominant) while its delta is positive — buyers made the effort but sellers won (buyers trapped/absorbed).",
+  "entry": "Short when the next candle breaks the low of the divergence candle with a red body AND negative delta (red body + red delta). On 5m, an equivalent is: green body/green delta candle followed by a red candle breaking its low with red delta (together forming a 10m wick candle), ideally followed by another sell candle.",
+  "stop_loss": "Above the divergence (trap) candle high, with some safety buffer depending on pips (example: if candidate distances were $2/$3/$5, use $5).",
+  "target": "Hold with confidence for 1:2, 1:3 or 1:4 depending on the next target level.",
+  "filters": "Rare setup (not hourly). Combine with order block / supply-demand / value area / POC locations; trading absorption anywhere still loses. 15m preferred (better wicks); 5m works with extra interpretation. Speaker would double risk-per-trade on this '5-star' setup.",
+  "testable": false,
+  "code_hint": "Requires per-candle buy/sell (aggressor) volume, not OHLCV. With delta data: div = (close<open or upper_wick>body) and delta>0 at swing high; trigger next bar low<div.low and close<open and delta<0; sl=div.high+buffer; tp=2-4R.",
+  "claimed_performance": "60-70-80% probability claimed for the top divergence + low break setup; 'not 100%'.",
+  "timestamp": "[07:08]-[09:09], [18:19]-[21:23]",
+  "source": "boomingbulls__ieZ--wMeSxE",
+  "source_title": "How to Use Order Flow in Trading? || Masterclass",
+  "usefulness": 4
+ },
+ {
+  "name": "Delta divergence absorption reversal (long at bottom)",
+  "style": "intraday",
+  "timeframes": [
+   "15m",
+   "5m"
+  ],
+  "indicators": [
+   "volume delta (footprint)"
+  ],
+  "concepts": [
+   "absorption",
+   "trapped sellers",
+   "hammer / long lower wick (LPR candle)"
+  ],
+  "setup": "After a decline, a hammer-like candle with long lower wick (body colour irrelevant) forms with negative delta — sellers made the effort but price closed up (sellers trapped).",
+  "entry": "Buy when the next candle is a green body with positive delta (breaks above the divergence candle). Aggressive traders could buy the divergence candle itself, but confirmation gives fewer SLs.",
+  "stop_loss": "Below the hammer/divergence candle low ('safe stop loss').",
+  "target": "Not numerically specified; examples gave large moves.",
+  "filters": "Same location filters as the short version.",
+  "testable": false,
+  "code_hint": "Needs delta data: div = lower_wick dominant and delta<0 at swing low; trigger next bar close>open and delta>0 (and high>div.high); sl=div.low.",
+  "claimed_performance": null,
+  "timestamp": "[10:10]-[11:11], [14:15]-[17:19]",
+  "source": "boomingbulls__ieZ--wMeSxE",
+  "source_title": "How to Use Order Flow in Trading? || Masterclass",
+  "usefulness": 4
+ },
+ {
+  "name": "Delta-filtered morning star / evening star",
+  "style": "intraday",
+  "timeframes": [
+   "15m",
+   "5m"
+  ],
+  "indicators": [
+   "volume delta"
+  ],
+  "concepts": [
+   "candlestick pattern filter"
+  ],
+  "setup": "Morning star at bottom should have negative delta (sellers trapped); evening star at top should have bullish delta (buyers trapped).",
+  "entry": "Trade the pattern only when the delta divergence is present.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": null,
+  "testable": false,
+  "code_hint": "Needs delta data in addition to OHLC pattern detection.",
+  "claimed_performance": "Said to work better than unfiltered stars.",
+  "timestamp": "[20:22]",
+  "source": "boomingbulls__ieZ--wMeSxE",
+  "source_title": "How to Use Order Flow in Trading? || Masterclass",
+  "usefulness": 4
+ },
+ {
+  "name": "Pre-US-open 2-hour window behaviour (crypto)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "session behaviour",
+   "time-of-day bias",
+   "US market open momentum",
+   "consolidation"
+  ],
+  "setup": "Mark the 2-hour box 4:30-6:30 PM IST (before the 7:00 PM IST US open, per speaker) on BTC. Classify the box: (a) price rose during the box, (b) price fell then recovered back to the middle of the box, (c) price consolidated.",
+  "entry": "Case (a) or (b): sell around the middle/top of the box at the start of the 6:30-7:30 PM IST window (he scaled in: 50% first, rest higher). Case (c): no edge (50-50).",
+  "stop_loss": "None used in the competition (full-risk, liquidation was the stop); later used a trailing stop to lock profit. Not a recommended rule for normal trading.",
+  "target": "Planned exits at important levels below; booked via trailing stop after reversal.",
+  "filters": "Analyse BTC, trade ETH because ETH moves ~1.5x BTC (BTC 2% -> ETH 3%). Expect momentum at US cash open.",
+  "testable": true,
+  "code_hint": "For each day, compute BTC return and path over 11:00-13:00 UTC (4:30-6:30 PM IST); if box return > 0 or (box low made first and close near mid), test short ETH from 13:00 to 14:00 UTC; compare distribution vs consolidation days (box range < threshold).",
+  "claimed_performance": "Speaker's 2-month chart study: after an up-move in the box, market fell 70-80% of the time; after fall-and-recover to middle it also fell; only ~2-3% of cases went straight up; consolidation ~50-50.",
+  "timestamp": "[04:03]-[05:03]",
+  "source": "boomingbulls__ILYNUsfqTEs",
+  "source_title": "Story Behind 2nd Place in the Coinbase Champions",
+  "usefulness": 2
+ },
+ {
+  "name": "Double-bottom retest flip long",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "double bottom",
+   "retest"
+  ],
+  "setup": "After closing a short, price made a double bottom at a level, moved up, then came back to retest that level.",
+  "entry": "Buy after the retest holds.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "None stated.",
+  "testable": false,
+  "code_hint": "Anecdotal single trade; level was chart-based/visual.",
+  "claimed_performance": null,
+  "timestamp": "[09:07]",
+  "source": "boomingbulls__ILYNUsfqTEs",
+  "source_title": "Story Behind 2nd Place in the Coinbase Champions",
+  "usefulness": 2
+ },
+ {
+  "name": "Previous day high/low liquidity sweep reversal",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "15m"
+  ],
+  "indicators": [
+   "previous day high",
+   "previous day low",
+   "session breaks"
+  ],
+  "concepts": [
+   "liquidity sweep",
+   "sell-side/buy-side liquidity",
+   "fair value gap",
+   "dealer hedging"
+  ],
+  "setup": "Mark previous day high and low using wicks (not bodies) with session breaks enabled. For gold (24h, no central exchange) ignore previous day open/close; for NASDAQ/Nifty open/close are also relevant.",
+  "entry": "Trade only after price sweeps beyond PDH (short) or PDL (long) and reverses; 'never trade on the touch' — touch entries are low quality. Example: after sweep/breakdown, short on retest of a fair value gap; a 5m chart can refine entry. Example of shorting a 5m candle that swept the high.",
+  "stop_loss": "Not precisely stated for this setup (beyond the swept extreme implied; examples visual).",
+  "target": "Opposite side; in an example after buying the low sweep the next-day target was the day's high (high swept next day).",
+  "filters": "Avoid odd hours (e.g. midnight examples called not tradeable); event candles noted; one trade per day suggested.",
+  "testable": true,
+  "code_hint": "pdh=prev_day.high; pdl=prev_day.low; short if high>pdh and close<pdh (5m/15m); long if low<pdl and close>pdl; target=opposite day extreme; restrict to session hours",
+  "claimed_performance": "Speaker says in reviewed examples 'not a single SL hit yet' but also says win rate is not 100%.",
+  "timestamp": "[05:05], [08:09]-[13:13]",
+  "source": "boomingbulls__IOBoaM71MUA",
+  "source_title": "How to Use Liquidity in Trading? || Masterclass",
+  "usefulness": 4
+ },
+ {
+  "name": "Current day high/low sweep with ATR range filter",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "15m",
+   "1d"
+  ],
+  "indicators": [
+   "ATR (daily)",
+   "current day high",
+   "current day low"
+  ],
+  "concepts": [
+   "liquidity sweep",
+   "round number",
+   "trap vs retest trader"
+  ],
+  "setup": "Compute daily ATR on the daily timeframe only (gold ~ $80-108). Current day high/low are only valid liquidity levels once the day's high-low range has reached ATR minus 20-30% (e.g. ATR 100 -> ~70; ATR 80 -> ~50-60). If the range is still small (e.g. $20-30 vs ATR 80), do not fade the level — breakout is possible instead, or better skip.",
+  "entry": "After the sweep of CDL (for long), wait for price-action confirmation: a candle closing back above the level (a green 5m candle without closing above the level is not enough). Do not switch to trading a retest if you are a sweep/trap trader.",
+  "stop_loss": "Below the swept low with a buffer, not glued to it: e.g. if logical SL is 4304, place at least $3 lower, beyond the 4300 round number.",
+  "target": "Not specified numerically; example worked on 15m giving 'big SL, big target' and a large RR move.",
+  "filters": "Timing matters; check range vs ATR at the time of trade; news can break levels.",
+  "testable": true,
+  "code_hint": "atr=ATR(daily,14?); day_range=high_so_far-low_so_far; if day_range>=0.7*atr: long if low<cdl_prev and close>cdl_prev; sl=swept_low-buffer(beyond round number); short mirror at CDH",
+  "claimed_performance": null,
+  "timestamp": "[13:13]-[20:23]",
+  "source": "boomingbulls__IOBoaM71MUA",
+  "source_title": "How to Use Liquidity in Trading? || Masterclass",
+  "usefulness": 4
+ },
+ {
+  "name": "Higher-timeframe order block at swing extreme with 5m FVG refinement",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "15m",
+   "1h"
+  ],
+  "indicators": [],
+  "concepts": [
+   "order block",
+   "fair value gap",
+   "liquidity sweep",
+   "position sizing via risk calculator"
+  ],
+  "setup": "Move one timeframe up from your trading timeframe (5m trader -> 15m; 15m trader -> 1h). Mark only order blocks at the top-most and bottom-most of a swing (an OB with an unfilled FVG; an OB whose high was swept is preferred). Never use 5m order blocks.",
+  "entry": "Short at the top OB after price breaks out above / sweeps and returns. If the resulting stop is too large, drop to 5m, find a fair value gap, and short when price respects the FVG (e.g. a red candle rejecting it).",
+  "stop_loss": "Above the order block level (example ~$21); with the 5m FVG refinement, SL at the FVG high (~$2).",
+  "target": "RR 1:2 mentioned as desired; reduce quantity to keep risk constant if SL is large.",
+  "filters": "Avoid trading late at night.",
+  "testable": false,
+  "code_hint": "Order block/FVG identification and 'top/bottom of swing' selection were shown on chart; could be approximated with swing pivots + 3-candle FVG detection, but rules are discretionary.",
+  "claimed_performance": "FVG-respect refinement works about 5-7 times out of 10; ~3 times price falls straight without retest. Trading only 15m+ could raise his win rate from 6/10 to 7/10.",
+  "timestamp": "[20:23]-[24:28]",
+  "source": "boomingbulls__IOBoaM71MUA",
+  "source_title": "How to Use Liquidity in Trading? || Masterclass",
+  "usefulness": 4
+ },
+ {
+  "name": "Nifty 5m liquidity sweep at PDH/PDL/PDC, equal highs/lows, 1H swings",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "1h"
+  ],
+  "indicators": [
+   "previous day high/low/close",
+   "200 moving average / EMA (confluence)"
+  ],
+  "concepts": [
+   "liquidity sweep",
+   "buy-side liquidity",
+   "sell-side liquidity",
+   "equal highs/lows",
+   "breakout-retest",
+   "round numbers",
+   "gap-up retest"
+  ],
+  "setup": "Mark only: PDH, PDL, PDC (zone between close body and wick), equal highs/equal lows touched at least twice, and 1-hour swing highs/lows. Buy-side liquidity sits at resistance/sideways tops; sell-side liquidity at support/sideways bottoms. Confluence of several (e.g. zone + PDC + swing high + EMA/200 MA) strengthens the trade.",
+  "entry": "Wait for price to sweep the level (go beyond and come back) and enter in the reversal direction, e.g. after rejection from the level and EMA, enter when a candle closes back inside (below for short / above for long). Alternatively trade breakout-and-retest of the level. Do not trade the first candle of the day; never enter a direct breakout.",
+  "stop_loss": "Not stated explicitly (beyond the sweep implied; examples visual). Speaker accepts that a first attempt can hit SL and re-enter on the next sweep.",
+  "target": "Round numbers mentioned as targets; for option buyers prefer setups that reach target quickly.",
+  "filters": "5-minute timeframe; skip first candle; avoid session high/low levels in Indian market; max 1-2 trades per day.",
+  "testable": true,
+  "code_hint": "5m Nifty: levels = [pdh, pdl, pdc_zone(close..wick), equal highs/lows (>=2 touches within tol), 1h pivots]; skip bar 09:15; short if high>level and close<level (optionally near EMA/SMA200); long mirror; tp=nearest round number (e.g. multiple of 50/100) or next level; sl=sweep extreme (assumption)",
+  "claimed_performance": "Live example on PDC: one SL then two targets that day; examples from PDF claimed to be recent and real (dates shown).",
+  "timestamp": "[02:01]-[06:08]",
+  "source": "boomingbulls__iTWMIaqYLJg",
+  "source_title": "Best Nifty Intraday Trading Strategy || Beginner's Guide",
+  "usefulness": 4
+ },
+ {
+  "name": "Range breakout to value-area / intraday level targets (gold)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [
+   "Volume Profile (POC, VAH, VAL)"
+  ],
+  "concepts": [
+   "consolidation",
+   "draw on liquidity",
+   "order block"
+  ],
+  "setup": "Gold consolidating ~3 weeks on an order block near the volume-profile POC. Move away from POC is expected toward value area high or low (draw on liquidity).",
+  "entry": "Long above 4224; short below 4068 (range break).",
+  "stop_loss": "Not stated.",
+  "target": "Above 4224: 4256 then 4314. Below 4068: 4017, then VAL 3974, then 3939.",
+  "filters": "Breakout direction after long consolidation treated as the real direction; speaker leans bullish (two holds at value area low).",
+  "testable": true,
+  "code_hint": "compute rolling volume profile over consolidation; long on close > range_high, targets at next HVN/levels; short on close < range_low.",
+  "claimed_performance": null,
+  "timestamp": "[01:01]",
+  "source": "boomingbulls__kbrLS_6TmQA",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Multi-day high/low body breakout (BTC)",
+  "style": "intraday",
+  "timeframes": [
+   "1d"
+  ],
+  "indicators": [],
+  "concepts": [
+   "breakout",
+   "fair value gap"
+  ],
+  "setup": "BTC respecting prior marked levels.",
+  "entry": "Long when a candle body breaks above the 4-day (Wed-Sun) high / Sunday high; short when price breaks the last 3 days' (Fri-Sun) low around 8830/8832 (as captioned).",
+  "stop_loss": "Not stated.",
+  "target": "Long: 82911 then 83510 (as captioned). Short: 79817-79818, then an unfilled FVG below.",
+  "filters": "Breakdowns tend not to retest much.",
+  "testable": true,
+  "code_hint": "long if close > max(high[-4d:]); short if close < min(low[-3d:]).",
+  "claimed_performance": null,
+  "timestamp": "[03:04]",
+  "source": "boomingbulls__kbrLS_6TmQA",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Wait for FVG respect before shorting a breakdown (gold, 5m)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "fair value gap",
+   "lower high lower low"
+  ],
+  "setup": "5m structure making lower highs/lower lows, then a sharp breakdown (CPI day) leaving a bearish FVG.",
+  "entry": "Do not short on first touch of the FVG; wait until price shows respect/rejection from the FVG, then short.",
+  "stop_loss": "Above FVG; tightened quickly as price had already fallen a lot.",
+  "target": "Not numerically stated; profit ~$6500-7000 (about 1.5x the $4000 losses).",
+  "filters": "Speaker does not trade news separately; holds only if the trade already exists.",
+  "testable": true,
+  "code_hint": "bear FVG in downtrend; wait for candle that wicks into FVG and closes below FVG low (rejection); short; stop above FVG high.",
+  "claimed_performance": "~$6500-7000 profit on this trade.",
+  "timestamp": "[07:07]",
+  "source": "boomingbulls__kbrLS_6TmQA",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "15m order block + 1m FVG reaction long with stop tightening at 50%",
+  "style": "intraday",
+  "timeframes": [
+   "15m",
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "order block",
+   "fair value gap",
+   "multi-timeframe"
+  ],
+  "setup": "Gold climbing in a stair-step uptrend. Mark a 15m order block, then a 1m FVG inside/near it.",
+  "entry": "Buy on 1m once price reacts from the FVG/OB.",
+  "stop_loss": "Initial below zone; reduce stop once price has covered 50% of the distance to target.",
+  "target": "Pre-set target (hit after nearly reaching 95-97% earlier).",
+  "filters": null,
+  "testable": true,
+  "code_hint": "15m bull OB zone; on 1m, bull FVG within zone; long on bullish close after touch; when price >= entry + 0.5*(target-entry) move stop up.",
+  "claimed_performance": "~$4500 on this trade.",
+  "timestamp": "[12:11]",
+  "source": "boomingbulls__kbrLS_6TmQA",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "N-shape second break of support short (1m)",
+  "style": "intraday",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "support break",
+   "N pattern"
+  ],
+  "setup": "Support marked; price rejects from it once, bounces, then returns.",
+  "entry": "Sell when price comes back the second time and breaks the support (N-shape).",
+  "stop_loss": "Not stated; trade nearly reached breakeven before working.",
+  "target": "Not stated; ~$6000 profit.",
+  "filters": null,
+  "testable": true,
+  "code_hint": "support level S; first touch -> bounce; on second visit if close < S -> short.",
+  "claimed_performance": "~$6000 profit.",
+  "timestamp": "[13:11]",
+  "source": "boomingbulls__kbrLS_6TmQA",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY double-bottom sweep after breakout pullback",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "breakout candle",
+   "pullback",
+   "double bottom sweep"
+  ],
+  "setup": "Strong breakout candle, then pullback to a level; price takes support with a sweep of a double bottom.",
+  "entry": "Buy if a candle body breaks upward from the base.",
+  "stop_loss": "About 40 points.",
+  "target": "60-65 points (about 1:1.5); target 1 then target 2 at a marked zone.",
+  "filters": null,
+  "testable": false,
+  "code_hint": "Levels and structure are chart-visual only; approx: after breakout, pullback sweep of equal lows then body close above prior candle high -> long, SL 40, TP 60.",
+  "claimed_performance": null,
+  "timestamp": "[09:09]",
+  "source": "boomingbulls__kbrLS_6TmQA",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Reliance swing: triple bottom at major support with daily confirmation",
+  "style": "swing",
+  "timeframes": [
+   "1d"
+  ],
+  "indicators": [],
+  "concepts": [
+   "major support",
+   "triple bottom"
+  ],
+  "setup": "Price coming to form a third bottom at major support (history: previous visit gapped down then rallied 4 days).",
+  "entry": "Wait for an additional daily candle; enter near the close of the confirming daily candle.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated; ~2% move, ~Rs 1.42 lakh open profit.",
+  "filters": null,
+  "testable": true,
+  "code_hint": "detect third touch of horizontal support within tolerance on daily; enter at close of next bullish daily candle.",
+  "claimed_performance": "Over 2% move, Rs 1.42 lakh open profit.",
+  "timestamp": "[10:10]",
+  "source": "boomingbulls__kbrLS_6TmQA",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY weekly 200 EMA + morning star + lower Bollinger Band positional long",
+  "style": "positional",
+  "timeframes": [
+   "1w"
+  ],
+  "indicators": [
+   "EMA 200",
+   "Bollinger Bands"
+  ],
+  "concepts": [
+   "morning star",
+   "mean reversion"
+  ],
+  "setup": "NIFTY reaches the weekly 200 EMA (last time in 2020) and the lower Bollinger Band; a doji then a morning star forms on weekly.",
+  "entry": "Positional long bias after the morning star completes.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated (positional rally).",
+  "filters": null,
+  "testable": true,
+  "code_hint": "weekly: low <= EMA200 and low <= lower BB(20,2) and 3-candle morning star pattern -> long at close.",
+  "claimed_performance": "Speaker says followers profited in NIFTY options the following week.",
+  "timestamp": "[03:01]",
+  "source": "boomingbulls__kbYrqnsQK2E",
+  "source_title": "Should You Invest in the Stock Market Right Now? || ₹1 Cr Free Brokerage",
+  "usefulness": 2
+ },
+ {
+  "name": "Reliance swing: sweep of recent level instead of waiting for deeper zone",
+  "style": "swing",
+  "timeframes": [
+   "1w",
+   "1d",
+   "1h"
+  ],
+  "indicators": [],
+  "concepts": [
+   "demand zone",
+   "liquidity sweep",
+   "stop hunt",
+   "opening range"
+  ],
+  "setup": "Weekly/daily zone marked from the wick low to the body of a candle where price previously gapped down and rallied explosively. Price did not reach the zone; instead swept a recent level, hunting long stop losses, then turned up. 'Present price action matters more than past.'",
+  "entry": "Entered on 14 October on the hourly chart after price closed above the opening range near the sweep.",
+  "stop_loss": "Below the entry candle.",
+  "target": "Initial target hit; larger target planned (not stated).",
+  "filters": null,
+  "testable": false,
+  "code_hint": "Zone and levels visual only; approx: daily low < recent swing low then hourly close > opening range high -> long, SL below candle.",
+  "claimed_performance": "Telegram followers in profit 'around 2-3.6%' or '32.6%' (captions unclear); Rs 1.4 lakh open profit.",
+  "timestamp": "[04:01]",
+  "source": "boomingbulls__kbYrqnsQK2E",
+  "source_title": "Should You Invest in the Stock Market Right Now? || ₹1 Cr Free Brokerage",
+  "usefulness": 2
+ },
+ {
+  "name": "NIFTY 5m pullback to 50/200 EMA after super-bullish candle",
+  "style": "intraday",
+  "timeframes": [
+   "15m",
+   "5m"
+  ],
+  "indicators": [
+   "EMA 50",
+   "EMA 200"
+  ],
+  "concepts": [
+   "pullback",
+   "moving average retest",
+   "small range market"
+  ],
+  "setup": "Bias bullish; slow/low-range market on 15m. Price retests the moving average (speaker uses only 50 and 200 EMA on 5m for support and trailing) and the first candle there is super bullish.",
+  "entry": "Do not chase; wait for a pullback after the bullish candle, then buy as price moves back up.",
+  "stop_loss": "Small: about 14 NIFTY points (option premium points) in the example.",
+  "target": "About 35 points (RR ~1:2.5); exit quickly - small targets because holding options to target is difficult.",
+  "filters": "Low-volatility period: reduced capital, small SL/targets. Plan to widen targets/stops and quantity when range expands.",
+  "testable": true,
+  "code_hint": "5m: if low touches EMA50 (or EMA200) and that bar is a large bullish candle (close near high, body > 0.6 range), wait for a pullback bar, then buy on break of the bullish bar's high; SL 14 pts / TP 35 pts (or scale to ATR).",
+  "claimed_performance": "Speaker says this NIFTY approach hit more targets than stops over two weeks (one SL that week).",
+  "timestamp": "[07:06]-[08:08]",
+  "source": "boomingbulls__kE4g95uzqTc",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY failed-first-breakout, buy the pullback (previous day low context)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "previous day low",
+   "failed breakout",
+   "pullback"
+  ],
+  "setup": "Around previous day low; speaker observes the first breakout attempt usually fails.",
+  "entry": "Buy on the pullback after the first failed breakout.",
+  "stop_loss": "About 20 points.",
+  "target": "About 43 points; booked at target (holding for more would have failed).",
+  "filters": "None stated.",
+  "testable": true,
+  "code_hint": "After price breaks above a swing high and falls back, buy on the subsequent pullback low holding above PDL; SL 20 pts; TP 43 pts.",
+  "claimed_performance": null,
+  "timestamp": "[09:08]-[10:09]",
+  "source": "boomingbulls__kE4g95uzqTc",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Gap-down at support, double bottom, buy on new high",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "gap down",
+   "support",
+   "double bottom",
+   "retest"
+  ],
+  "setup": "NIFTY opens gap-down at support, retests and forms a proper double bottom.",
+  "entry": "Buy when a new high is made after the double bottom.",
+  "stop_loss": "Not specified; example stopped out.",
+  "target": "Not specified.",
+  "filters": "None.",
+  "testable": true,
+  "code_hint": "Gap down open into prior support; detect double bottom (two lows within tolerance) in first hour; buy on break of intervening high; SL below lows.",
+  "claimed_performance": "Example was a loss.",
+  "timestamp": "[09:08]",
+  "source": "boomingbulls__kE4g95uzqTc",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "15m order block + doji/evening star rejection short",
+  "style": "intraday",
+  "timeframes": [
+   "15m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "order block",
+   "doji",
+   "evening star",
+   "rejection"
+  ],
+  "setup": "Price returns to a bearish order block on 15m and forms a doji, then a red candle (evening star).",
+  "entry": "Sell after the evening star completes.",
+  "stop_loss": "Above the order block/pattern; example stopped out before target was hit.",
+  "target": "Not specified.",
+  "filters": "Lesson stated: either refine on 5m and sell at the 15m doji (earlier entry), or use a wider stop (at the cost of RR).",
+  "testable": true,
+  "code_hint": "15m bearish OB; at OB, doji then bearish close below doji low -> short; SL above OB high + buffer; compare with 5m early entry variant.",
+  "claimed_performance": "Example lost; market later reached target.",
+  "timestamp": "[05:06]",
+  "source": "boomingbulls__kE4g95uzqTc",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Head-and-shoulders retest swing short (crude oil)",
+  "style": "swing",
+  "timeframes": [
+   "1d",
+   "1h"
+  ],
+  "indicators": [],
+  "concepts": [
+   "bearish structure",
+   "head and shoulders",
+   "retest",
+   "breakeven management",
+   "scaling in"
+  ],
+  "setup": "Bearish structure with a head-and-shoulders-like pattern; price comes back to retest.",
+  "entry": "Sell when the lower timeframe shows a retest-and-fail sell situation.",
+  "stop_loss": "Managed to breakeven (details not stated).",
+  "target": "Move of about 5-7%.",
+  "filters": "Normally adds quantity on pullbacks; here price fell straight so no add.",
+  "testable": false,
+  "code_hint": "Pattern and retest were visual; insufficient rule detail.",
+  "claimed_performance": "~$3,000 with 2 lots.",
+  "timestamp": "[04:05]",
+  "source": "boomingbulls__kE4g95uzqTc",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Sniper entry / FVG-zone reclaim buy",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "sniper entry",
+   "liquidity sweep",
+   "fair value gap",
+   "zone"
+  ],
+  "setup": "At an important level after a sweep (gold) or price entering an FVG and coming back above a zone in a bullish market (BTC).",
+  "entry": "Enter after a super-bullish candle / good closing after the sweep.",
+  "stop_loss": "Small, below the candle/zone.",
+  "target": "Not specified; claimed ~$8,000 each on gold and BTC examples; one gold variant (23 Sept) stopped out.",
+  "filters": "Intraday traders should not adopt swing traders' bearish view blindly.",
+  "testable": true,
+  "code_hint": "Sweep of swing low (wick below, close above) followed by bullish candle with close > prior high -> long; SL below sweep low.",
+  "claimed_performance": "~$8,000 on gold and ~$8,000 on BTC examples (self-reported).",
+  "timestamp": "[05:06]-[06:06], [10:09]-[11:09]",
+  "source": "boomingbulls__kE4g95uzqTc",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Turning-point zone rejection (4th touch with HPR/LPR)",
+  "style": "intraday",
+  "timeframes": [
+   "15m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "turning points",
+   "support/resistance zone",
+   "supply/demand zone",
+   "higher price rejection candle",
+   "lower price rejection candle",
+   "power candle"
+  ],
+  "setup": "On 15m determine trend/bias (which highs/lows have not been broken for a long time). On 5m find turning points (swing reversals) and draw a rectangle zone starting from a candle body and extending to cover the wick. A zone needs at least 2 touches ('ok'), 3 touches is 'good/best', 4 is very good; 5+ touches means consolidation/sideways. A turning point that does not align with any other is ignored.",
+  "entry": "On the next touch of the zone (e.g. 4th touch after 3 confirmed), short at a resistance zone only if an HPR candle (upper wick rejection, ideally red with body - wick+body 'bonus candle') forms; buy at a support zone only if an LPR candle (lower wick rejection) forms. No confirmation candle = no trade (setup not considered failed).",
+  "stop_loss": "Beyond the rejection candle/zone with extra buffer; do not keep stops tight - e.g. if structure needs 5.2 give 6.2, if 6.5 give 7.5-8 (gold $ points).",
+  "target": "Minimum 1:2 RR (standard); better target is the next turning-point level/zone in the trade direction (examples reached 1:2.5 and 1:5). Bigger targets fill slowly.",
+  "filters": "Trade in direction of 15m bias where possible; skip dojis/unclear candles; say no to ~80% of possible trades; avoid confusing/choppy structure.",
+  "testable": true,
+  "code_hint": "Detect swing pivots on 5m (e.g. fractal n=2); cluster pivots whose body-to-wick ranges overlap into zones; require >=3 pivots in cluster; on next touch, short if candle upper_wick > k*body and close < zone_low-ish (HPR), long if lower_wick > k*body (LPR); SL = candle extreme + buffer (~20%); TP = max(2R, next opposite zone).",
+  "claimed_performance": "Speaker says a rejection candle at the top gives target roughly 8 out of 10 times vs ~6 out of 10 for other candles (illustrative, not measured).",
+  "timestamp": "[27:29]-[35:37], [36:38]-[37:39]",
+  "source": "boomingbulls__mb0AeY9YyPg",
+  "source_title": "How to Read Charts Like a Professional Trader?",
+  "usefulness": 4
+ },
+ {
+  "name": "Range ping-pong",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "sideways range",
+   "HPR",
+   "LPR"
+  ],
+  "setup": "Market making neither higher highs nor higher lows, stuck in a range.",
+  "entry": "Short at range top on an HPR candle; buy at range bottom on an LPR candle. If late, take the next (second) confirming candle.",
+  "stop_loss": "Not specified beyond general 'beyond the candle with buffer' rule.",
+  "target": "Not explicitly stated (implied opposite side of range).",
+  "filters": "If structure is erratic/unclear, skip.",
+  "testable": true,
+  "code_hint": "Define range via N-bar high/low with no new HH/HL; at range high + upper-wick rejection go short, at range low + lower-wick rejection go long; TP opposite boundary.",
+  "claimed_performance": null,
+  "timestamp": "[19:19]",
+  "source": "boomingbulls__mb0AeY9YyPg",
+  "source_title": "How to Read Charts Like a Professional Trader?",
+  "usefulness": 4
+ },
+ {
+  "name": "Structure-break breakout with power candle",
+  "style": "intraday",
+  "timeframes": [
+   "15m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "higher high",
+   "higher low",
+   "break of structure",
+   "change of character",
+   "power candle"
+  ],
+  "setup": "Structure must be fixed first: after a downtrend, do not buy the first break; wait for a higher high then a confirmed higher low (uptrend). For downtrend, LH/LL. Bias from 15m (5m structure fails often, 15m rarely).",
+  "entry": "Once structure is clear, enter on breakout of the swing level only if the breakout candle is a big-body power candle (green for buy, red for sell). Alternatively buy at the higher low / short at the lower high.",
+  "stop_loss": "Below 2-3 candles below the breakout (one candle can also work, but don't be stingy).",
+  "target": "Not explicitly stated for this example (general 1:2 standard).",
+  "filters": "Don't sell after a crash into lower lows - 'always short at lower high'; skip unclear structure.",
+  "testable": true,
+  "code_hint": "Track swing highs/lows; uptrend if last swing high > prior and last swing low > prior; enter long when close > last swing high and candle body/range > 0.6; SL = min(low of last 3 bars); TP = 2R.",
+  "claimed_performance": null,
+  "timestamp": "[20:20]-[21:22], [25:28]",
+  "source": "boomingbulls__mb0AeY9YyPg",
+  "source_title": "How to Read Charts Like a Professional Trader?",
+  "usefulness": 4
+ },
+ {
+  "name": "Special triple top / triple bottom",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "triple top",
+   "triple bottom",
+   "turning points",
+   "double top trap"
+  ],
+  "setup": "Double top/bottom is considered unreliable (market often takes out double-top sellers); wait for a third top (or third bottom).",
+  "entry": "Sell at the third top touch (point 1) or on the pullback/lower-high after it (point 3); do not sell late after the breakdown (point 2). Mirror for triple bottom buy.",
+  "stop_loss": "Above the third top (stated as good stop placement at points 1 and 3); exact rule not given.",
+  "target": "Not specified.",
+  "filters": "Pull back preferred rather than chasing.",
+  "testable": true,
+  "code_hint": "Detect three swing highs within tolerance band; short on rejection candle at 3rd high, SL above max high, TP 2R.",
+  "claimed_performance": "Called 'the best chart pattern'; no numbers.",
+  "timestamp": "[37:39]-[39:40]",
+  "source": "boomingbulls__mb0AeY9YyPg",
+  "source_title": "How to Read Charts Like a Professional Trader?",
+  "usefulness": 4
+ },
+ {
+  "name": "Bull/bear flag via parallel channel breakout",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "parallel channel"
+  ],
+  "concepts": [
+   "flag and pole",
+   "trend continuation",
+   "parallel channel"
+  ],
+  "setup": "Established trend (HH/HL for bull flag, LH/LL for bear flag); price forms a counter-trend channel (draw parallel channel touching wicks/bodies).",
+  "entry": "Enter on breakout out of the channel in trend direction (bear flag: breakdown below channel = sell; bull flag: break above = buy).",
+  "stop_loss": "Bear example: above recent swing with buffer (needed 5.5-7, used 6.7). Bull example: at the low of the support bar/zone, rounded up (9.1 -> $10).",
+  "target": "1:2 RR (examples ran to 1:4).",
+  "filters": "None stated beyond trend direction.",
+  "testable": true,
+  "code_hint": "Fit linear regression channel over last N bars opposite to trend slope; enter on close outside channel in trend direction; SL = channel opposite extreme + buffer; TP = 2R.",
+  "claimed_performance": null,
+  "timestamp": "[40:42]-[43:48]",
+  "source": "boomingbulls__mb0AeY9YyPg",
+  "source_title": "How to Read Charts Like a Professional Trader?",
+  "usefulness": 4
+ },
+ {
+  "name": "N-pattern breakout",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "breakout",
+   "N-shape",
+   "power candle",
+   "retest"
+  ],
+  "setup": "A marked level/zone. Never trust a direct breakout, however powerful. Require an 'N' shape near the level: price rises, pulls back (higher low), then breaks (for sell: falls, bounces to a lower high, then breaks down).",
+  "entry": "Enter on the breakout after the N forms, with a power candle.",
+  "stop_loss": "Below the N's pullback low (shown on chart; visual).",
+  "target": "Not specified.",
+  "filters": "Breakout trading called the weakest style; use only with N-shape quality filter.",
+  "testable": true,
+  "code_hint": "At level L: require swing high near L, then swing low > prior swing low, then close > L with large body; SL = that swing low.",
+  "claimed_performance": null,
+  "timestamp": "[44:49]-[47:54]",
+  "source": "boomingbulls__mb0AeY9YyPg",
+  "source_title": "How to Read Charts Like a Professional Trader?",
+  "usefulness": 4
+ },
+ {
+  "name": "Liquidity sweep / trap trade",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "trap trading",
+   "stop hunt",
+   "false breakout"
+  ],
+  "setup": "Level built from turning points (e.g. resistance in a falling market). Price breaks out through it with a strong candle (luring breakout buyers / hitting sellers' stops).",
+  "entry": "When the breakout fails - a wick forms and a red candle brings price back inside the level - sell (mirror for buys).",
+  "stop_loss": "Not specified (implied above the sweep wick).",
+  "target": "Not specified.",
+  "filters": "None stated.",
+  "testable": true,
+  "code_hint": "Bar t closes above zone_high; within next 1-2 bars a bar closes back below zone_high with upper wick -> short; SL = sweep high; TP = 2R.",
+  "claimed_performance": "Ranked #1, 'one of the best strategies of all time' (no numbers).",
+  "timestamp": "[48:55]-[49:55]",
+  "source": "boomingbulls__mb0AeY9YyPg",
+  "source_title": "How to Read Charts Like a Professional Trader?",
+  "usefulness": 4
+ },
+ {
+  "name": "Retest of previously marked level",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "retest",
+   "lower high",
+   "negative price action"
+  ],
+  "setup": "Missed a move. Keep the original bias (e.g. sell in LH/LL structure); wait for price to return to the pre-marked turning-point level (or to a broken level).",
+  "entry": "At the level, enter in original direction on negative price action (HPR/red candle) for sells, or buy on retest of a broken level.",
+  "stop_loss": "Not specified.",
+  "target": "Not specified.",
+  "filters": "Do not flip bias just because price rallied into the level.",
+  "testable": true,
+  "code_hint": "After break of zone, wait for price to revisit zone; enter on rejection candle in breakout direction.",
+  "claimed_performance": null,
+  "timestamp": "[49:55]-[50:56]",
+  "source": "boomingbulls__mb0AeY9YyPg",
+  "source_title": "How to Read Charts Like a Professional Trader?",
+  "usefulness": 4
+ },
+ {
+  "name": "Daily breakout above multi-tested high (gold)",
+  "style": "swing",
+  "timeframes": [
+   "1d",
+   "4h",
+   "1h",
+   "15m"
+  ],
+  "indicators": [
+   "Fibonacci golden zone"
+  ],
+  "concepts": [
+   "consolidation breakout",
+   "pullback",
+   "liquidity sweep",
+   "round numbers",
+   "order block"
+  ],
+  "setup": "Daily: consolidation, breakout, healthy pullback into golden zone. Intraday: liquidity swept below round numbers 4300 and 4400 (double bottom on 15m). A daily high tested about four times has not broken.",
+  "entry": "Go long when price breaks above that daily high (watch for gap-up or sideways open).",
+  "stop_loss": "Not stated.",
+  "target": "4H levels marked as target 1/2/3 (visual only).",
+  "filters": "If market breaks down intraday, expect test of the most recent order block; sell on 5m with that OB as target 1. Speaker does not expect gold below 4300 (ultimate low).",
+  "testable": false,
+  "code_hint": "Target levels are chart-only; partial: long on daily close above a high touched >=4 times.",
+  "claimed_performance": null,
+  "timestamp": "[01:00]",
+  "source": "boomingbulls__rWBH5R8myU4",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Trap/sweep then 15m high break long (gold)",
+  "style": "intraday",
+  "timeframes": [
+   "30m",
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "trap",
+   "liquidity sweep",
+   "bullish breakout"
+  ],
+  "setup": "On 30m, price breaks a low (trap) and then gives a bullish breakout.",
+  "entry": "Shift to 15m; buy when the 15m high breaks with a close above the level.",
+  "stop_loss": "Not stated; trade was stopped out.",
+  "target": "Not stated.",
+  "filters": "Lesson: the confirmation candle had a large upper wick (evening star formed) - avoid weak confirmation candles.",
+  "testable": true,
+  "code_hint": "30m low sweep then close back above; on 15m long when close > prior swing high and upper wick < X% of range.",
+  "claimed_performance": "Loss trade.",
+  "timestamp": "[06:04]",
+  "source": "boomingbulls__rWBH5R8myU4",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY PDL sweep + inverted H&S, buy only on new high (3m)",
+  "style": "intraday",
+  "timeframes": [
+   "3m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "previous day low",
+   "inverted head and shoulders",
+   "pullback retest"
+  ],
+  "setup": "NIFTY at important support; opens near a marked zone, dips below it sweeping previous day low, forms support, then green candles; allow pullback and retest forming an inverted head and shoulders.",
+  "entry": "Enter only when price makes a new high (do not buy at the top of the initial green candles).",
+  "stop_loss": "Small stop (about 41 points stated).",
+  "target": "About 80 points sought; small stop and small target without compromising RR (~1:2).",
+  "filters": "Reduced capital during losing streak.",
+  "testable": true,
+  "code_hint": "3m: low < prev_day_low then close back above; after pullback that holds above sweep low, long on break of the post-sweep high; SL ~41 pts, TP ~80 pts.",
+  "claimed_performance": "About Rs 6.5 lakh profit booked (captions unclear) using ~Rs 4 lakh capital.",
+  "timestamp": "[09:07]",
+  "source": "boomingbulls__rWBH5R8myU4",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY gap-down green candle, long only on new high (3m)",
+  "style": "intraday",
+  "timeframes": [
+   "3m"
+  ],
+  "indicators": [
+   "moving average"
+  ],
+  "concepts": [
+   "gap down",
+   "bullish bias"
+  ],
+  "setup": "Gap-down open followed by a strong green candle (bullish bias).",
+  "entry": "Long only if market makes a new high.",
+  "stop_loss": "Small stop; moved to breakeven, exited at breakeven (-20 points).",
+  "target": "Small target; no 50% partial booking because targets are already small.",
+  "filters": null,
+  "testable": true,
+  "code_hint": "gap down open; first 3m candle bullish; long on break of its high; SL small; move to BE after favourable move.",
+  "claimed_performance": "Breakeven/small loss.",
+  "timestamp": "[10:08]",
+  "source": "boomingbulls__rWBH5R8myU4",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY pullback trap at previous day close",
+  "style": "intraday",
+  "timeframes": [
+   "3m"
+  ],
+  "indicators": [
+   "previous day close"
+  ],
+  "concepts": [
+   "trap",
+   "retest"
+  ],
+  "setup": "Price pulls back to previous day's close, retests and traps sellers.",
+  "entry": "Buy after the trap at previous day close.",
+  "stop_loss": "Not stated.",
+  "target": "53 points fixed; no 50% partial.",
+  "filters": null,
+  "testable": true,
+  "code_hint": "if low <= prev_close and close > prev_close (rejection) -> long; TP 53 pts.",
+  "claimed_performance": "~Rs 54,000 booked.",
+  "timestamp": "[11:10]",
+  "source": "boomingbulls__rWBH5R8myU4",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "15m flag continuation in strong bullish gold",
+  "style": "intraday",
+  "timeframes": [
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "flag",
+   "continuation"
+  ],
+  "setup": "Strong bullish move stalls into a flag on 15m.",
+  "entry": "Wait for a bullish candle; enter at the open of the next candle.",
+  "stop_loss": "Initial below flag; tightened as price moved.",
+  "target": "Not stated; fast target.",
+  "filters": null,
+  "testable": true,
+  "code_hint": "after impulse, small-range consolidation (flag); long at next open after bullish close out of flag.",
+  "claimed_performance": "9 lots, ~$8000 booked.",
+  "timestamp": "[11:10]",
+  "source": "boomingbulls__rWBH5R8myU4",
+  "source_title": "Gold Trading Analysis for this week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "VWAP dynamic support/resistance breakout-retest",
+  "style": "intraday",
+  "timeframes": [
+   "3m",
+   "5m",
+   "15m"
+  ],
+  "indicators": [
+   "VWAP (no bands)"
+  ],
+  "concepts": [
+   "breakout and retest",
+   "dynamic support/resistance",
+   "role reversal",
+   "key level"
+  ],
+  "setup": "Price near VWAP at an important level/zone. Market opens at the level and does NOT sweep liquidity below it.",
+  "entry": "Do not enter on the direct breakout. Enter on the retest: when price retests the zone and holds above VWAP (VWAP acting as support, previously resistance), buy. Mirror for sells: breakdown then retest below VWAP, sell.",
+  "stop_loss": "Not explicitly stated.",
+  "target": "Not explicitly stated for this mode; breakeven after price moves 50% to target (his practice).",
+  "filters": "Buy only if price above VWAP; sell only if below VWAP. When price is close to VWAP use retest/breakout entries; when far from VWAP use VWAP as target instead.",
+  "testable": true,
+  "code_hint": "vwap = session VWAP; level = prior S/R (e.g. prev day high/low). Long when close breaks above level, then a later bar's low touches level/VWAP zone and closes above both with no prior sweep below level; SL below retest low; move SL to entry at 50% of target.",
+  "claimed_performance": "Said to have 'a good win rate' (no number).",
+  "timestamp": "[01:00]-[03:02]",
+  "source": "boomingbulls__T04vDiuAG4w",
+  "source_title": "How to Use VWAP for Intraday Trading? || Beginner's Guide",
+  "usefulness": 4
+ },
+ {
+  "name": "Liquidity sweep + VWAP (breakout or VWAP-as-target mean reversion)",
+  "style": "intraday",
+  "timeframes": [
+   "3m",
+   "5m",
+   "15m"
+  ],
+  "indicators": [
+   "VWAP (no bands)"
+  ],
+  "concepts": [
+   "liquidity sweep",
+   "double/triple bottom",
+   "mean reversion",
+   "trap"
+  ],
+  "setup": "Support/resistance zone (e.g. double or triple bottom formed by wicks). Price traps the level by sweeping below it (liquidity sweep).",
+  "entry": "After the sweep, when the candle closes back (or on breakout/retest after the sweep), buy. Either a retest or a liquidity sweep is required. If VWAP is near, treat as breakout trade in VWAP's favour; if VWAP is away, use it as target.",
+  "stop_loss": "Not explicitly stated (beyond the sweep implied but not said).",
+  "target": "VWAP as target when price is away from VWAP, taken at about 1:2; market is attracted to VWAP.",
+  "filters": "For buys, price above VWAP or VWAP above as target; for sells, below VWAP or VWAP below as target.",
+  "testable": true,
+  "code_hint": "Detect equal lows (double/triple bottom); bar low < zone low then close > zone low = sweep; enter long next bar (or on retest); if vwap > entry and (vwap-entry) >= 2*(entry - sweep_low) set TP=vwap; SL below sweep low (assumption, not stated).",
+  "claimed_performance": null,
+  "timestamp": "[03:02]-[05:04]",
+  "source": "boomingbulls__T04vDiuAG4w",
+  "source_title": "How to Use VWAP for Intraday Trading? || Beginner's Guide",
+  "usefulness": 4
+ },
+ {
+  "name": "Stop below body of large breakout candle (replay round)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "breakout candle",
+   "stop placement",
+   "trap avoidance",
+   "cost-to-cost (breakeven)"
+  ],
+  "setup": "A large candle breaks all prior small candles and the high; the candle low would make the stop too large.",
+  "entry": "Buy already given by host (pre-set replay entry).",
+  "stop_loss": "Around the half of the breakout candle, slightly below; mark the candle body (not the wick) and place stop just below the body. Exactly at the half is said to risk a trap.",
+  "target": "First 1:2; after reaching 2R move stop to cost (breakeven); contestant exited at ~1:2-2.5 because the candle was very volatile.",
+  "filters": null,
+  "testable": true,
+  "code_hint": "if breakout_candle (close > max(high[-n:-1]) and range > k*avg_range): entry=close; sl=min(open,close) - small_buffer (or below 50% of candle); tp=entry+2*(entry-sl); on 2R hit move sl to entry",
+  "claimed_performance": null,
+  "timestamp": "[22:28]",
+  "source": "boomingbulls__TiAKZTYq0dY",
+  "source_title": "The Traders Battle || Episode 2 || Booming Bulls",
+  "usefulness": 1
+ },
+ {
+  "name": "Range breakout target 1:3",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "consolidation breakout",
+   "stop hunt below range"
+  ],
+  "setup": "Strongly bullish market that has consolidated; it previously trapped and took stops once and may do so again.",
+  "entry": "Buy (pre-set by host) inside/at the consolidation.",
+  "stop_loss": "Placed further below (below a prior red candle) with extra space, because price may sweep stops again.",
+  "target": "1:2 initially; if price breaks out of the range, extend to 1:3 because range breakouts tend to give a strong move.",
+  "filters": null,
+  "testable": false,
+  "code_hint": "Stop/candle choices were pointed out on screen; only general idea (extend target to 3R on range breakout) is codable.",
+  "claimed_performance": null,
+  "timestamp": "[24:29]-[25:30]",
+  "source": "boomingbulls__TiAKZTYq0dY",
+  "source_title": "The Traders Battle || Episode 2 || Booming Bulls",
+  "usefulness": 1
+ },
+ {
+  "name": "Liquidity-hunt reversal at pre-marked levels (contestant plan)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "liquidity hunt",
+   "pre-marked levels",
+   "reversal"
+  ],
+  "setup": "Mark levels in advance and do nothing in between; wait for price to reach the level.",
+  "entry": "If price hunts liquidity below the level, buy; if it hunts liquidity above the level, sell.",
+  "stop_loss": "Not stated.",
+  "target": "Contestant planned to hold a gold sell to 1:4 RR if activated.",
+  "filters": "Only trade at own levels ('less is more').",
+  "testable": false,
+  "code_hint": "Levels were chart-marked visually and not specified; sweep definition not given.",
+  "claimed_performance": null,
+  "timestamp": "[10:13]",
+  "source": "boomingbulls__UjAUyTUgG-I",
+  "source_title": "The Traders Battle || Episode 3 || Booming Bulls",
+  "usefulness": 1
+ },
+ {
+  "name": "FVG retest long (contestant trade)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "fair value gap",
+   "retest"
+  ],
+  "setup": "A fair value gap formed after a move.",
+  "entry": "Long on the retest of the FVG.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "Rule mentioned: once the move goes fast, move stop to cost (breakeven).",
+  "testable": false,
+  "code_hint": "Could be coded as 3-candle FVG retest, but timeframe, SL and target were not stated; chart visual only.",
+  "claimed_performance": null,
+  "timestamp": "[11:14]",
+  "source": "boomingbulls__UjAUyTUgG-I",
+  "source_title": "The Traders Battle || Episode 3 || Booming Bulls",
+  "usefulness": 1
+ },
+ {
+  "name": "Head-and-shoulders / order block sell bias (contestant plan)",
+  "style": "intraday",
+  "timeframes": [
+   "1h",
+   "4h",
+   "1d"
+  ],
+  "indicators": [],
+  "concepts": [
+   "order block",
+   "head and shoulders",
+   "retest",
+   "engulfing",
+   "trap"
+  ],
+  "setup": "Previous day's 1h order block; 4h head-and-shoulders forming; price sitting at a sell order block.",
+  "entry": "Sell only if the order block breaks, not directly: on the retest or on the opening candle after seeing some reaction.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "Top-down: daily candle engulfed prior move, read as a trap pointing lower.",
+  "testable": false,
+  "code_hint": "Pattern and zones were visual; no quantitative definitions given.",
+  "claimed_performance": null,
+  "timestamp": "[06:08]",
+  "source": "boomingbulls__UjAUyTUgG-I",
+  "source_title": "The Traders Battle || Episode 3 || Booming Bulls",
+  "usefulness": 1
+ },
+ {
+  "name": "Gold short from resistance with liquidity/put-support targets, add on FVG inversion",
+  "style": "intraday",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "liquidity heatmap",
+   "GEX put support level"
+  ],
+  "concepts": [
+   "resistance",
+   "liquidity sweep of current day high",
+   "lower high lower low",
+   "fair value gap",
+   "inverse fair value gap",
+   "trailing stop"
+  ],
+  "setup": "Current day high swept 2-3 times; price forming lower highs/lower lows below 4190 resistance; heatmap shows nearest liquidity at 4180 and larger liquidity below (4137).",
+  "entry": "Short at 4190 resistance. Add quantity if price breaks (inverts) the bullish FVG on a closing basis; a retest should not go above the level.",
+  "stop_loss": "Initially wider; reduced to about $500 risk; moved to breakeven before the day's put-support level; tightened after consolidation.",
+  "target": "4175, then day low 4150; on breakdown of put support, next target about $15 (150 pips) lower; then trail the stop (blue trailing line).",
+  "filters": "If price holds the put support and sellers get trapped, cut at breakeven. Bullish alternative: if price consolidates above 4200 after US open, target 4220.",
+  "testable": false,
+  "code_hint": "Depends on heatmap and GEX data not in OHLCV; partial: short at resistance after repeated sweeps of day high, add on close below bullish FVG low, trail stop.",
+  "claimed_performance": "About $32,000 booked in this session; title claims ~$64,000.",
+  "timestamp": "[00:00]",
+  "source": "boomingbulls__URwSTeF5RJM",
+  "source_title": "Psychology Behind My $64,000 Trade",
+  "usefulness": 2
+ },
+ {
+  "name": "Contestant swing entry: 4H close below 50 EMA (EURUSD short)",
+  "style": "swing",
+  "timeframes": [
+   "4h"
+  ],
+  "indicators": [
+   "EMA 50"
+  ],
+  "concepts": [
+   "trend"
+  ],
+  "setup": "50 EMA indicates downtrend.",
+  "entry": "Sell after a 4H candle closes below (breaks) the EMA.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": null,
+  "testable": true,
+  "code_hint": "on 4h: if close crosses below EMA50 and EMA50 sloping down -> short.",
+  "claimed_performance": null,
+  "timestamp": "[04:05]",
+  "source": "boomingbulls__vQ33R1JwjFs",
+  "source_title": "The Traders Battle || Episode 1 || Booming Bulls",
+  "usefulness": 1
+ },
+ {
+  "name": "Contestant swing entry: PDL sweep + 15m hammer (gold long)",
+  "style": "swing",
+  "timeframes": [
+   "15m"
+  ],
+  "indicators": [
+   "previous day low"
+  ],
+  "concepts": [
+   "liquidity sweep",
+   "hammer"
+  ],
+  "setup": "Gold sweeps previous day low.",
+  "entry": "Buy on a strong hammer candle on 15m after the sweep.",
+  "stop_loss": "Not stated.",
+  "target": "1:1.6 RR.",
+  "filters": null,
+  "testable": true,
+  "code_hint": "if low < prev_day_low and 15m candle is hammer closing above prev_day_low -> long; target 1.6R.",
+  "claimed_performance": null,
+  "timestamp": "[04:05]",
+  "source": "boomingbulls__vQ33R1JwjFs",
+  "source_title": "The Traders Battle || Episode 1 || Booming Bulls",
+  "usefulness": 1
+ },
+ {
+  "name": "Order block + Fib 78.6% + value area low reversal zone",
+  "style": "swing",
+  "timeframes": [
+   "1d",
+   "4h",
+   "5m"
+  ],
+  "indicators": [
+   "Fibonacci 78.6%",
+   "fixed range volume profile (VAL, VAH, POC)"
+  ],
+  "concepts": [
+   "order block",
+   "golden zone",
+   "value area",
+   "confluence"
+  ],
+  "setup": "Higher timeframe: market broke out of a long consolidation, formed an order block and made a move; now pulling back below the Fib golden zone. Draw fixed range volume profile from the consolidation.",
+  "entry": "Expect reversal where Fib 78.6% coincides with value area low and order block (gold ~4120 COMEX). Entry trigger not specified beyond reversal at zone.",
+  "stop_loss": "Not stated (zone considered maximum downside).",
+  "target": "Upside levels: 4100 round number, 4122, break of 4163 (order block high), then NFP high 4258.",
+  "filters": "General observation stated: market usually falls from above value area high, comes to POC, then reverses or breaks down.",
+  "testable": true,
+  "code_hint": "Compute swing range Fib 78.6% and volume profile VAL over consolidation window; flag long zone when |fib786 - VAL| small and price enters zone; requires defining consolidation window (not specified).",
+  "claimed_performance": null,
+  "timestamp": "[00:00]-[02:01]",
+  "source": "boomingbulls__wxirWNzVr28",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "15m BOS + 200 MA pullback, 5m liquidity sweep then buy on new high",
+  "style": "intraday",
+  "timeframes": [
+   "15m",
+   "5m"
+  ],
+  "indicators": [
+   "MA 200"
+  ],
+  "concepts": [
+   "break of structure",
+   "order block",
+   "liquidity sweep",
+   "pullback"
+  ],
+  "setup": "On 15m, after a break of structure, price pulls back and takes support at the 200 moving average; mark an order block.",
+  "entry": "On 5m: price makes a breakdown that sweeps liquidity; when it then makes a high (breaks back up), buy.",
+  "stop_loss": "At/below the zone (price nearly hit it before reversing).",
+  "target": "Target not quantified; was hit.",
+  "filters": "None stated.",
+  "testable": true,
+  "code_hint": "15m: bullish BOS then close near SMA200 (touch). 5m: low < prior swing low (sweep) then close > recent swing high => long; SL below sweep low / zone; TP fixed R.",
+  "claimed_performance": "Target hit; shared in free Telegram.",
+  "timestamp": "[03:02]-[04:03]",
+  "source": "boomingbulls__wxirWNzVr28",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "HTF breakdown then sell new low on 15m",
+  "style": "intraday",
+  "timeframes": [
+   "30m",
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "breakdown",
+   "new low"
+  ],
+  "setup": "30m shows market has already broken down.",
+  "entry": "Sell on a new low on 15m.",
+  "stop_loss": "Not stated; moved out at breakeven after target 1 for risk management.",
+  "target": "Target 1 hit; full target later hit after he was out.",
+  "filters": "None stated.",
+  "testable": true,
+  "code_hint": "30m close below prior swing low; on 15m enter short on break of latest low; TP1 at 1R (assumed unspecified), move SL to BE.",
+  "claimed_performance": null,
+  "timestamp": "[04:03]",
+  "source": "boomingbulls__wxirWNzVr28",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY gap-zone rejection short",
+  "style": "intraday",
+  "timeframes": [
+   "3m",
+   "1m",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "gap zone",
+   "previous day low",
+   "rejection candle",
+   "breakdown and retest",
+   "trend line"
+  ],
+  "setup": "Mark gaps; gaps act as strong zones. Example: previous day low and current day high formed an important zone.",
+  "entry": "When price comes into the gap zone and forms a rejection candle (proper red candle), short. On another day, short on breakdown and retest of the same zone (first candle sell would also have worked).",
+  "stop_loss": "Not stated; moved to breakeven after target 1.",
+  "target": "Target 1 then target 2; he exited at breakeven after T1 both days and target 2 was subsequently hit. Another example used handle of a U-shape/cup-and-handle as target, booked 47 points.",
+  "filters": "After a gap-down big red candle, do not enter in the first minute; wait for a base.",
+  "testable": true,
+  "code_hint": "Define gap zone = [prev day low, today's open] for gap-down (or prev close vs open). Short when price retraces into zone and closes bearish below open of rejection; SL above zone high; TP1/TP2 at fixed R; compare BE-after-T1 vs hold.",
+  "claimed_performance": "He says holding instead of breakeven would have hit target 2 on both days.",
+  "timestamp": "[05:04]-[07:06]",
+  "source": "boomingbulls__wxirWNzVr28",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Higher-timeframe zone + lower-timeframe liquidity sweep trap buy (Dow Jones)",
+  "style": "intraday",
+  "timeframes": [
+   "1h",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "trap",
+   "multi-timeframe confirmation",
+   "prior reversal zone"
+  ],
+  "setup": "Mark zone where the market last reversed properly, also a liquidity level.",
+  "entry": "On 5m, the same structure seen on the higher timeframe: liquidity swept, trap formed, strong 5m candle -> buy.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated; went straight to target.",
+  "filters": "He notes a similar 1m signal earlier was a fake; 5m confirmation worked.",
+  "testable": false,
+  "code_hint": "Zone derived visually from prior reversal; could approximate as prior swing low zone with 5m sweep-and-reclaim, but not specified.",
+  "claimed_performance": "Good profit on this trade.",
+  "timestamp": "[08:07]-[09:08]",
+  "source": "boomingbulls__wxirWNzVr28",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Support order block reacted thrice + MA, buy on BOS at open candle (failed)",
+  "style": "intraday",
+  "timeframes": [
+   "1h"
+  ],
+  "indicators": [
+   "moving average (unspecified)"
+  ],
+  "concepts": [
+   "order block",
+   "support",
+   "break of structure"
+  ],
+  "setup": "Gold 1h at a support order block that has reacted three times; moving average applied.",
+  "entry": "Buy on break of structure; he bought on the open candle.",
+  "stop_loss": "Hit.",
+  "target": "Not stated.",
+  "filters": "None.",
+  "testable": false,
+  "code_hint": "MA length and zone not specified.",
+  "claimed_performance": "Stop loss hit.",
+  "timestamp": "[08:07]",
+  "source": "boomingbulls__wxirWNzVr28",
+  "source_title": "Gold & Bitcoin Analysis for This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Dow Jones 5m inverted head-and-shoulders breakout at important zone",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "inverted head and shoulders",
+   "breakout",
+   "zone"
+  ],
+  "setup": "Price at an important zone on 5m forms an inverted head and shoulders.",
+  "entry": "Buy on breakout of the pattern (neckline).",
+  "stop_loss": "Not specified.",
+  "target": "Not specified.",
+  "filters": "Speaker says this is the only Dow Jones strategy he still trades.",
+  "testable": true,
+  "code_hint": "Detect 3 swing lows with middle lowest and shoulders within tolerance, neckline = max of intervening highs; buy on close above neckline; SL below right shoulder; TP = pattern height or 2R.",
+  "claimed_performance": "Speaker claims a good win rate, used for 2-3 years (no numbers).",
+  "timestamp": "[04:02]",
+  "source": "boomingbulls__YEmDA434atA",
+  "source_title": "Gold Next Levels Explained || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY Fibonacci golden-zone retest",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "Fibonacci"
+  ],
+  "concepts": [
+   "golden zone",
+   "retest",
+   "three-touch level",
+   "gap open"
+  ],
+  "setup": "With frequent gaps, mark levels with three touches, see where market opens and whether it retests. Speaker observes Fib golden zones have been working well on NIFTY recently.",
+  "entry": "When price returns to the golden zone, plan the trade in the prevailing direction.",
+  "stop_loss": "Not specified (price came near SL).",
+  "target": "60 NIFTY points.",
+  "filters": "None stated; increased capital (~10 lakh) this time.",
+  "testable": true,
+  "code_hint": "Last impulse leg; golden zone = 0.5-0.618 retracement; enter on reaction candle in impulse direction; TP 60 pts.",
+  "claimed_performance": "Small profit after near-stop drawdown.",
+  "timestamp": "[04:02]-[05:04]",
+  "source": "boomingbulls__YEmDA434atA",
+  "source_title": "Gold Next Levels Explained || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY opening-bodies zone + round-number close",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "opening bodies zone",
+   "round number",
+   "retest vs close"
+  ],
+  "setup": "Zone drawn by connecting opening candle bodies; also a round number. Price drops to it; what matters is whether it retests or closes above.",
+  "entry": "After a close above the zone/round number, enter long (direction implied).",
+  "stop_loss": "Not specified; stopped out.",
+  "target": "68 points.",
+  "filters": "None.",
+  "testable": true,
+  "code_hint": "Zone = range of opening bars' bodies (multi-day); long on 5m close back above zone near round number; TP 68 pts.",
+  "claimed_performance": "Loss of ~56,000 using ~8 lakh capital.",
+  "timestamp": "[05:04]",
+  "source": "boomingbulls__YEmDA434atA",
+  "source_title": "Gold Next Levels Explained || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Trend line + FVG tap short (gold, 15m)",
+  "style": "intraday",
+  "timeframes": [
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "descending trend line",
+   "fair value gap",
+   "downtrend"
+  ],
+  "setup": "Descending trend line and a bearish FVG overhead in a downtrend.",
+  "entry": "Sell when price taps the FVG and turns down.",
+  "stop_loss": "Moved to breakeven; got taken out (~1,200 loss reported).",
+  "target": "160 pips ($16).",
+  "filters": "15m strategy - slow to play out.",
+  "testable": true,
+  "code_hint": "Bearish FVG under a falling trendline; short on rejection close; TP = entry - $16; BE after partial progress.",
+  "claimed_performance": "Small loss / breakeven.",
+  "timestamp": "[05:04]-[06:06]",
+  "source": "boomingbulls__YEmDA434atA",
+  "source_title": "Gold Next Levels Explained || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Breakdown-retest-new-low short (crude oil)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "breakdown",
+   "retest",
+   "new low"
+  ],
+  "setup": "Level breaks down, then price retests it.",
+  "entry": "Sell when a new low is made after the retest (taken on the open candle).",
+  "stop_loss": "Not specified.",
+  "target": "Not specified; target often reached quickly, sometimes beyond plan.",
+  "filters": "Speaker says this is the only crude oil strategy he kept because it gives good results.",
+  "testable": true,
+  "code_hint": "Close below support -> wait for price to retrace to support -> short on break of the retest swing low; SL above retest high; TP 2R.",
+  "claimed_performance": "Called the one crude strategy still giving good results.",
+  "timestamp": "[06:06]",
+  "source": "boomingbulls__YEmDA434atA",
+  "source_title": "Gold Next Levels Explained || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Range breakdown short (NASDAQ)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "range between two levels",
+   "breakdown",
+   "retest"
+  ],
+  "setup": "NASDAQ retested a level and was stuck between two levels.",
+  "entry": "Sell after it breaks below the lower level.",
+  "stop_loss": "Not specified.",
+  "target": "215 points, set as system TP.",
+  "filters": "None.",
+  "testable": true,
+  "code_hint": "Define range from two marked levels; short on close below lower; TP = entry - 215 pts.",
+  "claimed_performance": "~$7,000 (systematic size).",
+  "timestamp": "[07:07]",
+  "source": "boomingbulls__YEmDA434atA",
+  "source_title": "Gold Next Levels Explained || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "15m liquidity sweep back into zone, buy on new high (BTC)",
+  "style": "intraday",
+  "timeframes": [
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "zone reclaim",
+   "breakeven"
+  ],
+  "setup": "Downside liquidity sweep on 15m, price returns to the same zone.",
+  "entry": "Buy when price makes a new high after returning.",
+  "stop_loss": "Below sweep; moved to breakeven and was taken out.",
+  "target": "Not specified.",
+  "filters": "Counter-trend in a falling market; result was breakeven.",
+  "testable": true,
+  "code_hint": "Wick below swing low then close back inside zone; buy on break of post-sweep high; SL below sweep low.",
+  "claimed_performance": "Breakeven.",
+  "timestamp": "[03:01]-[04:02]",
+  "source": "boomingbulls__YEmDA434atA",
+  "source_title": "Gold Next Levels Explained || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Breaker block retest (ICT) - 1m",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "order block",
+   "breaker block",
+   "breakout and retest",
+   "liquidity sweep"
+  ],
+  "setup": "Mark an order block. When an order block is broken it becomes a breaker block. Sideways range then breakout with a big candle.",
+  "entry": "Trade the retest of the breaker block in the direction of the break (buy at its support after bullish break; sell at retest after bearish break). Optional confirmation: wait for a confirmation candle and enter when price breaks its high (for buys). In the gold short example he sold on the open candle at the retest.",
+  "stop_loss": "Not stated precisely (beyond the block).",
+  "target": "Not quantified; quick target hit in first example; he usually books rather than holds when giving trades on Telegram.",
+  "filters": "Candle should be good at the support; same setup lost on another occasion — judge by win rate over many trades.",
+  "testable": true,
+  "code_hint": "Identify order block (last opposite candle before impulse); when price closes beyond the OB in the opposite direction mark breaker; on retest of breaker zone and break of confirmation candle high/low enter; SL beyond breaker; TP fixed R.",
+  "claimed_performance": "Example wins (~60,000 across two brokers on a live gold trade; ~$10k-ish on breaker short) and one loss on identical setup.",
+  "timestamp": "[01:01]-[03:03], [07:08]",
+  "source": "boomingbulls__ZCioXqVCP9c",
+  "source_title": "Gold Price Prediction This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "1-hour candle trend-change filter for gold",
+  "style": "intraday",
+  "timeframes": [
+   "1h"
+  ],
+  "indicators": [],
+  "concepts": [
+   "wick rejection",
+   "trend change"
+  ],
+  "setup": "Gold in sell trend after consolidation breakdown.",
+  "entry": "Keep only sell plans until a 1h candle shows a lower wick/pin with bullish body on top; only then form a buy view.",
+  "stop_loss": "Not applicable (bias filter).",
+  "target": "Not applicable.",
+  "filters": "Also: break above Friday's high 4051 changes plan.",
+  "testable": true,
+  "code_hint": "bias = 'sell' until a 1h candle with lower_wick > k*body and close > open appears (k not specified).",
+  "claimed_performance": null,
+  "timestamp": "[01:01]",
+  "source": "boomingbulls__ZCioXqVCP9c",
+  "source_title": "Gold Price Prediction This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY resistance/round-number trap short",
+  "style": "intraday",
+  "timeframes": [
+   "1d",
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "trap",
+   "resistance",
+   "round number",
+   "gap up"
+  ],
+  "setup": "Daily red candle; market gaps up and reaches resistance at a round number (23,100).",
+  "entry": "Wait for red candles; when price gives a closing back below (trap), short (puts).",
+  "stop_loss": "Not stated.",
+  "target": "Not stated; he exited early and the market fell much further.",
+  "filters": "Skip buying immediately after gap-up.",
+  "testable": false,
+  "code_hint": "Resistance level visual; approximate with round numbers (multiples of 100) and close back below after high above.",
+  "claimed_performance": "Profitable, ~80,000 mentioned for the winning day.",
+  "timestamp": "[03:03]-[04:04]",
+  "source": "boomingbulls__ZCioXqVCP9c",
+  "source_title": "Gold Price Prediction This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "NIFTY previous-day-close / EMA / round-number trap sell (failed)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "EMA (unspecified)"
+  ],
+  "concepts": [
+   "previous day close",
+   "trap",
+   "round number",
+   "liquidity"
+  ],
+  "setup": "Bearish market; price goes above previous day close (PDC) for liquidity, also trapping EMA, a level and the 23,700 round number.",
+  "entry": "Sell after the trap above PDC.",
+  "stop_loss": "Hit by one candle; he says stops may need to be bigger, which he dislikes.",
+  "target": "Not stated.",
+  "filters": "Bearish context.",
+  "testable": true,
+  "code_hint": "Bearish trend; high > PDC (and > round number) then close back below PDC => short; SL above trap high; record result.",
+  "claimed_performance": "Loss ~43,000.",
+  "timestamp": "[04:04]-[05:05]",
+  "source": "boomingbulls__ZCioXqVCP9c",
+  "source_title": "Gold Price Prediction This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Trend-line break retest sell (Nasdaq, failed)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "trend line",
+   "higher high higher low",
+   "retest"
+  ],
+  "setup": "Choppy uptrend repeatedly supported by a trend line (HH/HL); then a close below it.",
+  "entry": "Sell on retest after close below trend line; also tried after a new low.",
+  "stop_loss": "Hit on both.",
+  "target": "Not stated.",
+  "filters": "None.",
+  "testable": false,
+  "code_hint": "Trend line drawn visually.",
+  "claimed_performance": "Stop loss hit.",
+  "timestamp": "[06:06]-[07:08]",
+  "source": "boomingbulls__ZCioXqVCP9c",
+  "source_title": "Gold Price Prediction This Week || Trade Logic Series",
+  "usefulness": 3
+ },
+ {
+  "name": "Obvious-level stop hunt into demand zone (SMC trap)",
+  "style": "scalping",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "stop hunt",
+   "demand zone",
+   "break of structure",
+   "support-resistance flip"
+  ],
+  "setup": "1) Prior structure break upward from a sweep low creates a demand zone (the base of the impulsive move). 2) A multi-touch (3+) support forms above it — obvious retail level with stops beneath.",
+  "entry": "Do not buy the obvious support. Wait for price to break below it (stop hunt) and reach the demand zone; buy inside the demand zone.",
+  "stop_loss": "Below the demand zone.",
+  "target": "Above the obvious level / next resistance where opposing stops sit; visual RR about 1:3.",
+  "filters": "Level must be 'obvious' (3+ equal touches). Mirror logic for shorts at supply.",
+  "testable": true,
+  "code_hint": "Detect equal lows (>=3 touches within tolerance) above a demand zone defined by the low of the last impulsive leg that broke a prior swing high. Long when price trades into demand zone after breaking the equal lows. SL zone low - buffer; TP next swing high.",
+  "claimed_performance": null,
+  "timestamp": "[00:00]-[01:10]",
+  "source": "tansview__-0LWyewSWzw",
+  "source_title": "Gold scalping secret (Smart Money ka Trap)",
+  "usefulness": 4
+ },
+ {
+  "name": "PDL sweep + index/option divergence (call buy)",
+  "style": "intraday",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "previous day low",
+   "ATM option premium chart"
+  ],
+  "concepts": [
+   "liquidity sweep",
+   "previous day low",
+   "double bottom",
+   "index-option divergence"
+  ],
+  "setup": "Opening 30 minutes: NIFTY falls and sweeps just below the previous day's low (stop-loss liquidity under PDL).",
+  "entry": "On the retest, NIFTY forms a higher low (does not break the sweep low) while the ATM call premium prints a lower low. Buy the ATM CE at that point (~09:43 in example).",
+  "stop_loss": "Just below the option premium's new low (~4.4% of premium in example); equivalently below NIFTY sweep low.",
+  "target": "Large RR box shown (>1:5); NIFTY rallied back to the morning high area.",
+  "filters": "First hour after open; level must be the previous day low.",
+  "testable": true,
+  "code_hint": "Index part testable on 1m/5m OHLCV: low < PDL, then within N bars a higher low that holds above sweep low and close > PDL -> long, SL below sweep low. Option divergence part needs historical option premium data (not available free).",
+  "claimed_performance": null,
+  "timestamp": "[00:13]-[01:16]",
+  "source": "learner_gautammm__qx16jIz1qjo",
+  "source_title": "Nifty Secret Revealed",
+  "usefulness": 4
+ }
+]

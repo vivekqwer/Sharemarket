@@ -24,6 +24,7 @@ YOUTUBE_CHANNELS = [
     "https://www.youtube.com/@boomingbulls",
     "https://www.youtube.com/@learner_gautammm",
     "https://www.youtube.com/@thetraderoomsss",
+    "https://www.youtube.com/@gautammjhaa",
 ]
 
 

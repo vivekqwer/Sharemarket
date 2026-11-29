@@ -157,9 +157,11 @@ STRATEGY_KW = re.compile(
 
 
 def priority(v: dict) -> tuple:
-    """Strategy-titled long videos first, then other long videos/streams, shorts last."""
+    """Strategy-titled videos first (Shorts before long: tiny transcripts, and their audio cannot be
+    recovered any other way on this PC), then everything else with Shorts last."""
     strat = bool(v.get("title") and STRATEGY_KW.search(v["title"]))
-    return (v.get("tab") == "shorts", not strat, -(v.get("duration") or 0))
+    is_short = v.get("tab") == "shorts" or (v.get("duration") or 0) <= 180
+    return (not strat, not is_short if strat else is_short, v.get("duration") or 0)
 
 
 def run(list_only: bool = False, relist: bool = False):

@@ -7,6 +7,7 @@ const NAV = [
   { to: "/signals", label: "Signals", icon: "⚡" },
   { to: "/watchlist", label: "Watchlist", icon: "★" },
   { to: "/news", label: "News", icon: "▤" },
+  { to: "/knowledge", label: "Knowledge", icon: "◎" },
 ];
 
 export default function Layout({ children }: { children: ReactNode }) {
