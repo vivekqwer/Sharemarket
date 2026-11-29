@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 426 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 434 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (24)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
@@ -291,7 +291,7 @@ Extracted from 426 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Nifty Secret Revealed](https://www.youtube.com/watch?v=qx16jIz1qjo) [00:13]-[01:16]
 
-## Liquidity (21)
+## Liquidity (22)
 ### Prior swing-high liquidity break (gold 1m)
 - **Style / TF:** scalping · 1m
 - **Indicators / concepts:** liquidity, prior swing high, breakout, pullback / higher low
@@ -351,6 +351,18 @@ Extracted from 426 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — level = max(high over prior N bars excluding last k); if high[t] > level and close[t] < level: short at close[t]; target = lower horizontal support (e.g. prior swing low / range low); stop = high[t] (assumed, not shown).
 - **Claimed:** Example on chart only: -2.05% move over 16 bars (4 h) after the sweep.
 - **Source:** [Liquidity: Catch Top& Bottom](https://www.youtube.com/watch?v=Tl7-0SsFPn4) [00:21]-[01:27]
+
+### Range high/low as liquidity (shown, rule unstated)
+- **Style / TF:** swing · 1h
+- **Indicators / concepts:** liquidity, support and resistance, range high, range low, double bottom tag, wick above range high
+- **Setup:** Visual only: price in a range between a marked swing high and swing low; second test of the low dips to/just under the low line and then rallies to the high.
+- **Entry:** Not stated.
+- **Stop loss:** Not stated.
+- **Target:** Not stated; visual path goes from the range low back to the range high.
+- **Filters:** None shown.
+- **Testable:** False — Untestable as given: no entry/stop/target rule on screen. Candidate idea from the drawing: range_high = rolling swing high, range_low = rolling swing low; event when low < range_low and close > range_low (sweep), then track whether price reaches range_high.
+- **Claimed:** None
+- **Source:** [Liquidity vs Support Resistance 📊](https://www.youtube.com/watch?v=TrFaJNXHZSU) [00:04]-[00:54]
 
 ### Long on pullback after break of prior high (visual)
 - **Style / TF:** scalping · 1m
@@ -1594,6 +1606,43 @@ Extracted from 426 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Master the patterns. Control the risk. Let the profits follow.](https://www.youtube.com/watch?v=PKVViULXzvU) [00:34-00:51]
 
+## Resistance Zone (3)
+### Short at retest of broken round-number resistance zone (Nasdaq)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** resistance zone, retest, round number, risk-reward, support zone target
+- **Setup:** Price traded above ~31,000, broke down sharply below it, made a low near 30,910, then rallied back up into a marked zone 30,987-31,009 (round level 31,000).
+- **Entry:** Short as price reaches the zone (captions 'Market. This is an', 'Entering an', 'Karne aa raha hai', 'Ekdam perfect jagah pe', 'Candle dikhti hai toh'). The entry appears to be placed as a level order before the candle reaches the zone; exact trigger candle not stated.
+- **Stop loss:** Above the zone (red risk box on position tool); exact price not legible.
+- **Target:** Initial RR 1.69; after a strong rejection candle, target extended to about RR 3.7-4.0 toward a lower purple support zone (captions '1:3 ka 1:4 kar dunga', 'Market support pe aa...').
+- **Filters:** None stated.
+- **Testable:** True — level = round number or prior breakdown level; after close < level - x, wait for high >= level - zone_width; short there; stop = zone_top + buffer; target = nearest prior support or 3-4R.
+- **Claimed:** Session P&L shown about +18,000 to +19,600 after two stop losses (account currency not shown).
+- **Source:** [Two stop losses, then one trade changed the whole session. 📈](https://www.youtube.com/watch?v=b1hv777le7w&t=14s) [00:14]
+
+### 1m consolidation under resistance, buy put on break of small support zone
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** Fibonacci retracement (0.236/0.382/0.5/0.618/0.786/1.618), moving average lines on option chart (settings not shown), resistance zone, falling trendline, support zone break, Fibonacci retracement, option buying, scaling in
+- **Setup:** NIFTY futures 1m: after a sharp fall, price retraces and stalls in a tight range below a resistance zone and under a falling trendline; the retracement sits around the 0.382-0.5 Fibonacci levels of the drop.
+- **Entry:** Buy the NIFTY near-ATM PUT (21500 PE) as futures break below the small support zone (~21,461-21,465); position added in 1,800-qty steps.
+- **Stop loss:** Not stated.
+- **Target:** Not stated; Fibonacci 1.618 extension (21,412.15) is drawn below; exit was taken with futures near 21,435-21,440 and the put around 114.
+- **Filters:** Morning session (title 'Live morning scalping').
+- **Testable:** False — Zones/trendline are hand-drawn and no stop/target rule is stated. Approximation: after a down leg, if price consolidates N bars with high below 0.382-0.5 retracement and then closes below consolidation low -> short / buy put; exit near 1.618 extension (unconfirmed).
+- **Claimed:** Single trade shown: 5,400 qty, buy avg 103.44, sell avg 113.93, P&L +56,645.
+- **Source:** [Nifty option scalping 🔥🔥#banknifty #nifty #trading #trader #stockmarket #marketcrash](https://www.youtube.com/watch?v=CJrLzD0baCY) [00:00]-[00:57]
+
+### Sell ATM call on trendline break below resistance zone
+- **Style / TF:** intraday · unknown intraday (likely 1m-5m)
+- **Indicators / concepts:** two short moving averages (periods not shown), resistance zone, rising trendline break, option selling, hold winners, add to winning position
+- **Setup:** BankNifty spot rallies into a drawn resistance zone (about 51,560-51,600) that capped earlier highs; a short rising trendline is drawn under the last up-leg.
+- **Entry:** When spot closes below the rising trendline under the resistance zone, sell the near-ATM call (51300 CE shown). Position size was later increased from 3,600 to 4,500 qty while in profit.
+- **Stop loss:** Not stated. End-of-video risk-reward tool on the option chart places the stop just above the breakdown candle (10.55 points above 347.20 entry, about 3%); an earlier version of the tool showed 26.75 points.
+- **Target:** Not stated. Risk-reward tool target 63.10 points below entry (about 18%), RR 5.98; position was held while premium kept falling (title: hold winning trade).
+- **Filters:** A second support zone around spot 51,300 was drawn at 00:42; role unclear without audio.
+- **Testable:** True — On spot OHLCV: resistance = cluster of recent swing highs (zone width ~0.1%); trendline = line through last two higher swing lows of the leg into resistance; signal = high within zone in last N bars AND close < trendline value. Simulate short call by short spot/negative delta; stop = high of breakdown swing; exit at 1:5-1:6 RR or next support. Trendline/zone definitions are approximations of hand-drawn lines.
+- **Claimed:** On-screen open P&L reached about +2,65,266 on -4,500 qty; RR tool shows 5.98.
+- **Source:** [Option selling 🔥 #trading #banknifty](https://www.youtube.com/watch?v=LxIGXws9xk8) [00:01]-[00:58]
+
 ## Inside Candle (3)
 ### Inside candle (mother candle range) breakout long on US30
 - **Style / TF:** intraday · 
@@ -2090,31 +2139,6 @@ Extracted from 426 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Turned -28,567.50 into +4,53,009 total on the day (single put trade +4,44,051.75).
 - **Source:** [From loss to big profit 🤑🤑 #banknifty #scalping](https://www.youtube.com/watch?v=a2pyRps2B1I) [00:04]-[00:46]
 
-## Resistance Zone (2)
-### Short at retest of broken round-number resistance zone (Nasdaq)
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** resistance zone, retest, round number, risk-reward, support zone target
-- **Setup:** Price traded above ~31,000, broke down sharply below it, made a low near 30,910, then rallied back up into a marked zone 30,987-31,009 (round level 31,000).
-- **Entry:** Short as price reaches the zone (captions 'Market. This is an', 'Entering an', 'Karne aa raha hai', 'Ekdam perfect jagah pe', 'Candle dikhti hai toh'). The entry appears to be placed as a level order before the candle reaches the zone; exact trigger candle not stated.
-- **Stop loss:** Above the zone (red risk box on position tool); exact price not legible.
-- **Target:** Initial RR 1.69; after a strong rejection candle, target extended to about RR 3.7-4.0 toward a lower purple support zone (captions '1:3 ka 1:4 kar dunga', 'Market support pe aa...').
-- **Filters:** None stated.
-- **Testable:** True — level = round number or prior breakdown level; after close < level - x, wait for high >= level - zone_width; short there; stop = zone_top + buffer; target = nearest prior support or 3-4R.
-- **Claimed:** Session P&L shown about +18,000 to +19,600 after two stop losses (account currency not shown).
-- **Source:** [Two stop losses, then one trade changed the whole session. 📈](https://www.youtube.com/watch?v=b1hv777le7w&t=14s) [00:14]
-
-### Sell ATM call on trendline break below resistance zone
-- **Style / TF:** intraday · unknown intraday (likely 1m-5m)
-- **Indicators / concepts:** two short moving averages (periods not shown), resistance zone, rising trendline break, option selling, hold winners, add to winning position
-- **Setup:** BankNifty spot rallies into a drawn resistance zone (about 51,560-51,600) that capped earlier highs; a short rising trendline is drawn under the last up-leg.
-- **Entry:** When spot closes below the rising trendline under the resistance zone, sell the near-ATM call (51300 CE shown). Position size was later increased from 3,600 to 4,500 qty while in profit.
-- **Stop loss:** Not stated. End-of-video risk-reward tool on the option chart places the stop just above the breakdown candle (10.55 points above 347.20 entry, about 3%); an earlier version of the tool showed 26.75 points.
-- **Target:** Not stated. Risk-reward tool target 63.10 points below entry (about 18%), RR 5.98; position was held while premium kept falling (title: hold winning trade).
-- **Filters:** A second support zone around spot 51,300 was drawn at 00:42; role unclear without audio.
-- **Testable:** True — On spot OHLCV: resistance = cluster of recent swing highs (zone width ~0.1%); trendline = line through last two higher swing lows of the leg into resistance; signal = high within zone in last N bars AND close < trendline value. Simulate short call by short spot/negative delta; stop = high of breakdown swing; exit at 1:5-1:6 RR or next support. Trendline/zone definitions are approximations of hand-drawn lines.
-- **Claimed:** On-screen open P&L reached about +2,65,266 on -4,500 qty; RR tool shows 5.98.
-- **Source:** [Option selling 🔥 #trading #banknifty](https://www.youtube.com/watch?v=LxIGXws9xk8) [00:01]-[00:58]
-
 ## Range / Consolidation (2)
 ### Consolidation box breakout (both directions) on EUR/USD 5m
 - **Style / TF:** intraday · 5m
@@ -2278,28 +2302,28 @@ Extracted from 426 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Day 51: Rejection Candle Vs Power Candle In Breakouts 📊](https://www.youtube.com/watch?v=mlrWUBI_Bp8) [00:08-00:17]
 
-### Sell red rejection candle at resistance after pullback in downtrend (drawn Type I/II)
+### Type I: sell red rejection candle when price returns to its breakdown zone, confirmed by break of low (CHoCH)
 - **Style / TF:** intraday · 
 - **Indicators / concepts:** market structure, resistance zone, pullback, change of character (CHoCH), risk-reward
-- **Setup:** Downtrend (drawn label 'Bearish'); price retraces up into a horizontal zone drawn with two lines near a previous breakdown level.
-- **Entry:** Red candle at the resistance zone; caption 'yahan pe mujhe sell' (sell here).
-- **Stop loss:** Not visible; an RR box is drawn starting at the red candle.
-- **Target:** Price drawn falling through the prior swing low line, marked 'CHoCH'; exact target not stated.
-- **Filters:** Caption at the low says 'Yahan pe bottom ... Poor quality' (meaning unclear without audio).
-- **Testable:** False — Zone is hand-drawn and the stop/target are not shown; could be approximated as: downtrend (lower highs), close back near prior breakdown level, bearish candle -> short, but rules are not specified.
+- **Setup:** Price falls from a high through a horizontal zone (two lines), forms a low, then rallies back up into that same zone (drawn label 'Bearish').
+- **Entry:** A red candle forms at the zone; caption 'yahan pe mujhe sell' (I sell here).
+- **Stop loss:** Not stated; an RR box/arrow ('RRR') is drawn starting at the red candle.
+- **Target:** Price drawn falling through the line at the prior low, marked 'CHoCH'; exact target not stated.
+- **Filters:** Caption at the low says 'Yahan pe bottom hai. Poor quality' (meaning not explained in audio).
+- **Testable:** False — Zone is hand-drawn and stop/target are not given; rough approximation: prior breakdown level L; price returns to L after a swing low; bearish candle at L -> short; CHoCH = close below the swing low. Parameters unspecified.
 - **Claimed:** None
 - **Source:** [How to Read Trading Charts? #trading #forex](https://www.youtube.com/watch?v=Np7prJZnJQo) [00:26]-[00:35]
 
 ## Consolidation Range (2)
-### Range breakout then buy (drawn Type II)
+### Type II: range breakout then buy
 - **Style / TF:** intraday · 
 - **Indicators / concepts:** consolidation range, breakout, retest
 - **Setup:** After an up-move, price chops inside a horizontal range (two horizontal lines).
-- **Entry:** Price breaks out above the range top (caption 'taraf breakout deta hai'); a small box/candle is drawn just above the top line and a buy is marked (caption 'buying karte hain').
-- **Stop loss:** Not visible.
+- **Entry:** Price breaks out above the range top (caption 'taraf breakout deta hai'); a small candle/box is drawn just above the top line and a buy is marked (caption 'buying karte hain').
+- **Stop loss:** Not stated.
 - **Target:** Arrow drawn sharply upward; no level stated.
 - **Filters:** None
-- **Testable:** True — range_hi=max(high,N); range_lo=min(low,N); require (range_hi-range_lo)/close small; long when close>range_hi (optionally after a pullback holding above range_hi). N, stop and target not given.
+- **Testable:** True — range_hi=max(high,N); range_lo=min(low,N); require (range_hi-range_lo)/close small; long when close>range_hi (optionally after a small pullback holding above range_hi). N, stop and target not given.
 - **Claimed:** None
 - **Source:** [How to Read Trading Charts? #trading #forex](https://www.youtube.com/watch?v=Np7prJZnJQo) [00:36]-[00:38]
 
@@ -2986,17 +3010,17 @@ Extracted from 426 transcripts. Claims are hypotheses until backtested (see `kno
 - **Source:** [Rising Three Methods Candlestick Pattern || Booming Bulls #shorts](https://www.youtube.com/watch?v=c9NoNB3E1JA) [00:02-00:13]
 
 ## Trap Trading (1)
-### Failed breakout (trap) reversal at a zone
+### Failed breakout (trap) reversal at a zone, entered on the first close back inside
 - **Style / TF:** intraday · 
 - **Indicators / concepts:** trap trading, fake breakout, liquidity sweep, support/resistance zone
-- **Setup:** A horizontal support/resistance zone (purple box). Price breaks through the zone (above resistance, or below support), drawing breakout traders in.
-- **Entry:** After the break, price closes back inside/through the zone in the opposite direction (caption 'break karke andar ki ... closing'); enter against the breakout (short after a failed upside break, long after a failed downside break).
+- **Setup:** A horizontal support/resistance zone (purple box). Price breaks through the zone (above resistance or below support), drawing breakout traders in.
+- **Entry:** After the break, price closes back inside the zone in the opposite direction ('break karke andar ki closing'); take the trade on that first close back inside without waiting for a second one ('pehle wale mein hi sell maarna hai, doosre ka wait nahi karna'). Short after a failed upside break, long after a failed downside break.
 - **Stop loss:** Beyond the extreme of the false break (short example: stop just above the spike high; tool shows stop 4.00 points, 0.016%).
 - **Target:** Fixed risk/reward on the position tool: target 9.10 points (0.037%), risk/reward ratio 2.27.
-- **Filters:** Trade only one style (breakout or trap) chosen by backtesting; if you trade traps, ignore breakouts.
-- **Testable:** True — zone_hi/zone_lo from prior swing levels (e.g. rolling N-bar high/low); bull trap: high>zone_hi and close<zone_hi within k bars -> short at close, stop=max(high of break bars)+buffer, target=entry-2.27*risk; bear trap mirror. Zone definition, N, k and timeframe not specified.
+- **Filters:** Trade only one style (breakout or trap), chosen by backtesting; a trap trader does not look at breakouts and waits only for traps.
+- **Testable:** True — zone_hi/zone_lo from prior swing levels (e.g. rolling N-bar high/low); bull trap: high>zone_hi then first bar with close<zone_hi -> short at that close, stop=max(high since break)+buffer, target=entry-2.27*risk; bear trap mirror (low<zone_lo then first close>zone_lo -> long). Zone definition, N, buffer and timeframe not specified.
 - **Claimed:** None
-- **Source:** [Day 87: Fake Breakout And Trap Trading Explained](https://www.youtube.com/watch?v=C_73IFsYZFg) [00:09]-[01:10]
+- **Source:** [Day 87: Fake Breakout And Trap Trading Explained](https://www.youtube.com/watch?v=C_73IFsYZFg) [00:09]-[01:11]
 
 ## Bullish Harami (1)
 ### Bullish Harami reversal
@@ -4012,6 +4036,19 @@ Extracted from 426 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Secret Price Action 🤫](https://www.youtube.com/watch?v=KSLfZC97XfM&t=120s) [02:00]
 
+## Hammer Candle (1)
+### Hammer at horizontal level (shown, rule unstated)
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** hammer candle, lower wick rejection, horizontal level, impulse candle base
+- **Setup:** Visual only: horizontal yellow line drawn at the base/open of a large green impulse candle; price pulls back to that line.
+- **Entry:** Not stated. A candle with a long lower wick touching the line is circled.
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** None shown.
+- **Testable:** False — Untestable as given: no trigger, stop or target, and the second example shows the hammer failing (price broke below the line), so the intended conclusion (buy the hammer vs. do not trust it) is unknown without audio. Candidate pattern: lower_wick = min(open,close)-low >= 2*abs(close-open) and low near level where level = open of a large bullish candle.
+- **Claimed:** None
+- **Source:** [Master The Hamer Candle 📊](https://www.youtube.com/watch?v=lkbT0KqH6Fo) [00:00]-[00:51]
+
 ## Trendline Trap (1)
 ### Avoid shorting trendline touch after strong impulse; buy the pullback low instead (visual)
 - **Style / TF:** intraday · 
@@ -4401,6 +4438,19 @@ Extracted from 426 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Not codable from what is shown: no entry trigger, stop or exit rule. A guess such as 'buy put when 1m futures close below the level and both MAs' would be an assumption, not the video's rule.
 - **Claimed:** P&L screen shows Rs 31,915 on the 21800 PUT trade and Rs 21,610 on the 21700 PUT trade, Rs 53,525 total for the day.
 - **Source:** [Option scalping 🔥🔥 #trading #sharemarket #stockmarket #banknifty #nifty](https://www.youtube.com/watch?v=3ZiURi-UFMg) [00:00]-[00:34]
+
+## Supply/Resistance Zone (1)
+### Rejection at resistance zone + trendline, buy put on 1m support break
+- **Style / TF:** scalping · 5m, 1m
+- **Indicators / concepts:** two moving averages (settings not shown), supply/resistance zone, rising trendline, support break, option buying
+- **Setup:** 5m NIFTY futures: price rallies into an upper pink resistance zone that coincides with a rising trendline; red candles appear at the zone.
+- **Entry:** 1m NIFTY futures: price drops below a small shaded support zone (~21,650-21,655) and below the moving averages; buy the NIFTY 21700 PUT (near ATM).
+- **Stop loss:** Not stated; a horizontal line on the put chart near 176.60 sits under the entry line at ~182.90 (likely stop, not confirmed).
+- **Target:** Not stated; exits were roughly 8-9 option points per trade (199.09 vs 190.76; 192.04 vs 182.88).
+- **Filters:** Morning session (title 'Morning quick scalp').
+- **Testable:** False — Zones and trendline are hand-drawn; no rule for drawing them or for exit is given. Approximation: on 5m, high touches prior swing-high zone and closes red; then on 1m, close < recent consolidation low and close < both MAs -> short NIFTY / long put proxy; exit at fixed points (undefined).
+- **Claimed:** Two winning put trades shown: +29,985 and +33,000, total +62,985 (3,600 qty).
+- **Source:** [Morning quick scalp 🔥🔥#banknifty #nifty #intradaytrading #sharemarket #stockmarket](https://www.youtube.com/watch?v=cBJ9iXA8h7M) [00:00]-[00:28]
 
 ## Trendline Support (1)
 ### Call buy on trendline/EMA pullback with tight option stop

@@ -2223,7 +2223,7 @@
   "usefulness": 2
  },
  {
-  "name": "Failed breakout (trap) reversal at a zone",
+  "name": "Failed breakout (trap) reversal at a zone, entered on the first close back inside",
   "style": "intraday",
   "timeframes": [],
   "indicators": [],
@@ -2233,15 +2233,15 @@
    "liquidity sweep",
    "support/resistance zone"
   ],
-  "setup": "A horizontal support/resistance zone (purple box). Price breaks through the zone (above resistance, or below support), drawing breakout traders in.",
-  "entry": "After the break, price closes back inside/through the zone in the opposite direction (caption 'break karke andar ki ... closing'); enter against the breakout (short after a failed upside break, long after a failed downside break).",
+  "setup": "A horizontal support/resistance zone (purple box). Price breaks through the zone (above resistance or below support), drawing breakout traders in.",
+  "entry": "After the break, price closes back inside the zone in the opposite direction ('break karke andar ki closing'); take the trade on that first close back inside without waiting for a second one ('pehle wale mein hi sell maarna hai, doosre ka wait nahi karna'). Short after a failed upside break, long after a failed downside break.",
   "stop_loss": "Beyond the extreme of the false break (short example: stop just above the spike high; tool shows stop 4.00 points, 0.016%).",
   "target": "Fixed risk/reward on the position tool: target 9.10 points (0.037%), risk/reward ratio 2.27.",
-  "filters": "Trade only one style (breakout or trap) chosen by backtesting; if you trade traps, ignore breakouts.",
+  "filters": "Trade only one style (breakout or trap), chosen by backtesting; a trap trader does not look at breakouts and waits only for traps.",
   "testable": true,
-  "code_hint": "zone_hi/zone_lo from prior swing levels (e.g. rolling N-bar high/low); bull trap: high>zone_hi and close<zone_hi within k bars -> short at close, stop=max(high of break bars)+buffer, target=entry-2.27*risk; bear trap mirror. Zone definition, N, k and timeframe not specified.",
+  "code_hint": "zone_hi/zone_lo from prior swing levels (e.g. rolling N-bar high/low); bull trap: high>zone_hi then first bar with close<zone_hi -> short at that close, stop=max(high since break)+buffer, target=entry-2.27*risk; bear trap mirror (low<zone_lo then first close>zone_lo -> long). Zone definition, N, buffer and timeframe not specified.",
   "claimed_performance": null,
-  "timestamp": "[00:09]-[01:10]",
+  "timestamp": "[00:09]-[01:11]",
   "source": "boomingbulls__C_73IFsYZFg",
   "source_title": "Day 87: Fake Breakout And Trap Trading Explained",
   "usefulness": 3
@@ -4272,7 +4272,7 @@
   "usefulness": 2
  },
  {
-  "name": "Sell red rejection candle at resistance after pullback in downtrend (drawn Type I/II)",
+  "name": "Type I: sell red rejection candle when price returns to its breakdown zone, confirmed by break of low (CHoCH)",
   "style": "intraday",
   "timeframes": [],
   "indicators": [],
@@ -4283,13 +4283,13 @@
    "change of character (CHoCH)",
    "risk-reward"
   ],
-  "setup": "Downtrend (drawn label 'Bearish'); price retraces up into a horizontal zone drawn with two lines near a previous breakdown level.",
-  "entry": "Red candle at the resistance zone; caption 'yahan pe mujhe sell' (sell here).",
-  "stop_loss": "Not visible; an RR box is drawn starting at the red candle.",
-  "target": "Price drawn falling through the prior swing low line, marked 'CHoCH'; exact target not stated.",
-  "filters": "Caption at the low says 'Yahan pe bottom ... Poor quality' (meaning unclear without audio).",
+  "setup": "Price falls from a high through a horizontal zone (two lines), forms a low, then rallies back up into that same zone (drawn label 'Bearish').",
+  "entry": "A red candle forms at the zone; caption 'yahan pe mujhe sell' (I sell here).",
+  "stop_loss": "Not stated; an RR box/arrow ('RRR') is drawn starting at the red candle.",
+  "target": "Price drawn falling through the line at the prior low, marked 'CHoCH'; exact target not stated.",
+  "filters": "Caption at the low says 'Yahan pe bottom hai. Poor quality' (meaning not explained in audio).",
   "testable": false,
-  "code_hint": "Zone is hand-drawn and the stop/target are not shown; could be approximated as: downtrend (lower highs), close back near prior breakdown level, bearish candle -> short, but rules are not specified.",
+  "code_hint": "Zone is hand-drawn and stop/target are not given; rough approximation: prior breakdown level L; price returns to L after a swing low; bearish candle at L -> short; CHoCH = close below the swing low. Parameters unspecified.",
   "claimed_performance": null,
   "timestamp": "[00:26]-[00:35]",
   "source": "boomingbulls__Np7prJZnJQo",
@@ -4297,7 +4297,7 @@
   "usefulness": 2
  },
  {
-  "name": "Range breakout then buy (drawn Type II)",
+  "name": "Type II: range breakout then buy",
   "style": "intraday",
   "timeframes": [],
   "indicators": [],
@@ -4307,12 +4307,12 @@
    "retest"
   ],
   "setup": "After an up-move, price chops inside a horizontal range (two horizontal lines).",
-  "entry": "Price breaks out above the range top (caption 'taraf breakout deta hai'); a small box/candle is drawn just above the top line and a buy is marked (caption 'buying karte hain').",
-  "stop_loss": "Not visible.",
+  "entry": "Price breaks out above the range top (caption 'taraf breakout deta hai'); a small candle/box is drawn just above the top line and a buy is marked (caption 'buying karte hain').",
+  "stop_loss": "Not stated.",
   "target": "Arrow drawn sharply upward; no level stated.",
   "filters": null,
   "testable": true,
-  "code_hint": "range_hi=max(high,N); range_lo=min(low,N); require (range_hi-range_lo)/close small; long when close>range_hi (optionally after a pullback holding above range_hi). N, stop and target not given.",
+  "code_hint": "range_hi=max(high,N); range_lo=min(low,N); require (range_hi-range_lo)/close small; long when close>range_hi (optionally after a small pullback holding above range_hi). N, stop and target not given.",
   "claimed_performance": null,
   "timestamp": "[00:36]-[00:38]",
   "source": "boomingbulls__Np7prJZnJQo",
@@ -6850,6 +6850,32 @@
   "usefulness": 2
  },
  {
+  "name": "Hammer at horizontal level (shown, rule unstated)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "hammer candle",
+   "lower wick rejection",
+   "horizontal level",
+   "impulse candle base"
+  ],
+  "setup": "Visual only: horizontal yellow line drawn at the base/open of a large green impulse candle; price pulls back to that line.",
+  "entry": "Not stated. A candle with a long lower wick touching the line is circled.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "None shown.",
+  "testable": false,
+  "code_hint": "Untestable as given: no trigger, stop or target, and the second example shows the hammer failing (price broke below the line), so the intended conclusion (buy the hammer vs. do not trust it) is unknown without audio. Candidate pattern: lower_wick = min(open,close)-low >= 2*abs(close-open) and low near level where level = open of a large bullish candle.",
+  "claimed_performance": null,
+  "timestamp": "[00:00]-[00:51]",
+  "source": "gautammjhaa__lkbT0KqH6Fo",
+  "source_title": "Master The Hamer Candle 📊",
+  "usefulness": 1
+ },
+ {
   "name": "Pullback to impulse breakout level (trend continuation)",
   "style": "intraday",
   "timeframes": [
@@ -7027,6 +7053,34 @@
   "timestamp": "[00:21]-[01:27]",
   "source": "gautammjhaa__Tl7-0SsFPn4",
   "source_title": "Liquidity: Catch Top& Bottom",
+  "usefulness": 2
+ },
+ {
+  "name": "Range high/low as liquidity (shown, rule unstated)",
+  "style": "swing",
+  "timeframes": [
+   "1h"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity",
+   "support and resistance",
+   "range high",
+   "range low",
+   "double bottom tag",
+   "wick above range high"
+  ],
+  "setup": "Visual only: price in a range between a marked swing high and swing low; second test of the low dips to/just under the low line and then rallies to the high.",
+  "entry": "Not stated.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated; visual path goes from the range low back to the range high.",
+  "filters": "None shown.",
+  "testable": false,
+  "code_hint": "Untestable as given: no entry/stop/target rule on screen. Candidate idea from the drawing: range_high = rolling swing high, range_low = rolling swing low; event when low < range_low and close > range_low (sweep), then track whether price reaches range_high.",
+  "claimed_performance": null,
+  "timestamp": "[00:04]-[00:54]",
+  "source": "gautammjhaa__TrFaJNXHZSU",
+  "source_title": "Liquidity vs Support Resistance 📊",
   "usefulness": 2
  },
  {
@@ -8697,6 +8751,66 @@
   "timestamp": "[02:37]-[10:22]",
   "source": "thetraderoomsss__C-DuAT2WvuQ",
   "source_title": "Master Scalping ||How to Trade on Phone ||  ~ Mayank Raj",
+  "usefulness": 2
+ },
+ {
+  "name": "Rejection at resistance zone + trendline, buy put on 1m support break",
+  "style": "scalping",
+  "timeframes": [
+   "5m",
+   "1m"
+  ],
+  "indicators": [
+   "two moving averages (settings not shown)"
+  ],
+  "concepts": [
+   "supply/resistance zone",
+   "rising trendline",
+   "support break",
+   "option buying"
+  ],
+  "setup": "5m NIFTY futures: price rallies into an upper pink resistance zone that coincides with a rising trendline; red candles appear at the zone.",
+  "entry": "1m NIFTY futures: price drops below a small shaded support zone (~21,650-21,655) and below the moving averages; buy the NIFTY 21700 PUT (near ATM).",
+  "stop_loss": "Not stated; a horizontal line on the put chart near 176.60 sits under the entry line at ~182.90 (likely stop, not confirmed).",
+  "target": "Not stated; exits were roughly 8-9 option points per trade (199.09 vs 190.76; 192.04 vs 182.88).",
+  "filters": "Morning session (title 'Morning quick scalp').",
+  "testable": false,
+  "code_hint": "Zones and trendline are hand-drawn; no rule for drawing them or for exit is given. Approximation: on 5m, high touches prior swing-high zone and closes red; then on 1m, close < recent consolidation low and close < both MAs -> short NIFTY / long put proxy; exit at fixed points (undefined).",
+  "claimed_performance": "Two winning put trades shown: +29,985 and +33,000, total +62,985 (3,600 qty).",
+  "timestamp": "[00:00]-[00:28]",
+  "source": "thetraderoomsss__cBJ9iXA8h7M",
+  "source_title": "Morning quick scalp 🔥🔥#banknifty #nifty #intradaytrading #sharemarket #stockmarket",
+  "usefulness": 2
+ },
+ {
+  "name": "1m consolidation under resistance, buy put on break of small support zone",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "Fibonacci retracement (0.236/0.382/0.5/0.618/0.786/1.618)",
+   "moving average lines on option chart (settings not shown)"
+  ],
+  "concepts": [
+   "resistance zone",
+   "falling trendline",
+   "support zone break",
+   "Fibonacci retracement",
+   "option buying",
+   "scaling in"
+  ],
+  "setup": "NIFTY futures 1m: after a sharp fall, price retraces and stalls in a tight range below a resistance zone and under a falling trendline; the retracement sits around the 0.382-0.5 Fibonacci levels of the drop.",
+  "entry": "Buy the NIFTY near-ATM PUT (21500 PE) as futures break below the small support zone (~21,461-21,465); position added in 1,800-qty steps.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated; Fibonacci 1.618 extension (21,412.15) is drawn below; exit was taken with futures near 21,435-21,440 and the put around 114.",
+  "filters": "Morning session (title 'Live morning scalping').",
+  "testable": false,
+  "code_hint": "Zones/trendline are hand-drawn and no stop/target rule is stated. Approximation: after a down leg, if price consolidates N bars with high below 0.382-0.5 retracement and then closes below consolidation low -> short / buy put; exit near 1.618 extension (unconfirmed).",
+  "claimed_performance": "Single trade shown: 5,400 qty, buy avg 103.44, sell avg 113.93, P&L +56,645.",
+  "timestamp": "[00:00]-[00:57]",
+  "source": "thetraderoomsss__CJrLzD0baCY",
+  "source_title": "Nifty option scalping 🔥🔥#banknifty #nifty #trading #trader #stockmarket #marketcrash",
   "usefulness": 2
  },
  {
