@@ -3931,6 +3931,32 @@
   "usefulness": 2
  },
  {
+  "name": "Liquidity sweep of swing high/low then reversal",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity",
+   "liquidity sweep",
+   "swing high",
+   "swing low"
+  ],
+  "setup": "A horizontal level marked at a prior swing high (gold) or swing low (BTC). Price trades beyond that level (circled wick/candle) and then reverses sharply (gold: large red candle down from above the level; BTC: V-shaped turn with an up arrow drawn from below the level).",
+  "entry": "Gold example: short position tool placed after the sweep and bearish move, entry just below the swept high. Exact trigger candle not stated on screen.",
+  "stop_loss": "Red risk box from entry up to just above the swept high (above the circled sweep wick).",
+  "target": "Green reward box down toward the circled low / lower circled prior low (marked with a horizontal line and circle at the bottom). RR not stated.",
+  "filters": "None visible.",
+  "testable": true,
+  "code_hint": "swing_hi = pivot high level; sweep = high > swing_hi and close < swing_hi (or followed by a strong bearish candle); short at next bar, SL = sweep high + buffer, TP = most recent prior swing low below. Mirror for longs at swept swing lows. Trigger/TP choice inferred from drawn boxes, not stated.",
+  "claimed_performance": null,
+  "timestamp": "[00:19]",
+  "source": "gautammjhaa__K_BbhZoUM7c",
+  "source_title": "Liquidity Deep Concept Explained 📊",
+  "usefulness": 2
+ },
+ {
   "name": "Range low sweep toward deeper 'hidden' level (visual only)",
   "style": "intraday",
   "timeframes": [

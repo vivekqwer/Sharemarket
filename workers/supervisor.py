@@ -133,9 +133,9 @@ SERVICES = [
      str(ROOT / "data_pipeline" / "youtube.py"), 6),
     # Shorts only, capped per day. Tier 2/3 = long videos (GBs of downloads), run manually when on unlimited internet:
     #   python learning/video_pipeline.py --priority --tier 2 --no-audio
-    ("video_frames", [PY, "-W", "ignore", str(ROOT / "learning" / "video_pipeline.py"), "--priority", "--tier", "1",
-                      "--no-audio", "--limit", VIDEOS_PER_DAY], "video_worker.log",
-     str(ROOT / "learning" / "video_pipeline.py"), 24),
+    # ALL Shorts (strategy-titled first), no daily cap (user: learn every video first, 2026-11-29). ~1.5 MB per Short.
+    ("video_frames", [PY, "-W", "ignore", str(ROOT / "learning" / "video_pipeline.py"), "--shorts-only",
+                      "--no-audio"], "video_worker.log", str(ROOT / "learning" / "video_pipeline.py"), 6),
     # local Whisper for priority Shorts whose captions are blocked (tiny audio downloads)
     ("shorts_audio", [PY, "-W", "ignore", str(ROOT / "learning" / "audio_shorts.py")], "audio_worker.log",
      str(ROOT / "learning" / "audio_shorts.py"), 6),

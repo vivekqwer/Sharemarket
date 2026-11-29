@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 186 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 190 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (20)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
@@ -243,7 +243,7 @@ Extracted from 186 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Nifty Secret Revealed](https://www.youtube.com/watch?v=qx16jIz1qjo) [00:13]-[01:16]
 
-## Liquidity (14)
+## Liquidity (15)
 ### Prior swing-high liquidity break (gold 1m)
 - **Style / TF:** scalping · 1m
 - **Indicators / concepts:** liquidity, prior swing high, breakout, pullback / higher low
@@ -267,6 +267,18 @@ Extracted from 186 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** False — Level detection is codable (e.g. low of bars whose lower wick > k x body; pivot lows), but the trade direction, entry trigger, stop and exit are not shown on screen, so no trade rule can be coded yet.
 - **Claimed:** Single on-screen measurement: 0.004312 (+17.37%), 21 bars, 21 min, Vol 126.29M from a line touch.
 - **Source:** [Liquidity Pro In 60 Seconds](https://www.youtube.com/watch?v=aiK92tkJC34&t=24s) [00:24]
+
+### Liquidity sweep of swing high/low then reversal
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** liquidity, liquidity sweep, swing high, swing low
+- **Setup:** A horizontal level marked at a prior swing high (gold) or swing low (BTC). Price trades beyond that level (circled wick/candle) and then reverses sharply (gold: large red candle down from above the level; BTC: V-shaped turn with an up arrow drawn from below the level).
+- **Entry:** Gold example: short position tool placed after the sweep and bearish move, entry just below the swept high. Exact trigger candle not stated on screen.
+- **Stop loss:** Red risk box from entry up to just above the swept high (above the circled sweep wick).
+- **Target:** Green reward box down toward the circled low / lower circled prior low (marked with a horizontal line and circle at the bottom). RR not stated.
+- **Filters:** None visible.
+- **Testable:** True — swing_hi = pivot high level; sweep = high > swing_hi and close < swing_hi (or followed by a strong bearish candle); short at next bar, SL = sweep high + buffer, TP = most recent prior swing low below. Mirror for longs at swept swing lows. Trigger/TP choice inferred from drawn boxes, not stated.
+- **Claimed:** None
+- **Source:** [Liquidity Deep Concept Explained 📊](https://www.youtube.com/watch?v=K_BbhZoUM7c&t=19s) [00:19]
 
 ### Do not take liquidity-sweep long at a level after the range high has been swept (visual, unconfirmed)
 - **Style / TF:** intraday · 

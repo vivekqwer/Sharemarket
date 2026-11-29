@@ -62,6 +62,11 @@
 - Workflow per round: `python learning/interpret_queue.py` -> split visual_only.json / ready.json into
   data/knowledge/rounds/round_NN.json (6 per agent) -> helper agents follow SCHEMA.md -> `python learning/merge.py`.
 - User says: use as many tokens as needed, but no extra money.
+- USER ORDER (2026-11-29, repeated many times): learn ALL videos of the 4 channels first; only after that start
+  dashboard / system work, built from that knowledge. Do not work on dashboard features before that.
+- Frames worker: ALL 2,053 Shorts, no daily cap (~1.5 MB each, ~3 GB total on mobile data).
+- Long videos (1,469, ~880 h) need captions; blocked on this shared Airtel IP. Free fix: run the PC on any other
+  network (home/office/college WiFi) for a while; the fetcher resumes instantly on IP change.
 
 ## Status
 - Phase 1 data pipeline built (see BUILD_LOG.md, README.md). Data in D:\Sharemarket\data (gitignored).
