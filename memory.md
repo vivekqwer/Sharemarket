@@ -67,6 +67,13 @@
 - Frames worker: ALL 2,053 Shorts, no daily cap (~1.5 MB each, ~3 GB total on mobile data).
   User then chose: keep 3 Shorts helpers (pause 8 s) + 1 long-video helper (video_long: --priority --tier 2,
   frame every 10 s at 480p, 30 s pause, ~20-60 MB per video). Long videos still lack audio (captions blocked).
+- USER ORDER (2026-11-29 23:45): everything learned must become dashboard FUNCTIONALITY, all in one place, implemented
+  properly (not just a list). After learning: backtest each testable rule vs matched random, wire only proven ones into
+  signals/alerts; risk tools (position sizer, daily kill switch, news/CPI filter, STT costs), knowledge browser per channel.
+- USER SPEC (2026-11-30): main screen = type a share name -> system checks ALL parameters + all learned knowledge ->
+  tells in real time WHEN to buy / WHEN to sell (entry, stop, targets, reason). Builds on research/engine.py.
+- 2026-11-29 22:45: YouTube now bot-blocks frame downloads too ("Sign in to confirm you're not a bot", ~60% fail).
+  User chose option 2: keep running slowly as-is (no WiFi change, no cookies). 817/3522 learned at that point.
 - Caveat: make_rounds.py marks videos as claimed when it writes round files. If a session stops before launching
   helpers, those rounds (e.g. 92-94 on 2026-11-29) must be launched manually — the monitor won't flag them again.
 - Caption fetcher order: long videos first (Shorts are covered by frames + Whisper), then Shorts.
