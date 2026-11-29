@@ -23,6 +23,9 @@
 - YouTube: IP-blocked after 31 transcripts. Fetcher now waits 30-min cooldowns, 8–15 s per video,
   strategy-titled long videos first. See `LEARNING_PLAN.md`.
 
+- Chrome cookie auto-read fails on Windows (DB locked while Chrome runs + app-bound encryption).
+  Fetcher now loads `youtube_cookies.txt` (Netscape export, gitignored) for transcripts and listing.
+
 **Run**: `cd frontend; npm run build` then `.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --port 8000` → http://localhost:8000
 
 **Pending / known gaps**

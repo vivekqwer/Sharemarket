@@ -8,14 +8,19 @@ import random
 import re
 import sys
 import time
+from http.cookiejar import MozillaCookieJar
 
+import requests
 import yt_dlp
 from youtube_transcript_api import YouTubeTranscriptApi
 from youtube_transcript_api._errors import (
     NoTranscriptFound, TranscriptsDisabled, VideoUnavailable,
 )
 
-from config import YOUTUBE_DIR, YOUTUBE_CHANNELS, get_logger
+from config import ROOT, YOUTUBE_DIR, YOUTUBE_CHANNELS, get_logger
+
+# Export youtube.com cookies (Netscape format) to this path to fetch as a logged-in user.
+COOKIES_FILE = ROOT / "youtube_cookies.txt"
 
 log = get_logger("youtube")
 LANGS = ["hi", "en", "en-IN", "hi-IN"]
@@ -24,8 +29,23 @@ COOLDOWN_MIN = 30
 MAX_COOLDOWNS = 6
 
 
+def _session() -> requests.Session | None:
+    """requests session carrying YouTube cookies from a Netscape cookies.txt export, if present."""
+    if not COOKIES_FILE.exists():
+        return None
+    jar = MozillaCookieJar(str(COOKIES_FILE))
+    jar.load(ignore_discard=True, ignore_expires=True)
+    s = requests.Session()
+    s.cookies = jar  # type: ignore[assignment]
+    s.headers.update({"Accept-Language": "en-US,en;q=0.9,hi;q=0.8"})
+    log.info("Using cookies from %s (%d cookies)", COOKIES_FILE.name, len(jar))
+    return s
+
+
 def list_videos(channel_url: str) -> list[dict]:
     opts = {"extract_flat": True, "quiet": True, "skip_download": True, "ignoreerrors": True}
+    if COOKIES_FILE.exists():
+        opts["cookiefile"] = str(COOKIES_FILE)
     videos = {}
     with yt_dlp.YoutubeDL(opts) as ydl:
         for tab in TABS:
@@ -49,7 +69,8 @@ def fetch_transcripts(channel_dir, videos: list[dict]) -> dict:
     tdir.mkdir(exist_ok=True)
     missing_file = channel_dir / "no_transcript.json"
     missing = json.loads(missing_file.read_text()) if missing_file.exists() else {}
-    api = YouTubeTranscriptApi()
+    sess = _session()
+    api = YouTubeTranscriptApi(http_client=sess) if sess else YouTubeTranscriptApi()
     stats = {"fetched": 0, "skipped": 0, "none": 0, "error": 0}
     consecutive_errors = 0
     cooldowns = 0

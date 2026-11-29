@@ -33,6 +33,8 @@
 ## YouTube learning (FAQ)
 - 3275 videos, ~871 h. ~675 strategy-titled. No GPU → local Whisper not practical.
 - Transcript API IP-blocks fast; fetcher uses cooldowns. Plan in LEARNING_PLAN.md.
+- User chose cookies route. yt-dlp can't read Chrome cookies on Windows → user exports
+  D:\Sharemarket\youtube_cookies.txt via "Get cookies.txt LOCALLY" extension; fetcher auto-uses it.
 - User wants thorough learning from all videos and improvements applied to the system.
 
 ## Status
