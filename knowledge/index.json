@@ -1533,6 +1533,34 @@
   "usefulness": 3
  },
  {
+  "name": "Bearish flag and pole breakdown short",
+  "style": "intraday",
+  "timeframes": [
+   "15m"
+  ],
+  "indicators": [
+   "parallel channel (flag)"
+  ],
+  "concepts": [
+   "bearish flag",
+   "pole",
+   "continuation pattern",
+   "breakout below channel"
+  ],
+  "setup": "A sharp, mostly red impulsive decline (pole) followed by a shallow upward-sloping parallel channel consolidation (flag).",
+  "entry": "Short when a candle breaks below the flag's lower trendline ('Breakout Entry Activated').",
+  "stop_loss": "Position box places stop above the breakout area, near the flag's upper line/recent high (exact rule not stated).",
+  "target": "Target box below entry, visually about twice the stop distance (approx 1:2, estimated from the drawing); labelled 'TARGET HIT'.",
+  "filters": "Timeframe 15 minutes shown; no other filters visible.",
+  "testable": true,
+  "code_hint": "pole = N-bar drop with return < -k*ATR and mostly red bars; flag = next M bars with positive linear-regression slope and retracement < 50% of pole, fit parallel channel to highs/lows; short when close < lower channel line; SL = flag high (or upper line); TP = entry - 2*(SL-entry).",
+  "claimed_performance": "Single example shown hitting target.",
+  "timestamp": "[00:02]-[00:26]",
+  "source": "boomingbulls__aJVt1wOVa74",
+  "source_title": "Bearish Flag & Pole Pattern || Chart Patterns || Anish Singh Thakur || Booming Bulls",
+  "usefulness": 3
+ },
+ {
   "name": "Multi-timeframe plan: analyse higher TF, execute lower TF",
   "style": "intraday",
   "timeframes": [
@@ -1870,6 +1898,37 @@
   "usefulness": 2
  },
  {
+  "name": "5m symmetric triangle breakdown after failed zone/trendline hold",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "horizontal zone",
+   "rising trendline channel",
+   "symmetric triangle trendlines"
+  ],
+  "concepts": [
+   "support zone",
+   "trendline retest",
+   "symmetric triangle",
+   "breakdown",
+   "gap down"
+  ],
+  "setup": "Price had broken above a horizontal zone and retested zone + rising trendline; later price compresses into a symmetric triangle (lower highs, higher lows).",
+  "entry": "Not stated on screen; chart highlights the candle closing below the triangle's lower trendline (~24,772 around 14:35 on 2 Aug 2024).",
+  "stop_loss": "Not shown.",
+  "target": "Not shown; price fell to ~24,714 by 15:10 and closed 24,699.45.",
+  "filters": "None visible.",
+  "testable": true,
+  "code_hint": "On 5m, fit lines to last N swing highs (descending) and swing lows (ascending); if converging, flag close < lower line as bearish breakdown. Entry/stop/target undefined in video.",
+  "claimed_performance": "Positions screen: Total P&L +28,194 (NIFTY 24500 CE short 4000 qty avg 333.67 +3,14,710; NIFTY 25500 CE long 4000 qty avg 5.64 -5,570; SENSEX 81200 PE +1,54,912). Earlier screen: -4,35,858 mostly from BANKNIFTY AUG 52400 PE (-4,07,959).",
+  "timestamp": "[00:33]-[00:45]",
+  "source": "boomingbulls__dmQZs0IjW1c",
+  "source_title": "Extreme Gap Down !! #trading #optionstrading",
+  "usefulness": 2
+ },
+ {
   "name": "Trend-side internal liquidity sweep buy after 50-60% pullback",
   "style": "intraday",
   "timeframes": [],
@@ -1977,6 +2036,57 @@
   "timestamp": "[00:17]",
   "source": "boomingbulls__fBbwDhtER9c",
   "source_title": "Day 91: Area Of Interest And Reaction Candle Explained",
+  "usefulness": 3
+ },
+ {
+  "name": "Inside candle (mother candle range) breakout long on US30",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "inside candle",
+   "mother candle",
+   "range breakout"
+  ],
+  "setup": "A large green (bullish) candle forms; its high and low are marked with horizontal lines. Following candles (drawn as candle 1 and candle 2) stay fully inside that high-low range.",
+  "entry": "Drawn: a green candle breaking and closing above the mother candle's high line after the inside candles. Exact trigger (close vs touch) not stated on screen.",
+  "stop_loss": "Not clearly shown; a word near the bottom of the drawing appears to end in 'SL', possibly placing the stop near the mother-candle low. Unconfirmed.",
+  "target": "A ratio starting '1:' is written but the second number is not visible.",
+  "filters": "Instrument written as US30 (Dow Jones). No time-of-day or trend filter visible.",
+  "testable": true,
+  "code_hint": "mother = bar i with bullish body; inside bars j>i with high<=high[i] and low>=low[i] (2 shown); long when close > high[i]; SL = low[i] (assumed, unconfirmed); TP = entry + R*risk with R unknown.",
+  "claimed_performance": "Title claims the strategy will make you profitable; no figures.",
+  "timestamp": "[00:08]-[00:52]",
+  "source": "boomingbulls__fBYUIlwU_zA",
+  "source_title": "This Strategy will make you Profitable! 💸",
+  "usefulness": 2
+ },
+ {
+  "name": "Symmetrical triangle breakdown short",
+  "style": "intraday",
+  "timeframes": [
+   "15m"
+  ],
+  "indicators": [
+   "trendlines"
+  ],
+  "concepts": [
+   "symmetrical triangle",
+   "lower highs and higher lows",
+   "trendline breakout",
+   "converging trendlines"
+  ],
+  "setup": "On the 15-minute chart price forms a symmetrical triangle: a descending trendline through at least two-three lower highs and an ascending trendline through at least two-three higher lows, converging.",
+  "entry": "Enter short at the candle that breaks and closes below the ascending (lower) trendline, labelled 'Breakout + Entry'.",
+  "stop_loss": "Red stop-loss box placed above the entry, roughly up to the breakout zone / just above the trendline area (exact level not stated in text).",
+  "target": "Green target box below entry, visibly larger than the stop box (roughly 1:2 to 1:2.5 risk-reward by box size); price reached it ('Target hit').",
+  "filters": "15-minute timeframe shown; no volume, time or trend filter visible.",
+  "testable": true,
+  "code_hint": "On 15m bars, find pivot highs (>=2) with descending slope and pivot lows (>=2) with ascending slope whose regression lines converge; short when close < lower trendline value; stop = max(high of breakout candle, upper trendline at entry); target = entry - 2 * (stop - entry).",
+  "claimed_performance": "Single example shown ending with 'Target hit'; no win-rate claim.",
+  "timestamp": "[00:22]-[00:39]",
+  "source": "boomingbulls__FzUW08AGYqA",
+  "source_title": "Symmetrical Triangle || Chart Pattern || Anish Singh Thakur || Booming Bulls",
   "usefulness": 3
  },
  {
@@ -2394,6 +2504,31 @@
   "source": "boomingbulls__iTWMIaqYLJg",
   "source_title": "Best Nifty Intraday Trading Strategy || Beginner's Guide",
   "usefulness": 4
+ },
+ {
+  "name": "Support / resistance identification by repeated rejection",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "support",
+   "resistance",
+   "demand zone",
+   "supply zone",
+   "double bottom retest"
+  ],
+  "setup": "Price falls to a level (100), bounces, returns to the same level and holds; this level is marked Support. Price then rallies to a higher level (200) and makes several touches without breaking above; this level is marked Resistance.",
+  "entry": "Not shown; no entry trigger is drawn.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown; the drawing implies movement from support (100) toward resistance (200).",
+  "filters": "None visible.",
+  "testable": true,
+  "code_hint": "Detect support as a price level with >=2 swing lows within a tolerance band (e.g. lows within x% of each other) and resistance as a level with >=2 swing highs that failed to close above it. Entry/exit logic would have to be added by the tester; it is not stated in the video.",
+  "claimed_performance": null,
+  "timestamp": "[00:04]-[00:39]",
+  "source": "boomingbulls__jGIOQgidfAw",
+  "source_title": "What is Demand and Supply Zone?  #trading #boomingbulls",
+  "usefulness": 2
  },
  {
   "name": "Symmetrical (converging) triangle breakout, SBI 1m example",
@@ -5803,6 +5938,34 @@
   "source": "gautammjhaa__wJjTtEjz4GE",
   "source_title": "Simple Strategy To Become Profitable In Trading 📈",
   "usefulness": 1
+ },
+ {
+  "name": "Sell the first pullback to the broken level in a fresh downtrend (avoid FOMO entries)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "horizontal level"
+  ],
+  "concepts": [
+   "trend entry",
+   "pullback",
+   "retest of broken level",
+   "FOMO late entry"
+  ],
+  "setup": "Price makes a strong impulsive drop and breaks below a horizontal level; trend is clearly down.",
+  "entry": "Sell when price pulls back up to the broken horizontal level and rejects (circled area labelled 'Sell'); do not enter late at the end of an extended move (labelled 'FOMO').",
+  "stop_loss": "'SL' is written next to the early entry box on the whiteboard, apparently above the pullback; exact rule not readable.",
+  "target": "'Exit' is written further down the trend; exact rule not shown.",
+  "filters": "Only enter early in the trend, near the start of the move rather than after it is extended.",
+  "testable": false,
+  "code_hint": "Partially codable: after a breakdown of a recent swing-low/level, short on first retest of that level with rejection; but SL/exit rules and the 'scoop' / 'red candle' conditions are spoken and not readable, so not reliably codable from frames.",
+  "claimed_performance": null,
+  "timestamp": "[00:00]-[02:41]",
+  "source": "gautammjhaa__wtdyzRciCzw",
+  "source_title": "How To Enter A Trend Like A Pro 🎯📈",
+  "usefulness": 2
  },
  {
   "name": "Long from range higher-low toward prior high (liquidity above)",
