@@ -125,8 +125,8 @@ JOBS = [
 
 # long-running child processes kept alive: name, argv, log file, process marker, re-check hours after a clean finish
 NORMAL_PRIORITY = {"shorts_audio"}
-FRAME_HELPERS = int(os.getenv("FRAME_HELPERS", "1"))        # user: slow everything down (2026-11-29)
-FRAME_PAUSE = os.getenv("FRAME_PAUSE", "45")                 # seconds between videos
+FRAME_HELPERS = int(os.getenv("FRAME_HELPERS", "3"))        # user: keep 3 Shorts helpers (2026-11-29)
+FRAME_PAUSE = os.getenv("FRAME_PAUSE", "8")                  # seconds between videos
 VIDEOS_PER_DAY = os.getenv("VIDEOS_PER_DAY", "100")     # ~1.5 MB per Short -> ~150 MB/day (internet is mobile data)
 SERVICES = [
     ("web_dashboard", [PY, "-m", "uvicorn", "app.main:app", "--app-dir", str(ROOT / "backend"), "--host", "127.0.0.1",
@@ -141,6 +141,11 @@ SERVICES = [
                               "--no-audio", "--shard", f"{k}/{FRAME_HELPERS}", "--pause", FRAME_PAUSE],
        f"video_worker_{k}.log",
        f"video_pipeline.py --shorts-only --no-audio --shard {k}/{FRAME_HELPERS}", 6) for k in range(FRAME_HELPERS)],
+    # one long video at a time (user: "ek badi wali video"): strategy videos 3-20 min first, frame every 10 s at 480p.
+    # ~20-60 MB per video on mobile data. Audio for long videos still comes from captions only.
+    ("video_long", [PY, "-W", "ignore", str(ROOT / "learning" / "video_pipeline.py"), "--priority", "--tier", "2",
+                    "--no-audio", "--pause", "30"], "video_long.log",
+     "video_pipeline.py --priority --tier 2 --no-audio", 6),
     # local Whisper for priority Shorts whose captions are blocked (tiny audio downloads)
     ("shorts_audio", [PY, "-W", "ignore", str(ROOT / "learning" / "audio_shorts.py")], "audio_worker.log",
      str(ROOT / "learning" / "audio_shorts.py"), 6),
