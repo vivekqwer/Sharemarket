@@ -2786,6 +2786,75 @@
   "usefulness": 2
  },
  {
+  "name": "Double Top neckline break short",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "double top",
+   "neckline",
+   "breakout"
+  ],
+  "setup": "Uptrend, first high, pullback to a low (neckline), second high at about the same level as the first.",
+  "entry": "Short when price breaks below the neckline (trade box starts at the neckline after the break).",
+  "stop_loss": "Red box placed just above the neckline (does not extend to the highs).",
+  "target": "Green box below the neckline, visibly several times the stop size; exact R:R not labelled.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "Find two swing highs within x% of each other with a swing low between; neckline = that low; short on close < neckline; stop = neckline + k*ATR (box size not labelled); target = entry - n*risk.",
+  "claimed_performance": null,
+  "timestamp": "[00:03-00:17]",
+  "source": "boomingbulls__PKVViULXzvU",
+  "source_title": "Master the patterns. Control the risk. Let the profits follow.",
+  "usefulness": 3
+ },
+ {
+  "name": "Double Bottom neckline break long",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "double bottom",
+   "neckline",
+   "breakout"
+  ],
+  "setup": "Downtrend, first bottom, bounce to a high (neckline), second bottom at about the same level.",
+  "entry": "Long when price breaks above the neckline.",
+  "stop_loss": "Red box placed just below the neckline.",
+  "target": "Green box above the neckline, visibly several times the stop size; exact R:R not labelled.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "Find two swing lows within x% with a swing high between; neckline = that high; buy on close > neckline; stop = neckline - k*ATR; target = entry + n*risk.",
+  "claimed_performance": null,
+  "timestamp": "[00:17-00:32]",
+  "source": "boomingbulls__PKVViULXzvU",
+  "source_title": "Master the patterns. Control the risk. Let the profits follow.",
+  "usefulness": 3
+ },
+ {
+  "name": "Head & Shoulders neckline break short",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "head and shoulders",
+   "neckline",
+   "breakout"
+  ],
+  "setup": "After an uptrend: left shoulder high, higher head, lower right shoulder; neckline drawn through the lows between them.",
+  "entry": "Short on the break below the neckline (large red candle through the line).",
+  "stop_loss": "Red box placed just above the neckline.",
+  "target": "Green box below the neckline, extended several times the stop size; exact R:R not labelled.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "Find 3 swing highs H1<H2>H3 with H1~H3; neckline = min/line of the two intervening lows; short on close < neckline; stop = neckline + k*ATR; target = entry - n*risk.",
+  "claimed_performance": null,
+  "timestamp": "[00:34-00:51]",
+  "source": "boomingbulls__PKVViULXzvU",
+  "source_title": "Master the patterns. Control the risk. Let the profits follow.",
+  "usefulness": 3
+ },
+ {
   "name": "Pullback to value-area low (VAL) of prior consolidation",
   "style": "swing",
   "timeframes": [
@@ -2813,6 +2882,33 @@
   "timestamp": "[00:16]",
   "source": "boomingbulls__qHXvKjr9APE",
   "source_title": "Check the related video below for the full Technical Analysis Masterclass 👇",
+  "usefulness": 2
+ },
+ {
+  "name": "Inside-candle range breakout, skipped if range was pierced by a deep wick (Rule No.2 filter)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "mother candle",
+   "inside candles",
+   "range breakout",
+   "wick outside range",
+   "trade filter"
+  ],
+  "setup": "A large mother candle; dashed lines at its high and low; following candles (two, three...) close inside that range.",
+  "entry": "Breakout of the mother-candle range (drawn as a strong candle above the range high at 00:52); exact trigger rules are from Rule No.1 in a previous reel and are not shown here.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "If, before the breakout, a candle wicks outside the range (here below the low) and returns inside, measure the excursion from the range edge to the wick extreme; captions indicate about 9 is acceptable but more than about 10 dollars means the breakout trade is avoided (breakout drawn and crossed out with X at 00:55-01:00).",
+  "testable": true,
+  "code_hint": "mother = bar with large range; track subsequent bars while close stays within [mother.low, mother.high]. excursion = max(mother.low - min(low), max(high) - mother.high) over the inside phase. On close > mother.high (or < mother.low) signal breakout only if excursion <= threshold (threshold ~10 points as captioned; tune per instrument). Stop/target undefined - test with fixed R multiples.",
+  "claimed_performance": "Captions: because of this small rule the win rate is above 60% ('Reasons for a 60%+ win rate').",
+  "timestamp": "[00:13]-[01:00]",
+  "source": "boomingbulls__QTDX-f7_phI",
+  "source_title": "Day 37: Inside Candle Breakout With Smart Filter 📊",
   "usefulness": 2
  },
  {
@@ -3134,6 +3230,35 @@
   "source": "boomingbulls__TiAKZTYq0dY",
   "source_title": "The Traders Battle || Episode 2 || Booming Bulls",
   "usefulness": 1
+ },
+ {
+  "name": "Long after liquidity sweep of prior-session Value Area Low, target Value Area High",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "Fixed Range Volume Profile (VAH / VAL, value area 70%)"
+  ],
+  "concepts": [
+   "volume-based liquidity",
+   "value area high",
+   "value area low",
+   "liquidity sweep",
+   "session range"
+  ],
+  "setup": "Session breaks on; FRVP drawn over the previous session (rows 24, value area volume 70); only VAH and VAL lines shown and extended into the next session as liquidity levels.",
+  "entry": "Long when price trades below the VAL line (sweep) and turns back up; tool placed at the sweep candle around the line (00:50-00:56, captions 'Simple liquidity ka sweep hua hai').",
+  "stop_loss": "Below the sweep low; one version shows stop 17.3 (0.429%) with R:R 1, a tighter version shows stop 7.8 (0.196%) with R:R 2.19.",
+  "target": "Shown as 17.3 (0.429%) in the first drawing; a second drawing runs to the upper horizontal line captioned 'Value Area High ko' and 'target hit', about 45 dollars.",
+  "filters": "None shown besides using the prior session's profile; exact session window (caption 'shaam ke 4 baje') not confirmed.",
+  "testable": true,
+  "code_hint": "On 5m bars, for each session compute volume-at-price from bar volume binned by typical price (24 rows) and derive the 70% value area (VAH, VAL). Next session: if low < VAL and close > VAL (sweep + reclaim), go long at close; stop = sweep low (minus buffer); target = VAH (or fixed R multiple). Approximate profile since true tick volume-at-price is unavailable.",
+  "claimed_performance": "Example trade marked 'target hit', caption '45 dollars'; one drawing shows Closed P&L 17.3 at R:R 2.19.",
+  "timestamp": "[00:44]-[01:00]",
+  "source": "boomingbulls__TvWTYw5nONI",
+  "source_title": "Day 42: Learn Volume Based Liquidity Simply ✅",
+  "usefulness": 3
  },
  {
   "name": "Liquidity-hunt reversal at pre-marked levels (contestant plan)",
@@ -3509,6 +3634,36 @@
   "source": "boomingbulls__xmRyk4y2j2c",
   "source_title": "Day 67: Mean Reversion Strategy Explained",
   "usefulness": 2
+ },
+ {
+  "name": "Range sweep then bullish FVG long (gold 5m)",
+  "style": "intraday",
+  "timeframes": [
+   "1h",
+   "5m"
+  ],
+  "indicators": [
+   "ATR 24 (RMA)"
+  ],
+  "concepts": [
+   "ATR volatility check",
+   "session range box",
+   "range low break / sweep",
+   "fair value gap",
+   "risk-reward"
+  ],
+  "setup": "Visible only: ATR(24, RMA) applied on 1h and 5m Gold; a box drawn over the 5m range from 04:00 to ~10:00 (chart time); price trades below the box low after 10:00 and then rallies with a strong bullish candle back into/above the range. The ATR threshold value and the bias rule are not readable or not stated on screen.",
+  "entry": "Long from a small FVG zone marked on the strong bullish 5m impulse candle (~12:45-13:40 chart time), zone extended to the right; entry when price returns to the zone.",
+  "stop_loss": "Just below the FVG zone. Position tool first shows stop 8.503 (0.25%) with R:R 1, then is tightened to 4.222 (0.13%).",
+  "target": "Fixed reward of about 2R (R:R label 2.01, target 8.503) in one view; another view sets target at a purple horizontal level (3,384.122) with R:R 2.63-2.69.",
+  "filters": "ATR used as a filter (Step 1) but the exact condition is not visible; instrument Gold, chart session around 04:00-14:00 chart time.",
+  "testable": true,
+  "code_hint": "On 5m: range_hi/lo = max(high)/min(low) of bars 04:00-10:00; require low < range_lo after 10:00; detect bullish FVG where low[i] > high[i-2] after the sweep; buy limit at FVG top (or mid), stop = FVG bottom - small buffer, target = entry + 2*(entry-stop). ATR(24, RMA) filter threshold unknown - leave as parameter.",
+  "claimed_performance": "Single example shown hitting target (R:R 2.01-2.69); no win-rate claim.",
+  "timestamp": "[00:12-01:24]",
+  "source": "boomingbulls__xWl9BZ1_uHc",
+  "source_title": "Day 27: ATR, Bias, FVG And Risk: Full Setup Explained",
+  "usefulness": 3
  },
  {
   "name": "Dow Jones 5m inverted head-and-shoulders breakout at important zone",

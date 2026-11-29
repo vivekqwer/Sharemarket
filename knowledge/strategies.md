@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 213 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 220 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (22)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
@@ -1479,6 +1479,31 @@ Extracted from 213 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** On-screen open P&L reached about +2,65,266 on -4,500 qty; RR tool shows 5.98.
 - **Source:** [Option selling 🔥 #trading #banknifty](https://www.youtube.com/watch?v=LxIGXws9xk8) [00:01]-[00:58]
 
+## Double Bottom (2)
+### Double-bottom retest flip long
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** double bottom, retest
+- **Setup:** After closing a short, price made a double bottom at a level, moved up, then came back to retest that level.
+- **Entry:** Buy after the retest holds.
+- **Stop loss:** Not stated.
+- **Target:** Not stated.
+- **Filters:** None stated.
+- **Testable:** False — Anecdotal single trade; level was chart-based/visual.
+- **Claimed:** None
+- **Source:** [Story Behind 2nd Place in the Coinbase Champions](https://www.youtube.com/watch?v=ILYNUsfqTEs&t=547s) [09:07]
+
+### Double Bottom neckline break long
+- **Style / TF:** swing · 
+- **Indicators / concepts:** double bottom, neckline, breakout
+- **Setup:** Downtrend, first bottom, bounce to a high (neckline), second bottom at about the same level.
+- **Entry:** Long when price breaks above the neckline.
+- **Stop loss:** Red box placed just below the neckline.
+- **Target:** Green box above the neckline, visibly several times the stop size; exact R:R not labelled.
+- **Filters:** None shown.
+- **Testable:** True — Find two swing lows within x% with a swing high between; neckline = that high; buy on close > neckline; stop = neckline - k*ATR; target = entry + n*risk.
+- **Claimed:** None
+- **Source:** [Master the patterns. Control the risk. Let the profits follow.](https://www.youtube.com/watch?v=PKVViULXzvU) [00:17-00:32]
+
 ## Breakout Candle (2)
 ### NIFTY double-bottom sweep after breakout pullback
 - **Style / TF:** intraday · 
@@ -2145,19 +2170,6 @@ Extracted from 213 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Speaker's 2-month chart study: after an up-move in the box, market fell 70-80% of the time; after fall-and-recover to middle it also fell; only ~2-3% of cases went straight up; consolidation ~50-50.
 - **Source:** [Story Behind 2nd Place in the Coinbase Champions](https://www.youtube.com/watch?v=ILYNUsfqTEs) [04:03]-[05:03]
 
-## Double Bottom (1)
-### Double-bottom retest flip long
-- **Style / TF:** scalping · 1m
-- **Indicators / concepts:** double bottom, retest
-- **Setup:** After closing a short, price made a double bottom at a level, moved up, then came back to retest that level.
-- **Entry:** Buy after the retest holds.
-- **Stop loss:** Not stated.
-- **Target:** Not stated.
-- **Filters:** None stated.
-- **Testable:** False — Anecdotal single trade; level was chart-based/visual.
-- **Claimed:** None
-- **Source:** [Story Behind 2nd Place in the Coinbase Champions](https://www.youtube.com/watch?v=ILYNUsfqTEs&t=547s) [09:07]
-
 ## Major Support (1)
 ### Reliance swing: triple bottom at major support with daily confirmation
 - **Style / TF:** swing · 1d
@@ -2353,6 +2365,45 @@ Extracted from 213 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Day 65: Power Candle And Rejection Candle Explained](https://www.youtube.com/watch?v=p8Ywu5jvTUI) [00:08]-[00:52]
 
+## Double Top (1)
+### Double Top neckline break short
+- **Style / TF:** swing · 
+- **Indicators / concepts:** double top, neckline, breakout
+- **Setup:** Uptrend, first high, pullback to a low (neckline), second high at about the same level as the first.
+- **Entry:** Short when price breaks below the neckline (trade box starts at the neckline after the break).
+- **Stop loss:** Red box placed just above the neckline (does not extend to the highs).
+- **Target:** Green box below the neckline, visibly several times the stop size; exact R:R not labelled.
+- **Filters:** None shown.
+- **Testable:** True — Find two swing highs within x% of each other with a swing low between; neckline = that low; short on close < neckline; stop = neckline + k*ATR (box size not labelled); target = entry - n*risk.
+- **Claimed:** None
+- **Source:** [Master the patterns. Control the risk. Let the profits follow.](https://www.youtube.com/watch?v=PKVViULXzvU) [00:03-00:17]
+
+## Head And Shoulders (1)
+### Head & Shoulders neckline break short
+- **Style / TF:** swing · 
+- **Indicators / concepts:** head and shoulders, neckline, breakout
+- **Setup:** After an uptrend: left shoulder high, higher head, lower right shoulder; neckline drawn through the lows between them.
+- **Entry:** Short on the break below the neckline (large red candle through the line).
+- **Stop loss:** Red box placed just above the neckline.
+- **Target:** Green box below the neckline, extended several times the stop size; exact R:R not labelled.
+- **Filters:** None shown.
+- **Testable:** True — Find 3 swing highs H1<H2>H3 with H1~H3; neckline = min/line of the two intervening lows; short on close < neckline; stop = neckline + k*ATR; target = entry - n*risk.
+- **Claimed:** None
+- **Source:** [Master the patterns. Control the risk. Let the profits follow.](https://www.youtube.com/watch?v=PKVViULXzvU) [00:34-00:51]
+
+## Mother Candle (1)
+### Inside-candle range breakout, skipped if range was pierced by a deep wick (Rule No.2 filter)
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** mother candle, inside candles, range breakout, wick outside range, trade filter
+- **Setup:** A large mother candle; dashed lines at its high and low; following candles (two, three...) close inside that range.
+- **Entry:** Breakout of the mother-candle range (drawn as a strong candle above the range high at 00:52); exact trigger rules are from Rule No.1 in a previous reel and are not shown here.
+- **Stop loss:** Not shown.
+- **Target:** Not shown.
+- **Filters:** If, before the breakout, a candle wicks outside the range (here below the low) and returns inside, measure the excursion from the range edge to the wick extreme; captions indicate about 9 is acceptable but more than about 10 dollars means the breakout trade is avoided (breakout drawn and crossed out with X at 00:55-01:00).
+- **Testable:** True — mother = bar with large range; track subsequent bars while close stays within [mother.low, mother.high]. excursion = max(mother.low - min(low), max(high) - mother.high) over the inside phase. On close > mother.high (or < mother.low) signal breakout only if excursion <= threshold (threshold ~10 points as captioned; tune per instrument). Stop/target undefined - test with fixed R multiples.
+- **Claimed:** Captions: because of this small rule the win rate is above 60% ('Reasons for a 60%+ win rate').
+- **Source:** [Day 37: Inside Candle Breakout With Smart Filter 📊](https://www.youtube.com/watch?v=QTDX-f7_phI) [00:13]-[01:00]
+
 ## Flag (1)
 ### 15m flag continuation in strong bullish gold
 - **Style / TF:** intraday · 15m
@@ -2378,6 +2429,19 @@ Extracted from 213 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — vwap = session VWAP; level = prior S/R (e.g. prev day high/low). Long when close breaks above level, then a later bar's low touches level/VWAP zone and closes above both with no prior sweep below level; SL below retest low; move SL to entry at 50% of target.
 - **Claimed:** Said to have 'a good win rate' (no number).
 - **Source:** [How to Use VWAP for Intraday Trading? || Beginner's Guide](https://www.youtube.com/watch?v=T04vDiuAG4w) [01:00]-[03:02]
+
+## Volume-Based Liquidity (1)
+### Long after liquidity sweep of prior-session Value Area Low, target Value Area High
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** Fixed Range Volume Profile (VAH / VAL, value area 70%), volume-based liquidity, value area high, value area low, liquidity sweep, session range
+- **Setup:** Session breaks on; FRVP drawn over the previous session (rows 24, value area volume 70); only VAH and VAL lines shown and extended into the next session as liquidity levels.
+- **Entry:** Long when price trades below the VAL line (sweep) and turns back up; tool placed at the sweep candle around the line (00:50-00:56, captions 'Simple liquidity ka sweep hua hai').
+- **Stop loss:** Below the sweep low; one version shows stop 17.3 (0.429%) with R:R 1, a tighter version shows stop 7.8 (0.196%) with R:R 2.19.
+- **Target:** Shown as 17.3 (0.429%) in the first drawing; a second drawing runs to the upper horizontal line captioned 'Value Area High ko' and 'target hit', about 45 dollars.
+- **Filters:** None shown besides using the prior session's profile; exact session window (caption 'shaam ke 4 baje') not confirmed.
+- **Testable:** True — On 5m bars, for each session compute volume-at-price from bar volume binned by typical price (24 rows) and derive the 70% value area (VAH, VAL). Next session: if low < VAL and close > VAL (sweep + reclaim), go long at close; stop = sweep low (minus buffer); target = VAH (or fixed R multiple). Approximate profile since true tick volume-at-price is unavailable.
+- **Claimed:** Example trade marked 'target hit', caption '45 dollars'; one drawing shows Closed P&L 17.3 at R:R 2.19.
+- **Source:** [Day 42: Learn Volume Based Liquidity Simply ✅](https://www.youtube.com/watch?v=TvWTYw5nONI) [00:44]-[01:00]
 
 ## Trend (1)
 ### Contestant swing entry: 4H close below 50 EMA (EURUSD short)
@@ -2417,6 +2481,19 @@ Extracted from 213 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — Define gap zone = [prev day low, today's open] for gap-down (or prev close vs open). Short when price retraces into zone and closes bearish below open of rejection; SL above zone high; TP1/TP2 at fixed R; compare BE-after-T1 vs hold.
 - **Claimed:** He says holding instead of breakeven would have hit target 2 on both days.
 - **Source:** [Gold & Bitcoin Analysis for This Week || Trade Logic Series](https://www.youtube.com/watch?v=wxirWNzVr28) [05:04]-[07:06]
+
+## Atr Volatility Check (1)
+### Range sweep then bullish FVG long (gold 5m)
+- **Style / TF:** intraday · 1h, 5m
+- **Indicators / concepts:** ATR 24 (RMA), ATR volatility check, session range box, range low break / sweep, fair value gap, risk-reward
+- **Setup:** Visible only: ATR(24, RMA) applied on 1h and 5m Gold; a box drawn over the 5m range from 04:00 to ~10:00 (chart time); price trades below the box low after 10:00 and then rallies with a strong bullish candle back into/above the range. The ATR threshold value and the bias rule are not readable or not stated on screen.
+- **Entry:** Long from a small FVG zone marked on the strong bullish 5m impulse candle (~12:45-13:40 chart time), zone extended to the right; entry when price returns to the zone.
+- **Stop loss:** Just below the FVG zone. Position tool first shows stop 8.503 (0.25%) with R:R 1, then is tightened to 4.222 (0.13%).
+- **Target:** Fixed reward of about 2R (R:R label 2.01, target 8.503) in one view; another view sets target at a purple horizontal level (3,384.122) with R:R 2.63-2.69.
+- **Filters:** ATR used as a filter (Step 1) but the exact condition is not visible; instrument Gold, chart session around 04:00-14:00 chart time.
+- **Testable:** True — On 5m: range_hi/lo = max(high)/min(low) of bars 04:00-10:00; require low < range_lo after 10:00; detect bullish FVG where low[i] > high[i-2] after the sweep; buy limit at FVG top (or mid), stop = FVG bottom - small buffer, target = entry + 2*(entry-stop). ATR(24, RMA) filter threshold unknown - leave as parameter.
+- **Claimed:** Single example shown hitting target (R:R 2.01-2.69); no win-rate claim.
+- **Source:** [Day 27: ATR, Bias, FVG And Risk: Full Setup Explained](https://www.youtube.com/watch?v=xWl9BZ1_uHc) [00:12-01:24]
 
 ## Inverted Head And Shoulders (1)
 ### Dow Jones 5m inverted head-and-shoulders breakout at important zone
