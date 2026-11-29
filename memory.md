@@ -72,6 +72,9 @@
   signals/alerts; risk tools (position sizer, daily kill switch, news/CPI filter, STT costs), knowledge browser per channel.
 - USER SPEC (2026-11-30): main screen = type a share name -> system checks ALL parameters + all learned knowledge ->
   tells in real time WHEN to buy / WHEN to sell (entry, stop, targets, reason). Builds on research/engine.py.
+- Gotcha (2026-11-30): workers started from a Claude session (Start-Process) get SUSPENDED when that Claude session
+  ends (all threads "Suspended", status.json stops updating). Fix: Stop-Process only the Sharemarket worker scripts,
+  then `Start-ScheduledTask TradeSignalWorkers` (runs outside the Claude session). Always start workers via the task.
 - 2026-11-29 22:45: YouTube now bot-blocks frame downloads too ("Sign in to confirm you're not a bot", ~60% fail).
   User chose option 2: keep running slowly as-is (no WiFi change, no cookies). 817/3522 learned at that point.
 - Caveat: make_rounds.py marks videos as claimed when it writes round files. If a session stops before launching
