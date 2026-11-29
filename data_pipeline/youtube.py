@@ -181,11 +181,12 @@ STRATEGY_KW = re.compile(
 
 
 def priority(v: dict) -> tuple:
-    """Strategy-titled videos first (Shorts before long: tiny transcripts, and their audio cannot be
-    recovered any other way on this PC), then everything else with Shorts last."""
+    """Captions are the scarcest resource (IP blocks). Long videos have no other way to be heard on this PC,
+    while Shorts are covered by frames + local Whisper. So: long strategy videos (shortest first, more videos per
+    request budget), then other long videos, then Shorts."""
     strat = bool(v.get("title") and STRATEGY_KW.search(v["title"]))
     is_short = v.get("tab") == "shorts" or (v.get("duration") or 0) <= 180
-    return (not strat, not is_short if strat else is_short, v.get("duration") or 0)
+    return (is_short, not strat, v.get("duration") or 0)
 
 
 def run(list_only: bool = False, relist: bool = False):
@@ -204,10 +205,13 @@ def run(list_only: bool = False, relist: bool = False):
         channels.append((cdir, sorted(videos, key=priority)))
     if list_only:
         return
-    # Small channels first so they complete; big channel after.
-    for cdir, videos in sorted(channels, key=lambda c: len(c[1])):
-        stats = fetch_transcripts(cdir, videos)
-        log.info("%s transcripts: %s", cdir.name, stats)
+    # Pass 1: long videos of every channel (small channels first); pass 2: Shorts.
+    order = sorted(channels, key=lambda c: len(c[1]))
+    for want_short in (False, True):
+        for cdir, videos in order:
+            part = [v for v in videos if (v.get("tab") == "shorts" or (v.get("duration") or 0) <= 180) == want_short]
+            stats = fetch_transcripts(cdir, part)
+            log.info("%s %s transcripts: %s", cdir.name, "shorts" if want_short else "long", stats)
 
 
 if __name__ == "__main__":
