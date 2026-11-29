@@ -52,6 +52,33 @@
   "usefulness": 3
  },
  {
+  "name": "Higher-timeframe FVG fill then lower-timeframe FVG rejection short",
+  "style": "intraday",
+  "timeframes": [
+   "1d",
+   "minute (exact value not visible)"
+  ],
+  "indicators": [],
+  "concepts": [
+   "fair value gap",
+   "pullback",
+   "rejection",
+   "multi-timeframe"
+  ],
+  "setup": "After a large bearish day, price rallies back up to fill the fair value gap above (shown on the daily chart, captions at 00:17-00:20).",
+  "entry": "On a minute timeframe, after a pullback, price rejects from a fair value gap; a sell is placed (captions 00:27-00:36). Exact trigger candle not stated.",
+  "stop_loss": "Red risk box drawn above the entry on the position tool; exact placement rule not stated.",
+  "target": "Green reward box to a lower level (purple zone / blue line); profit booked around +10,000 to +11,000. RR not stated.",
+  "filters": "None visible.",
+  "testable": false,
+  "code_hint": "Partially codable: detect daily 3-candle FVG above price after large down day, wait for price to enter it, then on intraday chart short on rejection at an intraday FVG. Exact entry/stop/target rules missing without audio.",
+  "claimed_performance": "Single trade shown with P&L about +11,010 at peak and '$10,000' overlay; no win-rate claim.",
+  "timestamp": "[00:17]",
+  "source": "boomingbulls__0xPZY1oilY8",
+  "source_title": "Be Greedy Towards Target, Not Stop Loss",
+  "usefulness": 2
+ },
+ {
   "name": "Gold range breakout-retest long with breaker block scale-in (1m scalp)",
   "style": "scalping",
   "timeframes": [
@@ -3563,6 +3590,32 @@
   "usefulness": 3
  },
  {
+  "name": "Prior swing-high liquidity break (gold 1m)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity",
+   "prior swing high",
+   "breakout",
+   "pullback / higher low"
+  ],
+  "setup": "Horizontal line drawn at an earlier swing high (marked as the 'liquidity' level); price trends back up toward that level from below.",
+  "entry": "Not stated on screen. Drawings show price making a small pullback/higher low under the level and then closing above the line (00:36-00:43).",
+  "stop_loss": "Not shown. A short horizontal tick is drawn under the pullback low at 00:36, possibly a reference point; purpose unknown.",
+  "target": "Not shown. Examples show price continuing to a new high after the break (00:45-00:51).",
+  "filters": "None visible.",
+  "testable": false,
+  "code_hint": "Hypothesis only: track last N-bar swing high on 1m; flag close > swing_high after a higher low formed below it. Direction of trade, entry, stop and target unknown without audio.",
+  "claimed_performance": null,
+  "timestamp": "[00:09]",
+  "source": "gautammjhaa__-ZCpQybWr_g",
+  "source_title": "liquidity hidden trick",
+  "usefulness": 2
+ },
+ {
   "name": "Breakout level with orders/stops above (failed breakout example)",
   "style": "intraday",
   "timeframes": [],
@@ -3586,6 +3639,33 @@
   "timestamp": "[00:56]",
   "source": "gautammjhaa__4rggrjUoo_U",
   "source_title": "Breakout Trading Strategy serect 🤫",
+  "usefulness": 2
+ },
+ {
+  "name": "Daily candle range: 1m reclaim after break of daily low",
+  "style": "intraday",
+  "timeframes": [
+   "1d",
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "previous day high/low",
+   "multi-timeframe",
+   "false breakdown",
+   "candle high break entry"
+  ],
+  "setup": "Mark the high and low of the daily candle (drawn red daily candle with lines extended). On 1m, price drops below the daily-candle low.",
+  "entry": "After a green 1m candle forms below/at the daily low, entry is marked at its high ('Hig' ... 'Entry'). Exact confirmation not stated.",
+  "stop_loss": "'SL' marked at the low made below the daily low.",
+  "target": "Drawn line from entry up to the daily-candle high line (top horizontal). RR not written; live examples show RR 1 and about 2.05.",
+  "filters": "'2 Stoploss' written and underlined; possibly a limit of two stop-losses (meaning not confirmed).",
+  "testable": true,
+  "code_hint": "prev_day_high/low from daily bars; on 1m: if low < prev_day_low and a bullish candle closes, buy stop at that candle's high; SL = lowest low since breach; TP = prev_day_high (or fixed RR). Optionally stop for the day after 2 losses. Rules inferred from drawing only.",
+  "claimed_performance": "Live chart position tools show 'Risk/reward ratio: 1' (target 4.04, 0.085%) and another at 2.05; no win-rate claim.",
+  "timestamp": "[00:36]",
+  "source": "gautammjhaa__76N-b4D2NhQ",
+  "source_title": "Best Strategy To Make Money In Trading",
   "usefulness": 2
  },
  {
@@ -3946,6 +4026,32 @@
   "source": "gautammjhaa__QY52H4w5phg",
   "source_title": "When Avoid Liquidity Trades",
   "usefulness": 1
+ },
+ {
+  "name": "Super bear trend: short pullback highs, scale out",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "strong trend (super bull / super bear)",
+   "pullback entry",
+   "lower highs",
+   "partial profit booking"
+  ],
+  "setup": "A strong one-directional move ('Super Bull' / 'Super Bear' written on chart); example is a steady gold sell-off on 1m.",
+  "entry": "Short at the high of a small pullback within the down-move (red box marked '-EN'; live example 'Entry' written at circled pullback highs). Exact trigger not visible.",
+  "stop_loss": "Short position tool stop just above the pullback high (about 1.8 points above entry in the live example: 3,974.58 vs 3,972.81); 'SL' label drawn at a later pullback. Rule not stated.",
+  "target": "Annotations '20% Book' and circled '50% / 60%' with 'Exit' suggest partial booking (20%) and exiting a larger portion (50-60%), but the triggering levels are not visible.",
+  "filters": "None visible.",
+  "testable": false,
+  "code_hint": "Rough version: if 1m trend strongly down (e.g. consecutive lower highs), short on a pullback high with stop above it; scale out 20% then 50-60%. Percent-booking levels and trend definition missing without audio.",
+  "claimed_performance": null,
+  "timestamp": "[00:18]",
+  "source": "gautammjhaa__rk55TvMwOhU",
+  "source_title": "Ultimate Trading Strategy",
+  "usefulness": 2
  },
  {
   "name": "Level-to-level liquidity flow toward 'destiny' high",
@@ -5598,6 +5704,34 @@
   "source": "thetraderoomsss__oGKBkkHo3FE",
   "source_title": "Stoploss hunting trade 🔥🔥 #trading",
   "usefulness": 2
+ },
+ {
+  "name": "BANKNIFTY 5m pullback trendline-break call scalp",
+  "style": "scalping",
+  "timeframes": [
+   "5m",
+   "1m"
+  ],
+  "indicators": [
+   "2 short moving averages (type/length not visible)"
+  ],
+  "concepts": [
+   "impulse then pullback",
+   "descending trendline break",
+   "ATM option buying"
+  ],
+  "setup": "BANKNIFTY index 5m: strong bullish impulse candle(s) to a swing high in the morning, then a few-candle pullback toward the moving averages (index ~47,300-47,460).",
+  "entry": "Buy the call option when a green 5m candle closes above the descending trendline drawn from the swing high across the pullback highs (00:31-00:41). Option 1m chart at entry is pulled back to its moving averages.",
+  "stop_loss": "Not shown. On the option chart a dashed line/marker sits near 329-331 below entry at 00:03-00:10 (possibly a stop level); not confirmed.",
+  "target": "Not stated; exit after about 34 seconds at ~362 (+14 points per lot on the option).",
+  "filters": "Morning session (orders at 10:09 IST); weekly expiry contract (06 MAR) traded on 04 MAR.",
+  "testable": true,
+  "code_hint": "On BANKNIFTY 5m: find swing high after an impulse leg; fit line through pullback lower highs; long when close > trendline value and close > short EMAs; exit at fixed points or first bar. Use index as proxy for the option.",
+  "claimed_performance": "Single trade +50,730 (3,600 qty, 347.96 -> 362.05); day total +73,327.50 shown.",
+  "timestamp": "[00:31]",
+  "source": "thetraderoomsss__QdqhoHYO0jU",
+  "source_title": "Quick scalping #banknifty #nifty #trading #scalping #intradaytrading",
+  "usefulness": 3
  },
  {
   "name": "BTC trendline-confluence short with tight stop and ~7R target (visual only)",

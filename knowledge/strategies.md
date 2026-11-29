@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 168 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 177 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (20)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
@@ -243,7 +243,19 @@ Extracted from 168 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Nifty Secret Revealed](https://www.youtube.com/watch?v=qx16jIz1qjo) [00:13]-[01:16]
 
-## Liquidity (13)
+## Liquidity (14)
+### Prior swing-high liquidity break (gold 1m)
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** liquidity, prior swing high, breakout, pullback / higher low
+- **Setup:** Horizontal line drawn at an earlier swing high (marked as the 'liquidity' level); price trends back up toward that level from below.
+- **Entry:** Not stated on screen. Drawings show price making a small pullback/higher low under the level and then closing above the line (00:36-00:43).
+- **Stop loss:** Not shown. A short horizontal tick is drawn under the pullback low at 00:36, possibly a reference point; purpose unknown.
+- **Target:** Not shown. Examples show price continuing to a new high after the break (00:45-00:51).
+- **Filters:** None visible.
+- **Testable:** False — Hypothesis only: track last N-bar swing high on 1m; flag close > swing_high after a higher low formed below it. Direction of trade, entry, stop and target unknown without audio.
+- **Claimed:** None
+- **Source:** [liquidity hidden trick](https://www.youtube.com/watch?v=-ZCpQybWr_g&t=9s) [00:09]
+
 ### Wick-low / swing-low liquidity lines on 1m chart
 - **Style / TF:** scalping · 1m
 - **Indicators / concepts:** liquidity, wick low, swing low, double bottom (W), liquidity revisit
@@ -582,7 +594,19 @@ Extracted from 168 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Breakout Trading Strategy serect 🤫](https://www.youtube.com/watch?v=4rggrjUoo_U&t=56s) [00:56]
 
-## Fair Value Gap (4)
+## Fair Value Gap (5)
+### Higher-timeframe FVG fill then lower-timeframe FVG rejection short
+- **Style / TF:** intraday · 1d, minute (exact value not visible)
+- **Indicators / concepts:** fair value gap, pullback, rejection, multi-timeframe
+- **Setup:** After a large bearish day, price rallies back up to fill the fair value gap above (shown on the daily chart, captions at 00:17-00:20).
+- **Entry:** On a minute timeframe, after a pullback, price rejects from a fair value gap; a sell is placed (captions 00:27-00:36). Exact trigger candle not stated.
+- **Stop loss:** Red risk box drawn above the entry on the position tool; exact placement rule not stated.
+- **Target:** Green reward box to a lower level (purple zone / blue line); profit booked around +10,000 to +11,000. RR not stated.
+- **Filters:** None visible.
+- **Testable:** False — Partially codable: detect daily 3-candle FVG above price after large down day, wait for price to enter it, then on intraday chart short on rejection at an intraday FVG. Exact entry/stop/target rules missing without audio.
+- **Claimed:** Single trade shown with P&L about +11,010 at peak and '$10,000' overlay; no win-rate claim.
+- **Source:** [Be Greedy Towards Target, Not Stop Loss](https://www.youtube.com/watch?v=0xPZY1oilY8&t=17s) [00:17]
+
 ### Fair value gap retest entry (with 2-respect rule on 1m/5m)
 - **Style / TF:** intraday · 1m, 5m
 - **Indicators / concepts:** fair value gap, imbalance
@@ -2240,6 +2264,19 @@ Extracted from 168 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Change Of Character Strategy Explained 📊](https://www.youtube.com/watch?v=-3Dlh1fFJJQ&t=72s) [01:12]
 
+## Previous Day High/Low (1)
+### Daily candle range: 1m reclaim after break of daily low
+- **Style / TF:** intraday · 1d, 1m
+- **Indicators / concepts:** previous day high/low, multi-timeframe, false breakdown, candle high break entry
+- **Setup:** Mark the high and low of the daily candle (drawn red daily candle with lines extended). On 1m, price drops below the daily-candle low.
+- **Entry:** After a green 1m candle forms below/at the daily low, entry is marked at its high ('Hig' ... 'Entry'). Exact confirmation not stated.
+- **Stop loss:** 'SL' marked at the low made below the daily low.
+- **Target:** Drawn line from entry up to the daily-candle high line (top horizontal). RR not written; live examples show RR 1 and about 2.05.
+- **Filters:** '2 Stoploss' written and underlined; possibly a limit of two stop-losses (meaning not confirmed).
+- **Testable:** True — prev_day_high/low from daily bars; on 1m: if low < prev_day_low and a bullish candle closes, buy stop at that candle's high; SL = lowest low since breach; TP = prev_day_high (or fixed RR). Optionally stop for the day after 2 losses. Rules inferred from drawing only.
+- **Claimed:** Live chart position tools show 'Risk/reward ratio: 1' (target 4.04, 0.085%) and another at 2.05; no win-rate claim.
+- **Source:** [Best Strategy To Make Money In Trading](https://www.youtube.com/watch?v=76N-b4D2NhQ&t=36s) [00:36]
+
 ## Liquidity Sweep Below Support (1)
 ### Support sweep before rally to prior high (stop-hunt illustration)
 - **Style / TF:** intraday · 1m
@@ -2304,6 +2341,19 @@ Extracted from 168 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — Approximation: fit a line through the last 2 swing highs; if price rallies N bars strongly into that line, then forms a range of k bars below it, place buy limit at range low, stop = range low - buffer, target = fixed RR (e.g. 3-4R). Line fitting, impulse size and range length are not stated.
 - **Claimed:** Caption claims '90% traders lose' with the trendline trade; no win rate for the alternative.
 - **Source:** [Trending Trap 🪤](https://www.youtube.com/watch?v=PTGsDnTIqBQ) [00:00]-[01:27]
+
+## Strong Trend (Super Bull / Super Bear) (1)
+### Super bear trend: short pullback highs, scale out
+- **Style / TF:** scalping · 1m
+- **Indicators / concepts:** strong trend (super bull / super bear), pullback entry, lower highs, partial profit booking
+- **Setup:** A strong one-directional move ('Super Bull' / 'Super Bear' written on chart); example is a steady gold sell-off on 1m.
+- **Entry:** Short at the high of a small pullback within the down-move (red box marked '-EN'; live example 'Entry' written at circled pullback highs). Exact trigger not visible.
+- **Stop loss:** Short position tool stop just above the pullback high (about 1.8 points above entry in the live example: 3,974.58 vs 3,972.81); 'SL' label drawn at a later pullback. Rule not stated.
+- **Target:** Annotations '20% Book' and circled '50% / 60%' with 'Exit' suggest partial booking (20%) and exiting a larger portion (50-60%), but the triggering levels are not visible.
+- **Filters:** None visible.
+- **Testable:** False — Rough version: if 1m trend strongly down (e.g. consecutive lower highs), short on a pullback high with stop above it; scale out 20% then 50-60%. Percent-booking levels and trend definition missing without audio.
+- **Claimed:** None
+- **Source:** [Ultimate Trading Strategy](https://www.youtube.com/watch?v=rk55TvMwOhU&t=18s) [00:18]
 
 ## Liquidity Flow (1)
 ### Level-to-level liquidity flow toward 'destiny' high
@@ -2720,6 +2770,19 @@ Extracted from 168 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — On 5m: after a drop of >X% within N bars, define base_high/base_low over last M bars with range < Y%; long (or buy ATM call) when close > base_high; stop below base_low. X, N, M, Y not given; values must be tuned.
 - **Claimed:** Call leg P&L +2,87,035 (buy 484.91, sell 628.43). Day total shown +87,587 after a -2,01,550 losing trade.
 - **Source:** [Sensex scalping 🔥🔥 #trading #stockmarket](https://www.youtube.com/watch?v=k5xBgXjhfMA) [00:01]-[01:09]
+
+## Impulse Then Pullback (1)
+### BANKNIFTY 5m pullback trendline-break call scalp
+- **Style / TF:** scalping · 5m, 1m
+- **Indicators / concepts:** 2 short moving averages (type/length not visible), impulse then pullback, descending trendline break, ATM option buying
+- **Setup:** BANKNIFTY index 5m: strong bullish impulse candle(s) to a swing high in the morning, then a few-candle pullback toward the moving averages (index ~47,300-47,460).
+- **Entry:** Buy the call option when a green 5m candle closes above the descending trendline drawn from the swing high across the pullback highs (00:31-00:41). Option 1m chart at entry is pulled back to its moving averages.
+- **Stop loss:** Not shown. On the option chart a dashed line/marker sits near 329-331 below entry at 00:03-00:10 (possibly a stop level); not confirmed.
+- **Target:** Not stated; exit after about 34 seconds at ~362 (+14 points per lot on the option).
+- **Filters:** Morning session (orders at 10:09 IST); weekly expiry contract (06 MAR) traded on 04 MAR.
+- **Testable:** True — On BANKNIFTY 5m: find swing high after an impulse leg; fit line through pullback lower highs; long when close > trendline value and close > short EMAs; exit at fixed points or first bar. Use index as proxy for the option.
+- **Claimed:** Single trade +50,730 (3,600 qty, 347.96 -> 362.05); day total +73,327.50 shown.
+- **Source:** [Quick scalping #banknifty #nifty #trading #scalping #intradaytrading](https://www.youtube.com/watch?v=QdqhoHYO0jU&t=31s) [00:31]
 
 ## Descending Trendline Resistance (1)
 ### BTC trendline-confluence short with tight stop and ~7R target (visual only)

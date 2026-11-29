@@ -40,9 +40,23 @@ def frames_ok() -> set:
     return ok
 
 
+def audio_pending_ids() -> set:
+    out = set()
+    for f in (K / "extracted").glob("*.json"):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            if d.get("audio_pending"):
+                out.add(d.get("key", "").split("__", 1)[-1])
+        except Exception:
+            pass
+    return out
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     learned, frames = learned_ids(), frames_ok()
+    pending_audio = audio_pending_ids()
+    upgrade = []
     ready, summary, visual_only = [], {}, []
     for vf in sorted(YT.glob("*/videos.json")):
         ch = vf.parent.name
@@ -52,6 +66,12 @@ def main():
             vid = v["id"]
             if vid in learned:
                 s["learned"] += 1
+                cap_f = YT / ch / "transcripts" / f"{vid}.json"
+                sp_f = VDIR / vid / "speech.json"
+                if vid in pending_audio and (cap_f.exists() or sp_f.exists()):   # learned from frames, audio now here
+                    upgrade.append({"channel": ch, "id": vid, "title": v.get("title"), "short": True,
+                                    "captions": str(cap_f) if cap_f.exists() else None,
+                                    "speech": str(sp_f) if sp_f.exists() else None, "frames_dir": str(VDIR / vid)})
                 continue
             short = v.get("tab") == "shorts" or (v.get("duration") or 0) <= 180
             cap = YT / ch / "transcripts" / f"{vid}.json"
@@ -80,6 +100,8 @@ def main():
     visual_only.sort(key=lambda r: (not r["strategy_title"], r["channel"]))
     (K / "visual_only.json").write_text(json.dumps(visual_only, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Shorts learnable from frames only (audio pending): {len(visual_only)}")
+    (K / "upgrade.json").write_text(json.dumps(upgrade, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Upgrade (learned from frames, audio now available): {len(upgrade)}")
     for ch, s in summary.items():
         print(f"{ch:18s} {s}")
     print(f"ready to learn now: {len(ready)}")
