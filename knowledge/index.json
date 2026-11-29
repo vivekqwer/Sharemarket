@@ -645,6 +645,34 @@
   "usefulness": 3
  },
  {
+  "name": "EMA trailing stop for 24h markets (9 EMA normal, 21 EMA for bigger targets)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "EMA 9",
+   "EMA 21"
+  ],
+  "concepts": [
+   "trailing stop loss",
+   "pullback tolerance",
+   "risk-reward"
+  ],
+  "setup": "An open trade in a 24-hour market (forex, gold, crude oil) on the 5-minute chart.",
+  "entry": "Not covered; video is about managing the exit.",
+  "stop_loss": "Trail the stop with the 9 EMA on 5m; if a big target / long hold is wanted, trail with the 21 EMA instead (gives more room for pullbacks). Exact trigger (touch vs close beyond EMA) not shown.",
+  "target": "Target can be extended as the trailing stop moves up (animation: $25 target raised to $35); exit when the EMA trail is hit.",
+  "filters": "Applies to 24-hour markets (forex/24H market caption); 'theta decay' shown struck out, implying it is not the concern there.",
+  "testable": true,
+  "code_hint": "For a long: stop = EMA(close,9) on 5m (or EMA 21 for 'big target' mode); exit when close < stop (assumption: close-based). Mirror for shorts. Compare 9 vs 21 EMA trailing on hold time and RR.",
+  "claimed_performance": null,
+  "timestamp": "[00:26]-[00:59]",
+  "source": "boomingbulls__6gQ0lq7U7Qs",
+  "source_title": "How to Trail your Stop Loss in International Markets? #trading #forextrading",
+  "usefulness": 3
+ },
+ {
   "name": "Fade news-driven breakout at extreme top: engulf the bullish engulfing",
   "style": "intraday",
   "timeframes": [
@@ -1786,6 +1814,35 @@
   "usefulness": 2
  },
  {
+  "name": "11:30-12:30 Fib range trap-reversal (giveaway winner)",
+  "style": "intraday",
+  "timeframes": [
+   "5m"
+  ],
+  "indicators": [
+   "Fibonacci (levels 2, 1.62, 1.27, 1, 0.5, 0, -0.62, -1)",
+   "LuxAlgo Sessions"
+  ],
+  "concepts": [
+   "time-window range",
+   "Tokyo-London session overlap",
+   "trap (false break)",
+   "reversal"
+  ],
+  "setup": "Draw the 'special Fib tool' from the high to the low of the 11:30 AM-12:30 PM range; watch the Tokyo-London overlap that follows.",
+  "entry": "On-screen rule ends with 'TRAP - REVERSAL': schematic shows price pushing beyond the Fib range extreme (trap) and then reversing; trade is entered in the reversal direction. Gold examples show longs at the range low area after a dip and shorts near highs after a push up. Exact trigger candle/level not stated.",
+  "stop_loss": "Red stop zone beyond the trap extreme in the examples; exact rule not readable.",
+  "target": "Teal target zone; chart named 'BTC FINAL 1:3' suggests 1:3 risk-reward, and gold example boxes carry risk/reward labels (values not legible).",
+  "filters": "Time window 11:30 AM-12:30 PM for the range; trade during the Tokyo-London overlap (sessions shown as Tokyo 0000-0900, London 0700-1600 in the indicator legend, timezone of settings not confirmed).",
+  "testable": true,
+  "code_hint": "rng_hi/rng_lo = high/low of 5m bars 11:30-12:30; fib(k) = rng_lo + k*(rng_hi-rng_lo) for k in [-1,-0.62,0,0.5,1,1.27,1.62,2]. After 12:30 during overlap window: if low < rng_lo (or < fib(-0.62)) and a later close back > rng_lo -> long, SL = trap low, TP = entry + 3*risk; mirror for shorts above rng_hi. Trap depth and confirmation are assumptions to tune, not stated.",
+  "claimed_performance": null,
+  "timestamp": "[00:12]-[01:38]",
+  "source": "boomingbulls__EmTO1owrs5E",
+  "source_title": "Giveaway Winner Trading Strategy Revealed! #trading",
+  "usefulness": 3
+ },
+ {
   "name": "Area of interest + reaction candle",
   "style": "intraday",
   "timeframes": [],
@@ -2146,6 +2203,31 @@
   "source": "boomingbulls__IOBoaM71MUA",
   "source_title": "How to Use Liquidity in Trading? || Masterclass",
   "usefulness": 4
+ },
+ {
+  "name": "11:30-12:30 range Fibonacci sell (Advanced Gold Fib strategy)",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [
+   "Fibonacci retracement/extension"
+  ],
+  "concepts": [
+   "time-window high/low range",
+   "Fibonacci levels",
+   "sell after rally above range"
+  ],
+  "setup": "Mark the high and low of gold between 11:30 and 12:30 (on-screen label) and draw the Fib tool across that range; in the example price later rallied well above the range and stalled.",
+  "entry": "Short shown as 'Sell Entry activated' at a horizontal level below the post-range rally high; the exact Fib level used is not readable/stated.",
+  "stop_loss": "Red risk zone of the position box sits above the entry (exact level not stated).",
+  "target": "Teal target zone below the entry, extending down toward the lower drawn levels; marked 'TARGET HIT' in the example. RR not readable.",
+  "filters": "Time window 11:30-12:30 (timezone not shown; Indian broker/IST context likely but unconfirmed).",
+  "testable": false,
+  "code_hint": "Partially codable once levels are known: rng_hi/rng_lo = max(high)/min(low) of bars 11:30-12:30; fib levels = rng_lo + k*(rng_hi-rng_lo); short at the (unknown) level after price trades above rng_hi. Entry level, stop and target Fib ratios are not given visually.",
+  "claimed_performance": "Shown XAUUSD trade history with sell trades closed around 3969.74 and profit figures (e.g. 33,385.00, P/L +8,547.00); presented as results, not as a strategy statistic.",
+  "timestamp": "[00:31]-[00:47]",
+  "source": "boomingbulls__IPM0sg4m534",
+  "source_title": "Gold #trading strategy Advanced",
+  "usefulness": 2
  },
  {
   "name": "Nifty 5m liquidity sweep at PDH/PDL/PDC, equal highs/lows, 1H swings",
@@ -3332,17 +3414,18 @@
    "value area low",
    "support",
    "resistance",
-   "pullback"
+   "pullback",
+   "order block (garbled audio)"
   ],
-  "setup": "Price consolidated in a range, broke up and rallied, then pulled back to the low/top area of that consolidation (marked as a box and 'VAL').",
-  "entry": "Not stated. Drawing implies a long expectation at the VAL / consolidation area (caption 'yahan se market usually').",
-  "stop_loss": "Not shown.",
+  "setup": "Price consolidated in a range, broke up and rallied, then pulled back to the top/low area of that consolidation (marked as a box and 'VAL').",
+  "entry": "Not stated. Drawing implies a long expectation at the VAL / consolidation area (caption 'yahan se market usually'); garbled audio at [00:12-00:17] seems to mention an order block or support here and price going up from it.",
+  "stop_loss": "Not shown or said.",
   "target": "Drawn arrow points back up to the recent swing high (horizontal line at the top of the profile).",
-  "filters": "Captions mention Fibonacci and resistance as confluence, details not visible.",
+  "filters": "Captions mention Fibonacci and resistance as confluence; details neither drawn nor audible.",
   "testable": true,
   "code_hint": "Approximate VAL from OHLCV volume profile of the prior consolidation window (70% value area). Long when price returns to VAL after a breakout above that range; target = post-breakout swing high. Stop not given by video.",
   "claimed_performance": null,
-  "timestamp": "[00:16]",
+  "timestamp": "[00:11]-[00:35]",
   "source": "boomingbulls__qHXvKjr9APE",
   "source_title": "Check the related video below for the full Technical Analysis Masterclass 👇",
   "usefulness": 2

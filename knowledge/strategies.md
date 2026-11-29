@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 282 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 287 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (24)
 ### Half stop-loss cut on failed sweep short (NQ 1m)
@@ -1354,15 +1354,15 @@ Extracted from 282 transcripts. Claims are hypotheses until backtested (see `kno
 
 ### Pullback to value-area low (VAL) of prior consolidation
 - **Style / TF:** swing · 1d
-- **Indicators / concepts:** Volume profile (VAL), Fibonacci, consolidation, value area low, support, resistance, pullback
-- **Setup:** Price consolidated in a range, broke up and rallied, then pulled back to the low/top area of that consolidation (marked as a box and 'VAL').
-- **Entry:** Not stated. Drawing implies a long expectation at the VAL / consolidation area (caption 'yahan se market usually').
-- **Stop loss:** Not shown.
+- **Indicators / concepts:** Volume profile (VAL), Fibonacci, consolidation, value area low, support, resistance, pullback, order block (garbled audio)
+- **Setup:** Price consolidated in a range, broke up and rallied, then pulled back to the top/low area of that consolidation (marked as a box and 'VAL').
+- **Entry:** Not stated. Drawing implies a long expectation at the VAL / consolidation area (caption 'yahan se market usually'); garbled audio at [00:12-00:17] seems to mention an order block or support here and price going up from it.
+- **Stop loss:** Not shown or said.
 - **Target:** Drawn arrow points back up to the recent swing high (horizontal line at the top of the profile).
-- **Filters:** Captions mention Fibonacci and resistance as confluence, details not visible.
+- **Filters:** Captions mention Fibonacci and resistance as confluence; details neither drawn nor audible.
 - **Testable:** True — Approximate VAL from OHLCV volume profile of the prior consolidation window (70% value area). Long when price returns to VAL after a breakout above that range; target = post-breakout swing high. Stop not given by video.
 - **Claimed:** None
-- **Source:** [Check the related video below for the full Technical Analysis Masterclass 👇](https://www.youtube.com/watch?v=qHXvKjr9APE&t=16s) [00:16]
+- **Source:** [Check the related video below for the full Technical Analysis Masterclass 👇](https://www.youtube.com/watch?v=qHXvKjr9APE) [00:11]-[00:35]
 
 ### Range after sharp fall: sweep of range support then move up (visual only)
 - **Style / TF:** swing · 1d, 1m
@@ -2219,6 +2219,19 @@ Extracted from 282 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** Positions screen shows NIFTY MAR FUT short (qty -4030, avg 25,844.96) at +11,34,315 and total P&L +14,24,689.15; chart frames show price reaching the targets.
 - **Source:** [Best technical setup for Indian Market🚀 #trading #nifty](https://www.youtube.com/watch?v=6EaGJoDm26c) [00:13-00:48]
 
+## Trailing Stop Loss (1)
+### EMA trailing stop for 24h markets (9 EMA normal, 21 EMA for bigger targets)
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** EMA 9, EMA 21, trailing stop loss, pullback tolerance, risk-reward
+- **Setup:** An open trade in a 24-hour market (forex, gold, crude oil) on the 5-minute chart.
+- **Entry:** Not covered; video is about managing the exit.
+- **Stop loss:** Trail the stop with the 9 EMA on 5m; if a big target / long hold is wanted, trail with the 21 EMA instead (gives more room for pullbacks). Exact trigger (touch vs close beyond EMA) not shown.
+- **Target:** Target can be extended as the trailing stop moves up (animation: $25 target raised to $35); exit when the EMA trail is hit.
+- **Filters:** Applies to 24-hour markets (forex/24H market caption); 'theta decay' shown struck out, implying it is not the concern there.
+- **Testable:** True — For a long: stop = EMA(close,9) on 5m (or EMA 21 for 'big target' mode); exit when close < stop (assumption: close-based). Mirror for shorts. Compare 9 vs 21 EMA trailing on hold time and RR.
+- **Claimed:** None
+- **Source:** [How to Trail your Stop Loss in International Markets? #trading #forextrading](https://www.youtube.com/watch?v=6gQ0lq7U7Qs) [00:26]-[00:59]
+
 ## Trend Line Third Touch (1)
 ### Trend line 3rd touch + proven HTF FVG, LTF low-break short
 - **Style / TF:** intraday · 1h, 15m, 5m
@@ -2388,6 +2401,19 @@ Extracted from 282 transcripts. Claims are hypotheses until backtested (see `kno
 - **Claimed:** None
 - **Source:** [Day 40: Trend Side Liquidity Explained Simply 📊](https://www.youtube.com/watch?v=EdjMiGow3XI) [00:11]-[01:00]
 
+## Time-Window Range (1)
+### 11:30-12:30 Fib range trap-reversal (giveaway winner)
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** Fibonacci (levels 2, 1.62, 1.27, 1, 0.5, 0, -0.62, -1), LuxAlgo Sessions, time-window range, Tokyo-London session overlap, trap (false break), reversal
+- **Setup:** Draw the 'special Fib tool' from the high to the low of the 11:30 AM-12:30 PM range; watch the Tokyo-London overlap that follows.
+- **Entry:** On-screen rule ends with 'TRAP - REVERSAL': schematic shows price pushing beyond the Fib range extreme (trap) and then reversing; trade is entered in the reversal direction. Gold examples show longs at the range low area after a dip and shorts near highs after a push up. Exact trigger candle/level not stated.
+- **Stop loss:** Red stop zone beyond the trap extreme in the examples; exact rule not readable.
+- **Target:** Teal target zone; chart named 'BTC FINAL 1:3' suggests 1:3 risk-reward, and gold example boxes carry risk/reward labels (values not legible).
+- **Filters:** Time window 11:30 AM-12:30 PM for the range; trade during the Tokyo-London overlap (sessions shown as Tokyo 0000-0900, London 0700-1600 in the indicator legend, timezone of settings not confirmed).
+- **Testable:** True — rng_hi/rng_lo = high/low of 5m bars 11:30-12:30; fib(k) = rng_lo + k*(rng_hi-rng_lo) for k in [-1,-0.62,0,0.5,1,1.27,1.62,2]. After 12:30 during overlap window: if low < rng_lo (or < fib(-0.62)) and a later close back > rng_lo -> long, SL = trap low, TP = entry + 3*risk; mirror for shorts above rng_hi. Trap depth and confirmation are assumptions to tune, not stated.
+- **Claimed:** None
+- **Source:** [Giveaway Winner Trading Strategy Revealed! #trading](https://www.youtube.com/watch?v=EmTO1owrs5E) [00:12]-[01:38]
+
 ## Swing High (1)
 ### Downtrend Fibonacci 50% retracement short with 5m confirmation
 - **Style / TF:** intraday · 1h, 5m
@@ -2478,6 +2504,19 @@ Extracted from 282 transcripts. Claims are hypotheses until backtested (see `kno
 - **Testable:** True — For each day, compute BTC return and path over 11:00-13:00 UTC (4:30-6:30 PM IST); if box return > 0 or (box low made first and close near mid), test short ETH from 13:00 to 14:00 UTC; compare distribution vs consolidation days (box range < threshold).
 - **Claimed:** Speaker's 2-month chart study: after an up-move in the box, market fell 70-80% of the time; after fall-and-recover to middle it also fell; only ~2-3% of cases went straight up; consolidation ~50-50.
 - **Source:** [Story Behind 2nd Place in the Coinbase Champions](https://www.youtube.com/watch?v=ILYNUsfqTEs) [04:03]-[05:03]
+
+## Time-Window High/Low Range (1)
+### 11:30-12:30 range Fibonacci sell (Advanced Gold Fib strategy)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** Fibonacci retracement/extension, time-window high/low range, Fibonacci levels, sell after rally above range
+- **Setup:** Mark the high and low of gold between 11:30 and 12:30 (on-screen label) and draw the Fib tool across that range; in the example price later rallied well above the range and stalled.
+- **Entry:** Short shown as 'Sell Entry activated' at a horizontal level below the post-range rally high; the exact Fib level used is not readable/stated.
+- **Stop loss:** Red risk zone of the position box sits above the entry (exact level not stated).
+- **Target:** Teal target zone below the entry, extending down toward the lower drawn levels; marked 'TARGET HIT' in the example. RR not readable.
+- **Filters:** Time window 11:30-12:30 (timezone not shown; Indian broker/IST context likely but unconfirmed).
+- **Testable:** False — Partially codable once levels are known: rng_hi/rng_lo = max(high)/min(low) of bars 11:30-12:30; fib levels = rng_lo + k*(rng_hi-rng_lo); short at the (unknown) level after price trades above rng_hi. Entry level, stop and target Fib ratios are not given visually.
+- **Claimed:** Shown XAUUSD trade history with sell trades closed around 3969.74 and profit figures (e.g. 33,385.00, P/L +8,547.00); presented as results, not as a strategy statistic.
+- **Source:** [Gold #trading strategy Advanced](https://www.youtube.com/watch?v=IPM0sg4m534) [00:31]-[00:47]
 
 ## Major Support (1)
 ### Reliance swing: triple bottom at major support with daily confirmation
