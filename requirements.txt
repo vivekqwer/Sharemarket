@@ -1,0 +1,7 @@
+yfinance>=1.0
+pandas
+pyarrow
+requests
+feedparser
+yt-dlp
+youtube-transcript-api>=1.0
