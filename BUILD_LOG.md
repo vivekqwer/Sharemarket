@@ -26,6 +26,10 @@
 - Chrome cookie auto-read fails on Windows (DB locked while Chrome runs + app-bound encryption).
   Fetcher now loads `youtube_cookies.txt` (Netscape export, gitignored) for transcripts and listing.
 
+- User skipped cookie export. Tested: yt-dlp subtitles also 429 (same timedtext server); local Whisper
+  not viable (i3-7100U, 8 GB, no GPU). Fetcher now uses adaptive `Pacer`: 20 s base delay, ×1.5 after each
+  block, cooldown 30→120 min, retries the same video, never stops. Block lifts after ~30–60 min.
+
 **Run**: `cd frontend; npm run build` then `.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --port 8000` → http://localhost:8000
 
 **Pending / known gaps**

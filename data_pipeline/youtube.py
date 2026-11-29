@@ -25,8 +25,37 @@ COOKIES_FILE = ROOT / "youtube_cookies.txt"
 log = get_logger("youtube")
 LANGS = ["hi", "en", "en-IN", "hi-IN"]
 TABS = ["videos", "streams", "shorts"]
-COOLDOWN_MIN = 30
-MAX_COOLDOWNS = 6
+
+
+class Pacer:
+    """Adaptive rate limiter: slows down after every block, speeds up slowly on sustained success.
+    Never gives up - cooldowns grow 30 -> 60 -> 90 -> max 120 min."""
+
+    def __init__(self, delay=20.0, min_delay=15.0, max_delay=90.0):
+        self.delay, self.min, self.max = delay, min_delay, max_delay
+        self.blocks = 0
+        self.streak = 0
+
+    def wait(self):
+        time.sleep(random.uniform(self.delay * 0.8, self.delay * 1.2))
+
+    def success(self):
+        self.streak += 1
+        if self.streak >= 40:            # 40 clean fetches -> 10% faster
+            self.delay = max(self.min, self.delay * 0.9)
+            self.blocks = max(0, self.blocks - 1)
+            self.streak = 0
+
+    def blocked(self):
+        self.blocks += 1
+        self.streak = 0
+        self.delay = min(self.max, self.delay * 1.5)
+        minutes = min(120, 30 * self.blocks)
+        log.warning("IP block #%d. Cooling down %d min; next delay %.0fs.", self.blocks, minutes, self.delay)
+        time.sleep(minutes * 60)
+
+
+PACE = Pacer()
 
 
 def _session() -> requests.Session | None:
@@ -73,13 +102,15 @@ def fetch_transcripts(channel_dir, videos: list[dict]) -> dict:
     api = YouTubeTranscriptApi(http_client=sess) if sess else YouTubeTranscriptApi()
     stats = {"fetched": 0, "skipped": 0, "none": 0, "error": 0}
     consecutive_errors = 0
-    cooldowns = 0
 
-    for i, v in enumerate(videos):
+    i = 0
+    while i < len(videos):
+        v = videos[i]
         vid = v["id"]
         out = tdir / f"{vid}.json"
         if out.exists() or vid in missing:
             stats["skipped"] += 1
+            i += 1
             continue
         try:
             tlist = api.list(vid)
@@ -94,27 +125,26 @@ def fetch_transcripts(channel_dir, videos: list[dict]) -> dict:
             }, ensure_ascii=False), encoding="utf-8")
             stats["fetched"] += 1
             consecutive_errors = 0
+            PACE.success()
+            i += 1
         except (TranscriptsDisabled, NoTranscriptFound, VideoUnavailable, StopIteration) as e:
             missing[vid] = type(e).__name__
             stats["none"] += 1
+            i += 1
         except Exception as e:
             stats["error"] += 1
             consecutive_errors += 1
-            log.warning("%s: %s", vid, str(e)[:200])
-            if consecutive_errors >= 3:
-                cooldowns += 1
-                if cooldowns > MAX_COOLDOWNS:
-                    log.error("Still blocked after %d cooldowns. Stopping; rerun later to resume.", MAX_COOLDOWNS)
-                    break
-                log.warning("Likely IP block. Cooldown %d/%d for %d min.", cooldowns, MAX_COOLDOWNS, COOLDOWN_MIN)
-                time.sleep(COOLDOWN_MIN * 60)
+            log.warning("%s: %s", vid, str(e).splitlines()[0][:150] if str(e) else type(e).__name__)
+            if consecutive_errors >= 2:
+                PACE.blocked()          # long cooldown, then retry the same video
                 consecutive_errors = 0
             else:
-                time.sleep(30)
-        if i % 25 == 0:
+                time.sleep(60)
+            continue
+        if stats["fetched"] % 10 == 1 or i % 50 == 0:
             missing_file.write_text(json.dumps(missing))
-            log.info("%s: %d/%d %s", channel_dir.name, i + 1, len(videos), stats)
-        time.sleep(random.uniform(8, 15))
+            log.info("%s: %d/%d %s delay=%.0fs", channel_dir.name, i, len(videos), stats, PACE.delay)
+        PACE.wait()
 
     missing_file.write_text(json.dumps(missing))
     return stats

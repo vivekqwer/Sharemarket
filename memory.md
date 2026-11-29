@@ -33,8 +33,9 @@
 ## YouTube learning (FAQ)
 - 3275 videos, ~871 h. ~675 strategy-titled. No GPU → local Whisper not practical.
 - Transcript API IP-blocks fast; fetcher uses cooldowns. Plan in LEARNING_PLAN.md.
-- User chose cookies route. yt-dlp can't read Chrome cookies on Windows → user exports
-  D:\Sharemarket\youtube_cookies.txt via "Get cookies.txt LOCALLY" extension; fetcher auto-uses it.
+- Cookies route abandoned (user didn't want to export). Fetcher still auto-uses D:\Sharemarket\youtube_cookies.txt if ever present.
+- Current route: adaptive slow fetch (Pacer in youtube.py). yt-dlp subs also 429. No Whisper (weak CPU).
+- Faster options if needed: mobile hotspot (new IP, free) or paid rotating proxy (youtube-transcript-api supports Webshare).
 - User wants thorough learning from all videos and improvements applied to the system.
 
 ## Status
