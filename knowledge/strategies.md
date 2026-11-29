@@ -682,15 +682,15 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 
 ### VWAP price magnet (mean reversion toward VWAP)
 - **Style / TF:** intraday · 5m
-- **Indicators / concepts:** VWAP, mean reversion, price magnet, exhaustion, liquidity
+- **Indicators / concepts:** VWAP, mean reversion, price magnet, exhaustion, liquidity sweep
 - **Setup:** Price trading unusually far (extended) from VWAP.
-- **Entry:** Watch for signs that momentum is weakening (exhaustion) and wait for confirmation; the handout states distance alone is not an entry signal.
-- **Stop loss:** Not shown on screen (audio pending).
-- **Target:** VWAP itself is the target (caption 'As A Target'; handout says price may rotate back toward the session VWAP).
-- **Filters:** None shown.
-- **Testable:** True — dist = (close - VWAP)/ATR(14) or /VWAP. If dist > k (k undefined, parameter), wait for a bearish confirmation bar (close < open and close < prior low) then short with target = VWAP; mirror for dist < -k. Extension threshold and confirmation definition are not given and must be tuned.
+- **Entry:** Handout: watch for weakening momentum (exhaustion) and wait for confirmation; distance alone is not an entry signal. Speech [00:43-00:51] mentions a liquidity sweep happening before the move, but the exact trigger is garbled.
+- **Stop loss:** Not stated.
+- **Target:** VWAP itself as the target (speech [00:43-00:51]: 'use it as a target'; caption 'As A Target'). Speech [00:51-00:54] appears to say that if VWAP was nearby, the trade was taken on a 1:2 basis (garbled; likely risk-reward 1:2).
+- **Filters:** None stated.
+- **Testable:** True — dist = (close - VWAP)/ATR(14). If dist > k (k undefined, parameter), optionally require a sweep of the recent swing high (high > max(high[-n:]) then close back below it), then a bearish confirmation bar (close < open) -> short with target = VWAP; require (entry - VWAP) >= 2*(stop - entry) if applying the 1:2 reading. Mirror for dist < -k. Threshold, sweep and confirmation definitions are not given and must be tuned.
 - **Claimed:** None
-- **Source:** [Check the related video below for the full VWAP strategy](https://www.youtube.com/watch?v=8UGQcAVWQ3Y&t=47s) [00:47]
+- **Source:** [Check the related video below for the full VWAP strategy](https://www.youtube.com/watch?v=8UGQcAVWQ3Y&t=43s) [00:43]
 
 ### Weekly Bollinger lower-band buy on large-cap stocks
 - **Style / TF:** positional · 1w
@@ -1718,15 +1718,15 @@ Extracted from 190 transcripts. Claims are hypotheses until backtested (see `kno
 ## Dynamic Support (1)
 ### VWAP break and retest (dynamic support/resistance)
 - **Style / TF:** intraday · 5m
-- **Indicators / concepts:** VWAP, volume, dynamic support, dynamic resistance, break and retest, confirmation
-- **Setup:** Bullish: price moves above VWAP and holds or retests it, so VWAP may act as dynamic support. Bearish: price moves below VWAP and holds or retests it, so VWAP may act as dynamic resistance.
-- **Entry:** After the break and retest, look for bullish confirmation before considering a buy (bearish confirmation before a sell). The type of confirmation candle is not specified on screen.
-- **Stop loss:** Not shown on screen (audio pending).
-- **Target:** Not shown on screen (audio pending).
-- **Filters:** Captions mention using it with volume and price action; no explicit volume threshold shown.
+- **Indicators / concepts:** VWAP, volume, dynamic support, dynamic resistance, breakout, retest, confirmation
+- **Setup:** Bullish: price breaks above VWAP and holds or retests it, so VWAP acts as dynamic support. Bearish: price breaks below VWAP and holds or retests it, so VWAP acts as dynamic resistance.
+- **Entry:** Speech [00:37-00:43]: breakout comes, retest comes, buy; breakdown comes, retest comes, sell. Handout adds: look for bullish (bearish) confirmation before considering a buy (sell). Confirmation candle type not specified.
+- **Stop loss:** Not stated.
+- **Target:** Not stated for this method.
+- **Filters:** Speaker says VWAP should be used along with volume and price action; no explicit volume threshold given.
 - **Testable:** True — Session VWAP = cumsum(typical_price*volume)/cumsum(volume), typical_price=(H+L+C)/3, reset daily. Long: close crosses above VWAP, then within N bars low touches VWAP (low <= VWAP*(1+tol)) and close > VWAP and close > open (confirmation proxy). Short is the mirror. Stop/target must be parameterised because none is given.
 - **Claimed:** None
-- **Source:** [Check the related video below for the full VWAP strategy](https://www.youtube.com/watch?v=8UGQcAVWQ3Y&t=38s) [00:38]
+- **Source:** [Check the related video below for the full VWAP strategy](https://www.youtube.com/watch?v=8UGQcAVWQ3Y&t=37s) [00:37]
 
 ## Trend Following (1)
 ### Gold pullback sell after breakout failure in downtrend (break of candle low)

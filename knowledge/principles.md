@@ -1,6 +1,6 @@
 # Trading Principles & System Ideas
 
-## Risk management (235)
+## Risk management (236)
 - Long-term investing only; do not use leverage or treat it as gambling [03:06].  _(src: 03vmP-pS7AY)_
 - Be greedy toward the target, not toward the stop loss (title and captions 'lalchi banna accha hota hai lekin target taraf, stop').  _(src: 0xPZY1oilY8)_
 - Captions call people who stay stubborn in losing trades 'ziddi log, lalchi log' (00:45-00:46).  _(src: 0xPZY1oilY8)_
@@ -32,6 +32,7 @@
 - In low-volatility sideways NIFTY: use smaller timeframe, smaller stops and smaller targets, a few trades only [14:16].  _(src: 6npzNWbL9CY)_
 - Stop trading for the day after consecutive losses (he was taught this, ignored it, and took a bigger loss) [07:08].  _(src: 7iQBKh-aGtc)_
 - Never give account access or money to third-party traders/tip providers promising profit sharing [01:01]-[02:03], [13:13].  _(src: 7iQBKh-aGtc)_
+- Possibly a 1:2 risk-reward when VWAP is the target ([00:51] speech, garbled; not certain).  _(src: 8UGQcAVWQ3Y)_
 - Plan a maximum of two stop losses per day; after a third SL, emotional capital is exhausted, do not take a fourth. [02:02], [24:29]  _(src: 9oGcdVP7kAI)_
 - Always keep stop loss placed in the system. [16:17], [22:25]  _(src: 9oGcdVP7kAI)_
 - Give the stop loss good space at the start of a trade (market often hunts a little), include spread; trailing too tight has ruined many good winners. [17:19]-[18:20]  _(src: 9oGcdVP7kAI)_
@@ -59,7 +60,7 @@
 - Move to breakeven at 50% of target, but do it smartly — too-cheap breakeven gets wicked out and can cost a much bigger winner (~$890 vs ~$8,000) [02:02]-[03:02], [08:08].  _(src: bwDoe0lH0Dw)_
 - Two losing intraday trades in a week (~₹1.4-1.5 lakh) is acceptable as long as risk management is followed and you survive [06:05].  _(src: bwDoe0lH0Dw)_
 - Example short uses a stop above the trap high and a target at risk/reward 2.27 [00:46].  _(src: C_73IFsYZFg)_
-- Visible only: the drawn position has a reward zone larger than the risk zone (roughly 1:1 to 1.5:1 by box size); the caption implies a good-looking RR on paper does not guarantee the outcome. Exact message unknown without audio.  _(src: culnPLKy3Lc)_
+- Visible only: the drawn long position has a reward zone larger than the risk zone (roughly 1.5:1 by box size); the caption implies a good-looking RR on paper does not guarantee the outcome. No RR rule is stated in the audio.  _(src: culnPLKy3Lc)_
 - Keep money with established international brokers; be wary of brokers offering deposit bonuses (100-200%), fee rebates or zero spreads. [00:00]-[01:00]  _(src: fYXcAWFxyg0)_
 - Scalping final rules: max daily loss $10,000 (rendered as '$00' in captions), minimum five trades in 3 hours; trades at SL/breakeven count; trades that moved 50% may be managed/adjusted. [10:14]-[11:17]  _(src: I76rHQoUOag)_
 - Exceeding risk-per-trade limit through miscalculated quantity led to a 20,000-point penalty; fix by reducing quantity or tightening the stop. [21:27]-[22:28]  _(src: I76rHQoUOag)_
@@ -416,7 +417,7 @@
 - Title message: hard work makes today's difficulty possible tomorrow (motivational, no specific rule).  _(src: MXtDfk7PC_M)_
 - Obvious support/resistance with many touches is where retail stops cluster; expect it to be hunted.  _(src: -0LWyewSWzw)_
 
-## Ideas to improve the platform (272)
+## Ideas to improve the platform (273)
 - Regime alert: Nifty weekly close at/below 200-week MA or below weekly lower Bollinger Band as long-term accumulation signal.  _(src: 03vmP-pS7AY)_
 - Add Nifty P/E valuation band (e.g. <=19-20x) as a fundamental filter for long-term buys.  _(src: 03vmP-pS7AY)_
 - Historical drawdown table cited: 2021-22 -17%, COVID -38%, 2018 -14%, commodity downturn -22%, 2010-11 debt crisis, GFC -60%, dot-com -53%/-39%.  _(src: 03vmP-pS7AY)_
@@ -449,8 +450,9 @@
 - Track trades-per-day and flag overtrading in a journal/analytics feature.  _(src: 7iQBKh-aGtc)_
 - Daily loss-streak stop rule (halt after N consecutive losses).  _(src: 7iQBKh-aGtc)_
 - Combine a fundamental filter (multi-year trend of debt/losses improving from annual reports) for long-term picks with technical chart signals for buy/sell timing.  _(src: 7U8_d1nzeD8)_
-- Add session VWAP and distance-from-VWAP (in ATR units) as features; alert on VWAP break-and-hold/retest and on extreme extension from VWAP.  _(src: 8UGQcAVWQ3Y)_
+- Add session VWAP and distance-from-VWAP (in ATR units) as features; alert on VWAP break-and-retest and on extreme extension from VWAP.  _(src: 8UGQcAVWQ3Y)_
 - Require a confirmation candle rather than firing on the raw VWAP cross or on distance alone.  _(src: 8UGQcAVWQ3Y)_
+- For mean-reversion signals, use VWAP as the default target and check that it offers at least the stated RR before alerting.  _(src: 8UGQcAVWQ3Y)_
 - Let the user choose a style profile (breakout vs reversal) and show only signals of that type.  _(src: 9MontuYKzR4)_
 - Breakout signal: power candle closing beyond an AOI after consolidation; reversal signal: rejection / sweep candle at an AOI.  _(src: 9MontuYKzR4)_
 - Require candle close confirmation before signal fires (trader lost on a BTC trade entered pre-close). [21:23]  _(src: 9oGcdVP7kAI)_
@@ -690,7 +692,7 @@
 - Show ATM option premium alongside the index and flag when the index holds its low while the option makes a new low (or vice versa) - needs option chain data.  _(src: qx16jIz1qjo)_
 - Mark previous day high/low automatically on intraday charts and alert on sweeps in the first hour.  _(src: qx16jIz1qjo)_
 
-## Caveats noted (691)
+## Caveats noted (694)
 - MA type inconsistent (says '200 moving average' then 'weekly EMA').  _(src: 03vmP-pS7AY)_
 - Drawdown/rally percentages quoted loosely and partly garbled in captions.  _(src: 03vmP-pS7AY)_
 - Promotional: Lemon broker referral, VIP channel, Telegram/YouTube options channel; disclaimer 'do your own research'.  _(src: 03vmP-pS7AY)_
@@ -751,9 +753,11 @@
 - Fundamental criteria shown only as 'Loan' and 'Loss' rows with improving arrows; no thresholds.  _(src: 7U8_d1nzeD8)_
 - Stock AI-generated graphics show NIFTY50 15m trades with profits (+52,680, +3,245.80); illustrative only.  _(src: 7U8_d1nzeD8)_
 - Ends with a 'Check Out the RELATED VIDEO' promo card.  _(src: 7U8_d1nzeD8)_
-- Frames only; audio pending. Rules come from an on-screen handout plus single-phrase Hinglish captions.  _(src: 8UGQcAVWQ3Y)_
+- Hindi Whisper speech is heavily garbled for [00:00-00:30]; only the later segments ([00:30-00:56]) are intelligible enough to use, read together with on-screen captions.  _(src: 8UGQcAVWQ3Y)_
+- The '1:2' at [00:51] is an interpretation of garbled audio ('one is to two ke hisaab se').  _(src: 8UGQcAVWQ3Y)_
+- The liquidity-sweep reference at [00:43-00:51] is not explained (which liquidity, which side).  _(src: 8UGQcAVWQ3Y)_
 - 'Confirmation' and 'unusually far from VWAP' are not quantified.  _(src: 8UGQcAVWQ3Y)_
-- No stop-loss, target (except VWAP for mean reversion) or risk-reward is shown.  _(src: 8UGQcAVWQ3Y)_
+- No stop-loss is given for either method.  _(src: 8UGQcAVWQ3Y)_
 - Example NIFTY charts are shown but no specific trade with entry/exit is marked.  _(src: 8UGQcAVWQ3Y)_
 - Promotional: points to a longer related video for the full strategy.  _(src: 8UGQcAVWQ3Y)_
 - Audio not available; content from whiteboard sketches and burned-in captions.  _(src: 9MontuYKzR4)_
@@ -799,8 +803,9 @@
 - Market inferred as NIFTY from price ~24,650 in the header; timeframe not readable (toolbar shows 4h/D/W, x-axis shows intraday hours).  _(src: C_73IFsYZFg)_
 - Number of bars allowed for the close back inside is not stated.  _(src: C_73IFsYZFg)_
 - Ends with promo for a related video (Trap / Reversal / Breakout / Retest).  _(src: C_73IFsYZFg)_
-- Frames only; audio pending. Humour/meme clip with no stated rules.  _(src: culnPLKy3Lc)_
-- Entry reason, stop and target logic are not explained on screen; outcome of the trade is not clearly shown (price stalls near entry, then the clip cuts back to the earlier chart with a skull emoji).  _(src: culnPLKy3Lc)_
+- Hindi Whisper speech covers only [00:00-00:15] and is almost entirely garbled; only 'risk reward ratio' at [00:00-00:04] is clear. No speech during the trade replay [00:18-00:31].  _(src: culnPLKy3Lc)_
+- Humour/meme clip with no stated rules.  _(src: culnPLKy3Lc)_
+- Entry reason, stop and target logic are not explained; the trade outcome is not clearly shown (price stalls near entry, then the clip cuts back to the earlier chart with a skull emoji).  _(src: culnPLKy3Lc)_
 - Title tags gold/forex/crypto but the chart is WTI crude oil CFD.  _(src: culnPLKy3Lc)_
 - Audio not available; content from whiteboard text and burned-in captions.  _(src: fBbwDhtER9c)_
 - Thresholds for 'power candle' and pin-bar wick length are not specified; only drawings are shown.  _(src: fBbwDhtER9c)_
