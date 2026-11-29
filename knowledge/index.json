@@ -1204,6 +1204,29 @@
   "usefulness": 2
  },
  {
+  "name": "On-Neck pattern",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "On-Neck",
+   "gap down",
+   "candlestick pattern"
+  ],
+  "setup": "Not shown (no trend context or bullish/bearish implication in frames).",
+  "entry": "Not shown. Pattern: bar1 bearish; bar2 much shorter bullish, opens below bar1's close (gap down) and closes at or near bar1's close.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "c1 = close[1] < open[1]; c2 = close > open and body < s*body[1] and open < close[1] and abs(close - close[1]) <= tol*range[1]; signal = c1 and c2 (s, tol undefined; signal direction not stated)",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__9ISAxgXv8SI",
+  "source_title": "On-Neck Pattern Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Breakout and retest of AOI with power candle",
   "style": "intraday",
   "timeframes": [],
@@ -2199,6 +2222,58 @@
   "usefulness": 2
  },
  {
+  "name": "Gold long from prior-reaction support after sharp sell-off, target below supply box",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "support zone",
+   "prior swing lows",
+   "supply zone",
+   "risk-reward position tool"
+  ],
+  "setup": "Visible only: on 5m, earlier reaction lows (circled at ~07:00-08:00 and ~12:30) mark a horizontal support level drawn as a red line (~4,817). Price drops sharply into/near this line late in the session (~20:50) and bounces.",
+  "entry": "Long on the 1m chart after the bounce off the red support line, once price has rallied and is consolidating (entry ~4,837-4,838; broker card shows 4838.21). The exact trigger candle is not stated.",
+  "stop_loss": "Below the consolidation lows after the bounce, above the red support line. Boxes progressively tightened: ~11.9 points (RR ~1.76), then 9.117 points (0.188%, RR 2.3); final box shows stop 4.732 points (0.098%), i.e. the stop was tightened.",
+  "target": "Just below a blue rectangle (supply zone) drawn at the start of the earlier sell-off (~4,853-4,858). First box: target 20.941 points, RR 2.3; final box: target 15.141 points, RR 3.2, closed at target (~4,852.9).",
+  "filters": "None visible beyond the support/supply levels. Trade taken around 21:00-21:25 IST (chart clock UTC+5:30).",
+  "testable": false,
+  "code_hint": "Partially codeable but rules unstated: support = cluster of prior swing lows on 5m; signal when price trades to support and the next 1m candles close back above it; stop below post-bounce low; target = bottom of the zone where the prior impulsive sell-off started. Zone drawing and trigger are discretionary, so not testable as shown.",
+  "claimed_performance": "Title claims the strategy made $14,000; broker screenshot shows profit 14,720 on XAUUSD buy 10 lots (4838.21 -> 4852.93). Single trade only.",
+  "timestamp": "[00:17]-[04:50]",
+  "source": "boomingbulls__CHD5Rx8Sj8I",
+  "source_title": "Gold Trading Strategy That Made $14,000!💰",
+  "usefulness": 2
+ },
+ {
+  "name": "Bullish Harami reversal",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Bullish Harami",
+   "candlestick pattern",
+   "inside bar",
+   "downtrend",
+   "bullish reversal"
+  ],
+  "setup": "Pattern must form after a downtrend (caption).",
+  "entry": "Not shown. Pattern as drawn: candle 1 tall red; candle 2 smaller green with body fully inside candle 1 body.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Downtrend context only; how the downtrend is measured is not shown.",
+  "testable": true,
+  "code_hint": "c1 = close[1] < open[1]; c2 = close > open and open > close[1] and close < open[1]; downtrend = close[2] < sma(close, n)[2] (n undefined); signal = c1 and c2 and downtrend -> bullish",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__CJEdhwss7GM",
+  "source_title": "Bullish Harami Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Head & Shoulders neckline breakdown short",
   "style": "intraday",
   "timeframes": [],
@@ -2345,22 +2420,24 @@
    "area of interest",
    "triple top / triple bottom",
    "order block",
+   "session high/low",
    "previous day high/low",
    "current day high/low",
    "power candle",
+   "engulfing candle",
    "pin bar",
    "LPR / HPR candle",
    "boring candle / doji"
   ],
-  "setup": "Price reaches an area of interest: a triple top/bottom level, an order block, or a session high/low (current day high/low or previous day high/low).",
-  "entry": "Wait for a reaction candle at the AOI: a power candle (large body, e.g. strong green body) or a pin bar with a long lower wick (LPR) / upper wick (HPR). Do not act on boring candles (doji, small plus-shaped candles).",
-  "stop_loss": "Not stated in the frames.",
-  "target": "Not stated in the frames.",
-  "filters": "Ignore doji / boring candles at the level. Speaker labels his trading as discretionary.",
+  "setup": "Do not enter anywhere; wait until price reaches an area of interest: a triple top/bottom level, an order block, or a session high/low (current day high/low or previous day high/low). Session H/L is the type the speaker calls important.",
+  "entry": "Wait for a reaction candle at the AOI: a power candle (engulfing / big green body showing power of bulls) or a pin bar with a long lower wick (LPR candle; HPR is named as the counterpart). Boring candles (doji and similar) are useless and not a reaction.",
+  "stop_loss": "Not stated.",
+  "target": "Not stated.",
+  "filters": "Only act at an AOI; ignore doji / boring candles. Speaker says the wait-for-level rule applies whether trading a system or discretionary.",
   "testable": true,
-  "code_hint": "AOI = PDH/PDL (prior day high/low) or running CDH/CDL; touch = low <= level+tol (support) or high >= level-tol (resistance). Reaction at support: power candle = close>open and body/range >= x and range >= k*ATR; LPR pin bar = lower_wick >= 2*body and close in upper third. Mirror for resistance (HPR). Reject if body/range < 0.1 (doji). Stop/target are free parameters (not given). Triple tops and order blocks need extra swing/OB detection logic.",
+  "code_hint": "AOI = PDH/PDL or running CDH/CDL (optionally triple-top/bottom levels via swing detection, order blocks need extra logic). Touch: low <= level+tol (support) or high >= level-tol (resistance). Bullish reaction at support: power candle = close>open, body/range >= x, or bullish engulfing (close>prev open and open<prev close with prev bearish); LPR pin bar = lower_wick >= 2*body and close in upper third. Mirror for resistance (HPR = long upper wick). Reject doji: body/range < 0.1. Stop/target are free parameters (not given).",
   "claimed_performance": null,
-  "timestamp": "[00:17]",
+  "timestamp": "[00:13]",
   "source": "boomingbulls__fBbwDhtER9c",
   "source_title": "Day 91: Area Of Interest And Reaction Candle Explained",
   "usefulness": 3
@@ -2487,6 +2564,31 @@
   "usefulness": 2
  },
  {
+  "name": "Three Inside Up bullish reversal",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Three Inside Up",
+   "candlestick pattern",
+   "harami",
+   "downtrend",
+   "bullish reversal"
+  ],
+  "setup": "Pattern must form after a downtrend (caption).",
+  "entry": "Not shown. Pattern as drawn: candle 1 tall red; candle 2 small green with body inside candle 1 body; candle 3 tall green, opening inside candle 2 body and closing above candle 1 open.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Downtrend context only; how the downtrend is measured is not shown.",
+  "testable": true,
+  "code_hint": "c1 = close[2] < open[2]; c2 = close[1] > open[1] and open[1] > close[2] and close[1] < open[2]; c3 = close > open and close > open[2]; downtrend = close[3] < sma(close, n)[3] (n undefined); signal = c1 and c2 and c3 and downtrend -> bullish",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__gx1vSGorHnM",
+  "source_title": "Three Inside Up Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Bearish Engulfing",
   "style": "swing",
   "timeframes": [],
@@ -2506,6 +2608,31 @@
   "timestamp": "[00:02-00:13]",
   "source": "boomingbulls__H74WxnxakFE",
   "source_title": "Bearish Engulfing Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
+  "name": "Hammer at end of downtrend",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Hammer",
+   "candlestick pattern",
+   "long lower shadow",
+   "bullish reversal",
+   "downtrend"
+  ],
+  "setup": "Must form at the end of a downtrend (caption). Downtrend not defined.",
+  "entry": "Not shown. Candle drawn: small body at the top, long lower wick (about 2x the body height in the drawing), no upper wick.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Prior downtrend only.",
+  "testable": true,
+  "code_hint": "body = abs(close - open); lower = min(open, close) - low; upper = high - max(open, close); hammer = lower >= k1*body and upper <= k2*body (k1 about 2 from drawing, k2 small; neither stated); signal_long = hammer and downtrend (definition undefined)",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__HBxbNT54F9Y",
+  "source_title": "Hammer Candlestick Pattern || Booming Bulls #shorts",
   "usefulness": 2
  },
  {
@@ -2923,6 +3050,29 @@
   "source": "boomingbulls__iTWMIaqYLJg",
   "source_title": "Best Nifty Intraday Trading Strategy || Beginner's Guide",
   "usefulness": 4
+ },
+ {
+  "name": "Bearish Harami",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Bearish Harami",
+   "inside body",
+   "candlestick pattern"
+  ],
+  "setup": "Not shown (no trend context in frames).",
+  "entry": "Not shown. Pattern: bar1 long green; bar2 small red whose open and close both lie inside bar1's body.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "c1 = close[1] > open[1] and body[1] > k*avg_body; c2 = close < open and open <= close[1] and close >= open[1] and body < body[1]; signal = c1 and c2 -> bearish (k undefined)",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__j5ng9AGXpd4",
+  "source_title": "Bearish Harami Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
  },
  {
   "name": "Support / resistance identification by repeated rejection",
@@ -3418,6 +3568,31 @@
   "usefulness": 3
  },
  {
+  "name": "Morning Star bullish reversal",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Morning Star",
+   "candlestick pattern",
+   "gap down",
+   "downtrend",
+   "bullish reversal"
+  ],
+  "setup": "Pattern must form after a downtrend (caption).",
+  "entry": "Not shown. Pattern as drawn: candle 1 tall red; candle 2 small body (drawn green) with long wicks both sides, body below candle 1 close; candle 3 tall green opening above candle 2 body and closing above candle 1 open.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Downtrend context only; how the downtrend is measured is not shown.",
+  "testable": true,
+  "code_hint": "c1 = close[2] < open[2] and abs(close[2]-open[2]) > k*range[2]; c2 = max(open[1], close[1]) < close[2] and abs(close[1]-open[1]) < s*(high[1]-low[1]); c3 = close > open and close > open[2]; downtrend = close[3] < sma(close, n)[3] (k, s, n undefined); signal = c1 and c2 and c3 and downtrend -> bullish",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__kQzxPfL_YQU",
+  "source_title": "Morning Star Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Tweezer Top (and Tweezer Bottom) pattern",
   "style": "swing",
   "timeframes": [],
@@ -3712,6 +3887,30 @@
   "usefulness": 4
  },
  {
+  "name": "Falling Window bearish continuation",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Falling Window",
+   "gap down",
+   "bearish continuation",
+   "candlestick pattern"
+  ],
+  "setup": "Bearish continuation pattern (caption); a prior downtrend is implied by 'continuation' but not stated.",
+  "entry": "Not shown. Pattern: two candles (any basic type, long or short, not a Four-Price Doji) with a price gap between the first candle's low and the second candle's high.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Neither candle may be a Four-Price Doji (open=high=low=close).",
+  "testable": true,
+  "code_hint": "gap = high < low[1]; not_4p_doji = not (open==high==low==close) for both bars; signal = gap and not_4p_doji -> bearish continuation",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__mbe5QvhHncc",
+  "source_title": "Falling Window Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Trend pullback (point 5) entry on rejection candle",
   "style": "intraday",
   "timeframes": [],
@@ -3886,6 +4085,31 @@
   "source": "boomingbulls__Mu5LM_akbrI",
   "source_title": "Breakout vs Fakeout: How to Identify a Real Breakout and Avoid Traps!",
   "usefulness": 4
+ },
+ {
+  "name": "Inverted Hammer bullish reversal",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Inverted Hammer",
+   "candlestick pattern",
+   "long upper shadow",
+   "downtrend",
+   "bullish reversal"
+  ],
+  "setup": "Candle must form at the end of a downtrend (caption).",
+  "entry": "Not shown. Candle as drawn: small green body, long upper wick (about the body height or longer), no lower wick.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Downtrend context only; how the downtrend is measured is not shown.",
+  "testable": true,
+  "code_hint": "body = abs(close - open); upper = high - max(open, close); lower = min(open, close) - low; inv_hammer = upper >= k1*body and lower <= k2*(high - low); downtrend = close[1] < sma(close, n)[1] (definition of downtrend and k1,k2,n not given in video); signal = inv_hammer and downtrend -> bullish",
+  "claimed_performance": null,
+  "timestamp": "[00:04]-[00:13]",
+  "source": "boomingbulls__N-Vo-lQyBl0",
+  "source_title": "Inverted Hammer Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
  },
  {
   "name": "Long from demand-zone wick, hold for breakout above range top",
@@ -4097,6 +4321,30 @@
   "usefulness": 2
  },
  {
+  "name": "Bullish Engulfing after downtrend",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Bullish Engulfing",
+   "candlestick pattern",
+   "bullish reversal",
+   "downtrend"
+  ],
+  "setup": "Pattern must form after a downtrend (caption). Length or definition of the downtrend not shown.",
+  "entry": "Not shown. Pattern drawn: red candle, then a green candle whose body is taller than and covers the red body (green opens below the red close and closes above the red open).",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Prior downtrend only.",
+  "testable": true,
+  "code_hint": "prev_red = close[1] < open[1]; cur_green = close > open; engulf = open <= close[1] and close >= open[1]; downtrend = close[1] < SMA(close, n) or close[1] < close[1+n] (n undefined in video); signal_long = prev_red and cur_green and engulf and downtrend",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__pKjubyD6Y6Q",
+  "source_title": "Bullish Engulfing Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Double Top neckline break short",
   "style": "swing",
   "timeframes": [],
@@ -4214,6 +4462,31 @@
   "timestamp": "[00:00-00:55]",
   "source": "boomingbulls__Q3yz3jpf3a8",
   "source_title": "$67,000 profit in GOLD 💰✨  Patience + strategy = results #trading",
+  "usefulness": 2
+ },
+ {
+  "name": "Piercing Pattern after downtrend",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Piercing Pattern",
+   "candlestick pattern",
+   "bullish reversal",
+   "downtrend",
+   "mid-body of prior candle"
+  ],
+  "setup": "Pattern must form after a downtrend (caption). Downtrend not defined.",
+  "entry": "Not shown. Pattern drawn: red candle; next green candle opens below the red close and closes above the black line at roughly the middle of the red body, but below the red open.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Prior downtrend only.",
+  "testable": true,
+  "code_hint": "prev_red = close[1] < open[1]; mid = (open[1] + close[1]) / 2; signal_long = prev_red and close > open and open < close[1] and close > mid and close < open[1] and downtrend (definition undefined in video)",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__QgW2EmAMCmA",
+  "source_title": "Piercing Candlestick Pattern || Booming Bulls #shorts",
   "usefulness": 2
  },
  {
@@ -4539,6 +4812,30 @@
   "usefulness": 4
  },
  {
+  "name": "Falling Three Methods bearish continuation",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Falling Three Methods",
+   "bearish continuation",
+   "counter-trend pullback",
+   "candlestick pattern"
+  ],
+  "setup": "Downtrend implied (long candles 'in the direction of the trend' drawn red).",
+  "entry": "Not shown. Pattern as drawn: bar1 long red; bars 2-4 small green, each stepping higher, staying within bar1's range; bar5 long red closing below bar1's close.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "Trend direction must match the long candles; trend measure not defined.",
+  "testable": true,
+  "code_hint": "b1 = close[4] < open[4] and body[4] > k*avg_body; mids = all(close[i] > open[i] and body[i] < body[4] and high[i] <= high[4] and low[i] >= low[4] for i in 1..3); b5 = close < open and body > k*avg_body and close < close[4]; signal = b1 and mids and b5 -> bearish continuation (k undefined; range containment read from drawing)",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__SfdhuRLpT3Q",
+  "source_title": "Falling Three Methods Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "VWAP dynamic support/resistance breakout-retest",
   "style": "intraday",
   "timeframes": [
@@ -4749,6 +5046,31 @@
   "usefulness": 2
  },
  {
+  "name": "Distrust direct breakouts without consolidation or pullback",
+  "style": "intraday",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "fake breakout",
+   "resistance level",
+   "consolidation",
+   "pullback",
+   "overextension"
+  ],
+  "setup": "Price breaks above a horizontal resistance level.",
+  "entry": "Not shown. Visible rule: if the breakout move happens without any consolidation or pullback, the market is overextended; do not trust such direct breakouts.",
+  "stop_loss": "Not shown.",
+  "target": "A yellow 'Target' line above resistance is drawn on the example chart; how it is set is not shown.",
+  "filters": "Presence of consolidation or pullback around the breakout (not quantified).",
+  "testable": true,
+  "code_hint": "res = rolling max(high, n)[1]; breakout = close > res; direct = breakout reached after m consecutive bars with no range compression (e.g. ATR(m) >= k*ATR(n)) and no lower close (no pullback) -> flag breakout as untrusted; n, m, k undefined in video",
+  "claimed_performance": null,
+  "timestamp": "[00:13]-[00:51]",
+  "source": "boomingbulls__TtboAdRE3hY",
+  "source_title": "How to Identify Fake Breakouts? || Booming Bulls #shorts",
+  "usefulness": 2
+ },
+ {
   "name": "Long after liquidity sweep of prior-session Value Area Low, target Value Area High",
   "style": "intraday",
   "timeframes": [
@@ -4776,6 +5098,30 @@
   "source": "boomingbulls__TvWTYw5nONI",
   "source_title": "Day 42: Learn Volume Based Liquidity Simply ✅",
   "usefulness": 3
+ },
+ {
+  "name": "Three Outside Up bullish pattern",
+  "style": "swing",
+  "timeframes": [],
+  "indicators": [],
+  "concepts": [
+   "Three Outside Up",
+   "candlestick pattern",
+   "bullish engulfing",
+   "bullish"
+  ],
+  "setup": "Not shown. No prior-trend condition appears on screen or in the caption.",
+  "entry": "Not shown. Pattern as drawn: candle 1 red; candle 2 green with body extending below candle 1 close and above candle 1 open; candle 3 green, opening inside candle 2 body and closing above candle 2 close. Caption: closes of the last two candles are outside the previous candle = bullishness.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown.",
+  "filters": "None shown.",
+  "testable": true,
+  "code_hint": "c1 = close[2] < open[2]; c2 = close[1] > open[1] and open[1] <= close[2] and close[1] >= open[2]; c3 = close > open and close > close[1]; signal = c1 and c2 and c3 -> bullish (body-size thresholds not defined in video)",
+  "claimed_performance": null,
+  "timestamp": "[00:02]-[00:13]",
+  "source": "boomingbulls__TWjjBqtpXRg",
+  "source_title": "Three Outside Up Candlestick Pattern || Booming Bulls #shorts",
+  "usefulness": 2
  },
  {
   "name": "Stop-loss hunt below range support, then reclaim (visual only)",
@@ -6196,6 +6542,33 @@
   "source": "gautammjhaa__iQVScfMkweU",
   "source_title": "How To Find Liquidity Levels 🤫",
   "usefulness": 2
+ },
+ {
+  "name": "9 EMA on 1-minute chart with shorts at horizontal resistance",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "EMA 9"
+  ],
+  "concepts": [
+   "exponential moving average",
+   "resistance",
+   "short position tool"
+  ],
+  "setup": "EMA 9 (close) plotted on a 1m chart; yellow horizontal lines drawn at prior highs (resistance) and a white line at a recent swing-low area.",
+  "entry": "Not stated on screen. Short Position tool is placed with price near the yellow resistance line (BTCUSDT about 91,0xx; XAUUSD about 4,162).",
+  "stop_loss": "Red box above the resistance line (XAUUSD tool top about 4,163).",
+  "target": "Green box below (XAUUSD to about 4,156.7); rule for the level not shown.",
+  "filters": "None visible.",
+  "testable": false,
+  "code_hint": "Not codeable: the relationship between EMA 9 and the entry trigger is not visible; only EMA 9 on 1m plus manual resistance lines and risk-tool boxes are shown.",
+  "claimed_performance": null,
+  "timestamp": "[03:20]-[03:46]",
+  "source": "gautammjhaa__ival0cWJFhA",
+  "source_title": "EMA-Based Strategy Fully Explained",
+  "usefulness": 1
  },
  {
   "name": "Liquidity sweep of swing high/low then reversal",
@@ -7921,6 +8294,33 @@
   "usefulness": 2
  },
  {
+  "name": "Buy put after index futures breaks below a marked level (morning scalp)",
+  "style": "scalping",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [
+   "two moving averages (lengths not shown)"
+  ],
+  "concepts": [
+   "breakdown below horizontal level",
+   "buying ATM/near-ATM puts",
+   "morning scalp"
+  ],
+  "setup": "Visible only: NIFTY futures 1-minute price trades below both moving averages and below a horizontal line at 21741.50, after a sharp fall from about 21770.",
+  "entry": "Not stated. Long 21700 PUT (1,800 qty) is already open at about 109 while futures sit near 21690-21700, below the 21741.50 line.",
+  "stop_loss": "Not shown.",
+  "target": "Not shown. The put is sold at market while futures are near 21677 (about 121 average sell price).",
+  "filters": "Morning session; exits visible between 09:39 and 10:06 in the order book.",
+  "testable": false,
+  "code_hint": "Not codable from what is shown: no entry trigger, stop or exit rule. A guess such as 'buy put when 1m futures close below the level and both MAs' would be an assumption, not the video's rule.",
+  "claimed_performance": "P&L screen shows Rs 31,915 on the 21800 PUT trade and Rs 21,610 on the 21700 PUT trade, Rs 53,525 total for the day.",
+  "timestamp": "[00:00]-[00:34]",
+  "source": "thetraderoomsss__3ZiURi-UFMg",
+  "source_title": "Option scalping 🔥🔥 #trading #sharemarket #stockmarket #banknifty #nifty",
+  "usefulness": 2
+ },
+ {
   "name": "Futures support-trendline break -> short call below 1m support zone",
   "style": "scalping",
   "timeframes": [
@@ -8669,6 +9069,36 @@
   "source": "thetraderoomsss__TSJKiefX1p0",
   "source_title": "Low risk high reward 🤑🤑",
   "usefulness": 1
+ },
+ {
+  "name": "Sell BANKNIFTY put with a tight stop and wide target (futures holding above a demand zone)",
+  "style": "scalping",
+  "timeframes": [
+   "1m",
+   "5m"
+  ],
+  "indicators": [
+   "two moving averages (lengths not shown)"
+  ],
+  "concepts": [
+   "option selling",
+   "demand zone",
+   "trend line",
+   "risk-reward box",
+   "stop-limit order"
+  ],
+  "setup": "Visible only: BANKNIFTY futures bounce from a purple shaded zone (about 48000-48020) and trade back toward a horizontal level near 48104; a rising trend line is drawn under the lows.",
+  "entry": "Not stated. Short the 28 DEC 48000 PUT around 330-334 (600 qty per order, 1,800 total).",
+  "stop_loss": "A buy stop-limit order sits just above entry (red box, roughly 8-9 points on the option, about 2.6%; numbers barely legible).",
+  "target": "Green box drawn about 50-55 points below entry (about 16-17%; the risk/reward tool label appears to read about 6.4). Position was closed in parts around 317 average.",
+  "filters": "Trade taken in the morning around 10:30-11:10.",
+  "testable": false,
+  "code_hint": "Not codable as shown: the entry trigger and the zone rules are not stated. Visible structure only: short put when futures hold above a marked zone, stop = entry + ~2.6%, target = entry - ~16%.",
+  "claimed_performance": "P&L screen shows Rs 30,433.50 on 1,800 qty (sell avg 334.29, buy avg 317.38).",
+  "timestamp": "[00:00]-[00:54]",
+  "source": "thetraderoomsss__urM9bzeHbrg",
+  "source_title": "Banknifty option trading #banknifty #nifty #trader #trading #sharemarket #stockmarket",
+  "usefulness": 2
  },
  {
   "name": "Buy call on pullback to 9/15 EMA in uptrend",

@@ -1,6 +1,6 @@
 # Trading Principles & System Ideas
 
-## Risk management (380)
+## Risk management (384)
 - Graphic shows Risk $100 vs Reward $300, i.e. R:R 1:3 (00:08-00:10); no rule stated on screen for how to set it.  _(src: -clbQLGd1so)_
 - Three handwritten rules (00:32-00:40): 'Have an edge', 'Law of random distribution', 'Never stop the casino' (caption 'kabhi Casino band mat karo').  _(src: -clbQLGd1so)_
 - Use the Long/Short Position tool before entering: green area is the target, red area is the stop-loss, and the tool calculates the risk-reward ratio (00:17-00:38).  _(src: -cVsv7CrYc4)_
@@ -110,6 +110,7 @@
 - Stop placed just beyond the reversal level (visual only); RR not stated.  _(src: C6j1zQCXbao)_
 - Example short uses a stop above the trap high and a target at risk/reward 2.27 [00:46].  _(src: C_73IFsYZFg)_
 - Each backtested trade records its stop size as a percentage (SL %) and a result category including breakeven and trailing exits (00:28-00:33).  _(src: cF5iRH-j1Vk)_
+- Position tool shows a fixed risk amount of 750 per trade and RR of 2.3 initially, 3.2 after tightening the stop (visible labels, not stated rule).  _(src: CHD5Rx8Sj8I)_
 - Avoid over-leveraging (caption '#1: Over leveraging'; graphics contrast $100 at 10x with $100 at 1000x = $100000 exposure).  _(src: CMdtvp5eKNE)_
 - Stop placed at about the right-shoulder high; target box visually about 1.7x the stop (00:23-00:32).  _(src: cQ53Q7IxcYU)_
 - Visible only: the drawn long position has a reward zone larger than the risk zone (roughly 1.5:1 by box size); the caption implies a good-looking RR on paper does not guarantee the outcome. No RR rule is stated in the audio.  _(src: culnPLKy3Lc)_
@@ -288,8 +289,10 @@
 - Silver example position tool: stop 0.0801 (0.133%), amount 750; target 0.1372 (0.228%), amount about 1,428; risk/reward about 1.71.  _(src: cIJgPj7Dhtc)_
 - Stop placed on the option chart just below the option's swing low; example stop 5.40 points (4.42%) on 24500 CE (02:54-03:04).  _(src: dk-VvP4582k)_
 - Position box shows a small stop under the low and a larger target above (about 1:3 by eye; no numbers shown).  _(src: EwtqjsJSe1I)_
+- Risk-reward, entry, stop loss and target exit are listed as the 'technical' parts of trading psychology. No values are given.  _(src: feiV_HtpG-Q)_
 - Speaker frames risk as proportional to ambition: bigger financial goals require accepting larger possible losses (lakhs for millionaire, crores for crorepati). No position-sizing or stop rule is given.  _(src: H-0nyJVSVD4)_
 - Position tool on chart shows risk/reward ratio about 2.35 with target 14.05 points (0.342%); quantity 41 (as displayed).  _(src: iQVScfMkweU)_
+- Trades are drawn with the TradingView Short Position tool (stop box above resistance, target box below); exact R:R not readable.  _(src: ival0cWJFhA)_
 - Stop drawn above the swept high on the position tool (00:39-00:58); sizing not stated.  _(src: K_BbhZoUM7c)_
 - Very tight stop (0.081%) against a 0.42-0.95% target on the short.  _(src: KEbzTZyEGyM)_
 - Stop just under the breakout level: 0.142% on ETH example.  _(src: OZ9tNil-5i0)_
@@ -378,11 +381,12 @@
 - Partial exits: quantity reduced from 9,000 to 3,270 while in profit.  _(src: SQl2NkFVCW4)_
 - Visible stop about 4 points (about 1%) of option premium against a target about 50 points (about 13%), so R:R above 10 on the position tool. No stated rule.  _(src: THb4ftp53LA)_
 - Position scaled up to 20,000 qty during the trade, then reduced to 10,000 - shown, not explained.  _(src: TSJKiefX1p0)_
+- Risk/reward box on the option shows a small stop (about 2.6%) against a large target (about 16-17%); the exact rule is not stated.  _(src: urM9bzeHbrg)_
 - Position size doubled (5,000 to 10,000) while the trade was in loss - shown, not explained.  _(src: YCGinxzOgq8)_
 - Stop goes beyond the zone, not at the obvious level where everyone's stop is.  _(src: -0LWyewSWzw)_
 - Tight stop just below the option low; small risk vs large reward (RR box > 1:5).  _(src: qx16jIz1qjo)_
 
-## Psychology & discipline (299)
+## Psychology & discipline (301)
 - Trader should think like the casino owner, not the gambler (00:01-00:06).  _(src: -clbQLGd1so)_
 - Expecting every trade to be a winner is unrealistic: grid of all ticks ('profit', 'Har koi chahta hai bhai', 'Lekin kya ye possible hai?') is replaced by a 'Reality' grid with random losses (00:41-00:56).  _(src: -clbQLGd1so)_
 - Caption claims about 90% of people (lose) while professional companies / hedge funds do not take (net) losses and make large profits in dollars (00:16-00:29).  _(src: -clbQLGd1so)_
@@ -475,7 +479,7 @@
 - Caption: develop a system based on the kind of pain endured when the system is not working.  _(src: EneXgQYMtzs)_
 - Caption: work with the flow of the market rather than your feelings.  _(src: EneXgQYMtzs)_
 - Captions contrast reactive vs predictive technical analysis and label the preferred(?) approach 'Reactive technical analyst'.  _(src: EneXgQYMtzs)_
-- Speaker calls the method discretionary (caption 'discretionary').  _(src: fBbwDhtER9c)_
+- Do not enter anywhere; be patient and wait for price to reach a level, whether trading a system or discretionary.  _(src: fBbwDhtER9c)_
 - Opening captions name 'Psychology' and 'Technical Strategy' as the two parts (content spoken, not visible).  _(src: fBYUIlwU_zA)_
 - Visual emphasis on keeping a written trading plan for each trade and an Excel trade journal (walls: 'Journaling', 'Plan', 'Consistency', 'Trading Success').  _(src: fuKEBB_pzHY)_
 - Caption fragments contrast funded accounts with own money in terms of 'freedom' (00:24, 00:37); exact argument not visible.  _(src: FxXzYDUrYE4)_
@@ -629,6 +633,8 @@
 - Caption 'Ye sab personality ...' suggests the choice of style depends on personality; full statement not visible.  _(src: zxETE9Bwlhg)_
 - On-screen title claims that chart-reading skill equals a 'money-printing machine'; no supporting rule is shown.  _(src: 6qG7qNcvAiI)_
 - 'Confidence' with an arrow written above the daily-candle drawing; context not visible.  _(src: 76N-b4D2NhQ)_
+- Poor psychology is split into technical reasons (no clear risk-reward, entry, stop loss, target exit or chart reading) and psychological reasons.  _(src: feiV_HtpG-Q)_
+- Psychological reasons shown on screen: past losses, an account blown, and trading with money that is valuable to the trader.  _(src: feiV_HtpG-Q)_
 - No risk, no reward: if you are not willing to take risk you will not move to the next level.  _(src: H-0nyJVSVD4)_
 - Wanting large wealth means accepting the possibility of large losses.  _(src: H-0nyJVSVD4)_
 - On-screen overlay: 'Always Choose The Hard Path'. The context (reading price without indicators rather than relying on them) is implied by the title only.  _(src: rz9ViKl6J_A)_
@@ -683,7 +689,7 @@
 - Title message: hard work makes today's difficulty possible tomorrow (motivational, no specific rule).  _(src: MXtDfk7PC_M)_
 - Obvious support/resistance with many touches is where retail stops cluster; expect it to be hunted.  _(src: -0LWyewSWzw)_
 
-## Ideas to improve the platform (441)
+## Ideas to improve the platform (457)
 - Candlestick scanner flag: shooting star (long upper wick, tiny lower wick, small body near the low) as a bearish alert.  _(src: -25-3yAfVjc)_
 - Track per-trade R:R and the random sequence of wins/losses so users see expected value rather than single-trade outcomes.  _(src: -clbQLGd1so)_
 - Show stop distance, target distance and computed R:R on every signal, and filter out signals below a minimum R:R.  _(src: -cVsv7CrYc4)_
@@ -748,6 +754,7 @@
 - Require a confirmation candle rather than firing on the raw VWAP cross or on distance alone.  _(src: 8UGQcAVWQ3Y)_
 - For mean-reversion signals, use VWAP as the default target and check that it offers at least the stated RR before alerting.  _(src: 8UGQcAVWQ3Y)_
 - Pattern scanner for H&S / inverse H&S with neckline-break and neckline-retest alerts, tolerant of uneven shoulders.  _(src: 9DdSVFskc7Y)_
+- Scanner flag for on-neck: red bar, then short green bar opening below its close and closing near its close.  _(src: 9ISAxgXv8SI)_
 - Let the user choose a style profile (breakout vs reversal) and show only signals of that type.  _(src: 9MontuYKzR4)_
 - Breakout signal: power candle closing beyond an AOI after consolidation; reversal signal: rejection / sweep candle at an AOI.  _(src: 9MontuYKzR4)_
 - Require candle close confirmation before signal fires (trader lost on a BTC trade entered pre-close). [21:23]  _(src: 9oGcdVP7kAI)_
@@ -800,6 +807,8 @@
 - Let the user choose breakout vs trap mode per level, based on backtested results for that instrument.  _(src: C_73IFsYZFg)_
 - Backtest journal schema seen on screen: Date, Time, Move %, High Break (YES/NO), SL %, Result (TARGET/SL/BE/TRAILING); useful as a template for logging platform signals and outcomes.  _(src: cF5iRH-j1Vk)_
 - Separate backtest tabs per instrument/setup (e.g. 'USOIL TRIPLE H', 'EURUSD PNP TRADING', 'Gold OCT').  _(src: cF5iRH-j1Vk)_
+- Alert when price on 1m/5m returns to a level formed by two or more prior swing lows and closes back above it, with target set at the origin of the most recent impulsive drop.  _(src: CHD5Rx8Sj8I)_
+- Candlestick scanner flag: bullish harami (green body inside prior red body) after a downtrend as a bullish-reversal alert.  _(src: CJEdhwss7GM)_
 - Default signal timeframe of 15m or higher; flag or suppress signals on sub-15m charts as noise-prone (as suggested on screen).  _(src: CMdtvp5eKNE)_
 - Head & shoulders scanner with neckline breakdown alert on a bearish close below the neckline; stop at right-shoulder high.  _(src: cQ53Q7IxcYU)_
 - Backtest log fields visible on the sheet: date, time, candle % (size of signal candle), ADX value, gap up/down %, box %, whether price is inside/outside the box, result (TARGET / SL). These could be logged as per-signal features in an automated backtest.  _(src: CyR9jjUtofk)_
@@ -812,8 +821,8 @@
 - Overlay session boxes (Tokyo/London/New York) on intraday gold charts as context filters.  _(src: EmTO1owrs5E)_
 - Trend-state classifier (HH/HL uptrend, LH/LL downtrend, equal highs/lows range) as shown in the graphic, to tag market regime.  _(src: EneXgQYMtzs)_
 - Resistance-touch counter that flags breakouts as low-quality on first touch and higher-quality after several tests.  _(src: EV8weAD-pyU)_
-- Auto-plot PDH/PDL and current-day high/low as AOI lines and alert only when a power candle or pin bar (LPR/HPR) forms at one of them, filtering out doji reactions.  _(src: fBbwDhtER9c)_
-- Tag each signal with the AOI type (triple top/bottom, order block, session H/L) for later performance comparison.  _(src: fBbwDhtER9c)_
+- Auto-plot PDH/PDL and current-day high/low as AOI lines and alert only when a power/engulfing candle or pin bar (LPR/HPR) forms at one of them, filtering out doji reactions.  _(src: fBbwDhtER9c)_
+- Tag each signal with the AOI type (triple top/bottom, order block, session H/L) to compare performance; speaker favours session H/L.  _(src: fBbwDhtER9c)_
 - Inside-bar scanner: flag a large candle followed by 1-2 bars inside its range and alert on close beyond the mother-bar high/low.  _(src: fBYUIlwU_zA)_
 - Equal-low two-candle detector gated by a prior-downtrend check.  _(src: FjDo6uYRBtE)_
 - IPO screen that shows subscription by category (retail, HNI, QIB) alongside fundamentals such as debt and financials, instead of grey-market premium alone.  _(src: FotoLu822Dg)_
@@ -825,7 +834,9 @@
 - Flag gap-up/gap-down opens on Indian instruments; graphics suggest price-action levels lose continuity after gaps.  _(src: GecYzEvSBLk)_
 - Compare support/double-bottom signal quality on continuous markets (forex/gold) versus gap-prone session markets.  _(src: GecYzEvSBLk)_
 - Detect bearish harami and flag Three Inside Down when the next red candle closes below the harami candle's close, as a confirmation tier.  _(src: gigOeitgwAk)_
+- Candlestick scanner flag: Three Inside Up (red, inside green, green close above first open) after a downtrend as a bullish-reversal alert.  _(src: gx1vSGorHnM)_
 - Body-engulfing detector for bearish reversal alerts.  _(src: H74WxnxakFE)_
+- Candlestick scanner flag: hammer only when it appears after a downtrend.  _(src: HBxbNT54F9Y)_
 - Flag breakout-retest pattern detection with RR-based targets (1:2 / 1:4).  _(src: Hm9_9W7--_Q)_
 - Auto-draw Fibonacci on the latest 1h swing (wick to wick) and alert when price enters the 0.5-0.618 band.  _(src: Hn52t3ltqqg)_
 - Pair the HTF Fib alert with an LTF (5m) confirmation detector: double top or liquidity sweep.  _(src: Hn52t3ltqqg)_
@@ -852,6 +863,7 @@
 - Block first 5m candle signals; reject plain breakout signals unless retest occurs.  _(src: iTWMIaqYLJg)_
 - Confluence score: number of liquidity levels + EMA/200 MA within a band.  _(src: iTWMIaqYLJg)_
 - Round-number target helper (e.g. nearest 50/100 Nifty points).  _(src: iTWMIaqYLJg)_
+- Scanner flag for bearish harami: small red body fully inside prior long green body.  _(src: j5ng9AGXpd4)_
 - Auto-plot support/resistance levels where price has touched and rejected a level two or more times.  _(src: jGIOQgidfAw)_
 - Research process shown: compile all charts of one weekday (Monday) for NIFTY over Jan-Sep 2024 to look for recurring patterns; could be automated as day-of-week pattern statistics.  _(src: jHUPYx2NKF4)_
 - Auto-detect converging trendlines with >=3 touches each and alert on a close beyond the line near the apex; tag breakouts that fail back inside as fake.  _(src: jhxQSEsud04)_
@@ -867,6 +879,7 @@
 - Compare 15m-pattern entries vs 5m-refined entries for order block rejections.  _(src: kE4g95uzqTc)_
 - Enforce a hard stop loss on every signal/trade and flag trades where the stop was moved or removed.  _(src: kHysJTpsid8)_
 - Add a cooldown after a stop-loss hit to discourage immediate revenge trades.  _(src: kHysJTpsid8)_
+- Candlestick scanner flag: morning star (red bar, small-bodied bar below it, green bar closing above the red open) after a downtrend as a bullish-reversal alert.  _(src: kQzxPfL_YQU)_
 - Candlestick scanner flag: tweezer top / bottom (near-equal consecutive highs or lows), weighted higher when candle colour flips with a large second body.  _(src: L02muS6W6VM)_
 - Require 2-3 indicator confluence (e.g. 200 EMA trend + RSI break) before firing a signal.  _(src: lacdrZUn-tY)_
 - Refuse to place or log a signal without a predefined stop loss set at entry and an RR of at least 1:2 (speaker cites 1:2 or 1:3).  _(src: lKcohciLB2M)_
@@ -879,6 +892,7 @@
 - Candle classifier: power candle (large body), LPR (long lower wick), HPR (long upper wick) as confirmation flags.  _(src: mb0AeY9YyPg)_
 - Breakout filter: require N-shape (higher-low pullback) before trusting a level break; flag failed breakouts as liquidity-sweep reversal signals.  _(src: mb0AeY9YyPg)_
 - Pattern scanner for triple top/bottom rather than double.  _(src: mb0AeY9YyPg)_
+- Scanner flag for falling window: current high below previous low (gap down) as a bearish-continuation tag.  _(src: mbe5QvhHncc)_
 - Classify the breakout candle: flag breakouts made with a large full-body 'power candle' versus small or wick-heavy 'rejection' candles.  _(src: mlrWUBI_Bp8)_
 - Number swing points 1-4 automatically and alert on point-5 pullback and on break of point 4.  _(src: mlrWUBI_Bp8)_
 - Volume-profile levels (VAL/VAH/POC over a chosen range) as signal anchors, with a fixed minimum RR (~2) required for every signal.  _(src: MrBvTodXB18)_
@@ -887,6 +901,7 @@
 - Score breakout strength by candle body size relative to ATR and distance travelled from the level (displacement).  _(src: Mu5LM_akbrI)_
 - Offer a 'retest entry' mode that waits for price to revisit the broken level, hold, and move up again before alerting.  _(src: Mu5LM_akbrI)_
 - Flag failed breakouts (wick above, close below) as trap warnings and suppress long alerts.  _(src: Mu5LM_akbrI)_
+- Candlestick scanner flag: inverted hammer after a downtrend as a bullish-reversal alert.  _(src: N-Vo-lQyBl0)_
 - Show option contract name decomposed as underlying + CE/PE + strike + expiry, with days-to-expiry (weekly Nifty expiry on Tuesday per captions).  _(src: n85TTohn54A)_
 - Alert when price wicks into a marked demand zone below a consolidation range and closes back inside the range.  _(src: NE9chLefcSg)_
 - Show the outcome of a signal at several R:R targets (1:1.5, 1:2, 1:3) to compare expectancy.  _(src: NGUOON2mNw8)_
@@ -903,9 +918,11 @@
 - Liquidity filter for options signals: skip contracts with thin order book / wide bid-ask spread; prefer index options.  _(src: oIX63sC1pW8)_
 - Alert when price sweeps below a marked support in an uptrend and closes back above it (trap/reclaim signal) with automatic 1:2 target.  _(src: P484n3fGrEI)_
 - Tag each bar as power (body-dominant) or rejection (LPR/HPR pin bar) and highlight these only when they occur at a marked support/resistance level.  _(src: p8Ywu5jvTUI)_
+- Candlestick scanner flag: bullish engulfing only when preceded by a downtrend.  _(src: pKjubyD6Y6Q)_
 - Pattern scanner for double top/bottom and head & shoulders with neckline-break alerts.  _(src: PKVViULXzvU)_
 - Mark bullish order blocks (candle before a gap-creating displacement candle) and alert when price first returns into the zone.  _(src: PtloOrPMD-Y)_
 - Alert when price returns into a demand zone that coincides with a rising trendline, and show position R:R with multiple TP levels.  _(src: Q3yz3jpf3a8)_
+- Candlestick scanner flag: piercing pattern (open below prior red close, close above prior red body midpoint) after a downtrend.  _(src: QgW2EmAMCmA)_
 - Mark prior consolidation ranges and their volume-profile VAL/VAH; alert when price revisits them after a breakout.  _(src: qHXvKjr9APE)_
 - Multi-timeframe pairing from the syllabus: swing = 4H levels + 1H setup; intraday = 1H levels + 15M execution; scalping = 15M setup + 5M execution; check higher-timeframe support/resistance before a lower-timeframe entry.  _(src: qHXvKjr9APE)_
 - Syllabus item 'entry candle confirmation and the mistake of entering before the close' suggests signals should fire only on closed candles.  _(src: qHXvKjr9APE)_
@@ -922,6 +939,7 @@
 - For gold, use exchange futures data (COMEX) when volume matters: per the speaker, COMEX volume reflects real institutional/big-player trading, whereas the OANDA (spot/CFD) feed's volume should not be treated as genuine.  _(src: s_mRWsxTKfA)_
 - Weekly scan of top-50 market-cap NSE stocks for lower Bollinger Band touches with a confirming candle.  _(src: Sa8q2sY8174)_
 - Report fixed-R outcomes (1R/2R/4R) for each signal to compare exit choices.  _(src: Sa8q2sY8174)_
+- Scanner flag for falling three methods (long red, three small rising green bars inside its range, long red closing below the first) as a bearish-continuation tag.  _(src: SfdhuRLpT3Q)_
 - VWAP side filter: suppress longs below VWAP and shorts above VWAP unless VWAP is the target. [03:02]  _(src: T04vDiuAG4w)_
 - Choose entry mode by distance from VWAP: near VWAP -> breakout/retest; far -> mean-reversion toward VWAP. [03:02]  _(src: T04vDiuAG4w)_
 - Default timeframe 5m for signals; offer 3m (aggressive) and 15m (slow) variants. [04:03]  _(src: T04vDiuAG4w)_
@@ -935,8 +953,10 @@
 - Mentor workflow: write rules per strategy (opening range breakout, gold reversal, etc.), collect examples, compute win rate, cross-check it, then apply live; no big money before backtesting [11:13].  _(src: TiAKZTYq0dY)_
 - Higher timeframe (15m) trades suffered less from volatility than 1m trades in the same session [13:17].  _(src: TiAKZTYq0dY)_
 - Bearish pattern scanner for Three Black Crows using the open-within-prior-body and lower-close conditions shown.  _(src: TOdBa9nCgOg)_
+- Breakout alert filter: tag breakouts that arrive after an uninterrupted run (no consolidation or pullback) as low-confidence / possible fake.  _(src: TtboAdRE3hY)_
 - Compute prior-session VAH/VAL from intraday OHLCV and plot them as liquidity levels on the next session.  _(src: TvWTYw5nONI)_
 - Alert when price sweeps below prior-session VAL (or above VAH) and closes back inside the value area.  _(src: TvWTYw5nONI)_
+- Candlestick scanner flag: Three Outside Up (red bar, green engulfing bar, higher green close) as a bullish alert.  _(src: TWjjBqtpXRg)_
 - Flag false breakdowns: close below a range low followed by a close back above it within a few bars (stop-hunt reclaim alert).  _(src: u-hGa87NL8E)_
 - Report each strategy's expectancy/edge (win rate and payoff) so signals are taken only from setups with a measured positive edge.  _(src: U208bx6t1OY)_
 - Chart-quiz observations (host commentary): opening-session moves often trap; previous-day-low trap followed by previous-day-high and current-day-high breakout was a buy. [23:32]  _(src: UjAUyTUgG-I)_
@@ -1005,6 +1025,7 @@
 - Map an index signal to the ATM option and compute stop from the option's own swing low rather than index points.  _(src: dk-VvP4582k)_
 - Auto-mark the base (open/low) of a vertical high-volume impulse candle and alert when price first returns to it.  _(src: EhjLJfAkRaQ)_
 - Measure pullback depth from a prior-high touch in points, % and bars (shown here as 0.14-0.18% over 31-34 bars on 1m gold) as a feature for retracement alerts.  _(src: EwtqjsJSe1I)_
+- Make every signal show a predefined entry, stop loss, target and risk-reward, so the user is not deciding these mid-trade (the video lists missing items as a technical cause of poor psychology).  _(src: feiV_HtpG-Q)_
 - Auto-mark the origin low of the latest impulse leg and the starting low of the full rally as downside reference levels once a top forms.  _(src: gERFBOAiTh4)_
 - Auto-mark the base price of large impulsive breakout candles and alert when price returns to it.  _(src: gYD-3OP6GMw)_
 - Mark the first pause high after an impulsive drop as a recovery target level and alert when price reaches it.  _(src: iQVScfMkweU)_
@@ -1121,12 +1142,13 @@
 - Alert when, in a downtrend below fast and slow MAs, a large bearish candle is followed by a tight multi-bar range (compression) - candidate for put entries.  _(src: SQl2NkFVCW4)_
 - Attach a fixed RR template (stop ~6.5% premium, target ~31% premium) to option-buy signals.  _(src: SQl2NkFVCW4)_
 - Alert when BANKNIFTY futures 15m closes above a symmetrical-triangle upper trendline, and suggest an option-selling (short put) setup with a tight stop above the put's recent supply zone.  _(src: THb4ftp53LA)_
+- Show the option leg's stop and target as a risk/reward box with percentage, alongside the futures chart, when a signal fires.  _(src: urM9bzeHbrg)_
 - Alert when an index in uptrend (price above 9 and 15 EMA, rising trendline) pulls back to touch the 9/15 EMA band.  _(src: xMuD2ueoN-8)_
 - Flag 'obvious' multi-touch levels as liquidity pools rather than entry levels; alert when swept into a demand zone.  _(src: -0LWyewSWzw)_
 - Show ATM option premium alongside the index and flag when the index holds its low while the option makes a new low (or vice versa) - needs option chain data.  _(src: qx16jIz1qjo)_
 - Mark previous day high/low automatically on intraday charts and alert on sweeps in the first hour.  _(src: qx16jIz1qjo)_
 
-## Caveats noted (1348)
+## Caveats noted (1404)
 - Frames only; audio not available, so trend context, confirmation and trade rules are missing.  _(src: -25-3yAfVjc)_
 - 'Long', 'small' and 'little or no' shadow sizes are not quantified.  _(src: -25-3yAfVjc)_
 - Animation shows the body turning from green to red; whether body colour matters is not stated on screen.  _(src: -25-3yAfVjc)_
@@ -1303,6 +1325,8 @@
 - Meme/entertainment only; no charts, levels or rules.  _(src: 9h1CiRyl7Xc)_
 - Audio not available; content inferred from burned-in subtitles.  _(src: 9h1CiRyl7Xc)_
 - Promotional end card for an 'AI TRADING MEMES' page.  _(src: 9h1CiRyl7Xc)_
+- Frames only; audio not available, so the pattern's meaning (continuation or reversal) and trade rules are missing.  _(src: 9ISAxgXv8SI)_
+- 'Much shorter' and 'at or near' are not quantified.  _(src: 9ISAxgXv8SI)_
 - Audio not available; content from whiteboard sketches and burned-in captions.  _(src: 9MontuYKzR4)_
 - Zone definition, candle-size thresholds, stop-loss, target and timeframe are not given.  _(src: 9MontuYKzR4)_
 - Breakout entry location (immediately after the power candle vs on the retest) is ambiguous from the drawing; a retest mark '=' is drawn above the zone.  _(src: 9MontuYKzR4)_
@@ -1437,6 +1461,13 @@
 - Setup, entry and target rules for the logged strategy are never shown on screen; meaning of 'High Break' and 'Move %' is unclear.  _(src: cF5iRH-j1Vk)_
 - Chart symbol is partially readable ('... / U.S. Dollar - 5 - OANDA', price around 2,5xx-2,66x, date Mon 02 Sep '24); identified as likely gold but not certain.  _(src: cF5iRH-j1Vk)_
 - Sheet is filmed at an angle and blurred; no win-rate total is visible.  _(src: cF5iRH-j1Vk)_
+- Frames only; audio not available, so the reasoning for entry, stop and target is not known.  _(src: CHD5Rx8Sj8I)_
+- Single cherry-picked winning trade; profit claim is a title/thumbnail claim, no track record.  _(src: CHD5Rx8Sj8I)_
+- Support and supply zones are hand-drawn; trigger candle not identifiable from frames.  _(src: CHD5Rx8Sj8I)_
+- Chart labels are small; numbers (RR 2.3 / 3.2, stop 9.117 / 4.732, target 20.941 / 15.141) read from enlarged frames and may be slightly off.  _(src: CHD5Rx8Sj8I)_
+- Contains promotion of a prop firm ('Funded Friday') with a 10% discount code.  _(src: CHD5Rx8Sj8I)_
+- Frames only; audio not available, so confirmation and trade rules are missing.  _(src: CJEdhwss7GM)_
+- 'Downtrend' is not defined; relative body size not quantified; no wicks drawn.  _(src: CJEdhwss7GM)_
 - Audio not available; explanations behind each point are missing.  _(src: CMdtvp5eKNE)_
 - Only 3 of 6 points shown; points 4, 5 and 6 are referred to a full YouTube video.  _(src: CMdtvp5eKNE)_
 - No chart examples or testable rules; 'win size / win rate' improvement is an on-screen claim without evidence.  _(src: CMdtvp5eKNE)_
@@ -1495,11 +1526,12 @@
 - Audio not available; it is unclear whether the percentages shown are pre-deal tariffs being removed or post-deal rates.  _(src: ez3b2Hq61i0)_
 - No stock names, price levels or trade setups shown; news/macro only.  _(src: ez3b2Hq61i0)_
 - Ends with a Telegram/Instagram promo; the promo screenshot shows a 'GOLD Trade Logic' post (price above London highs, multiple liquidity sweeps in NY session, 5-min IFVG confirmation, retrace into bearish FVG) that is not explained in this video.  _(src: ez3b2Hq61i0)_
-- Audio not available; content from whiteboard text and burned-in captions.  _(src: fBbwDhtER9c)_
-- Thresholds for 'power candle' and pin-bar wick length are not specified; only drawings are shown.  _(src: fBbwDhtER9c)_
-- No stop-loss, target or timeframe stated.  _(src: fBbwDhtER9c)_
-- Which session H/L variant is preferred is partly unclear; captions 'Teesra wala jo important maanta hoon' appear while 'Session H/L' is written, suggesting session highs/lows are the speaker's favoured AOI.  _(src: fBbwDhtER9c)_
-- Approach described as discretionary; coding will need assumptions.  _(src: fBbwDhtER9c)_
+- Hindi Whisper speech is heavily garbled; meaning reconstructed from clear fragments plus burned-in captions and whiteboard text.  _(src: fBbwDhtER9c)_
+- Whisper timestamps drift from video time: speech 53.8-64.8s matches frames ~55-76s, and the pin bar / LPR / HPR segment (~65-72s) is missing from the speech file; that part comes from captions and drawings only.  _(src: fBbwDhtER9c)_
+- HPR is only named ('LPR candle or HPR candle'); its drawing and definition are not shown. LPR/HPR expansions are not given.  _(src: fBbwDhtER9c)_
+- Thresholds for power candle and pin-bar wick length not specified; only drawings shown.  _(src: fBbwDhtER9c)_
+- No stop-loss, target, timeframe or market stated.  _(src: fBbwDhtER9c)_
+- Exact wording on the favoured AOI is unclear ('the third one which I consider important ... session highs and lows').  _(src: fBbwDhtER9c)_
 - Audio not available; stop, target ratio, timeframe and whether the short side applies are not visible.  _(src: fBYUIlwU_zA)_
 - Drawing is a hand sketch, not a real chart; number of inside candles required (1 or 2) is unclear.  _(src: fBYUIlwU_zA)_
 - Bottom text near the candles is cut off/unclear; 'SL' reading is uncertain.  _(src: fBYUIlwU_zA)_
@@ -1548,6 +1580,8 @@
 - Whether 'SCAM' refers to scalping itself or to people selling scalping is not clear from frames.  _(src: gNcDaJoYw3U)_
 - Audio missing; the meaning of '15 minutes', 'daily' and 'forward testing' is unknown and not inferred.  _(src: gRGhG146Sjw)_
 - No chart analysis shown; the BTC phone chart is stock footage.  _(src: gRGhG146Sjw)_
+- Close of candle 3 above candle 1 open is read from the drawing, not stated in the caption.  _(src: gx1vSGorHnM)_
+- 'Downtrend' is not defined; candle sizes not quantified; no wicks drawn.  _(src: gx1vSGorHnM)_
 - Frames show only the presenter's face; all content is in the audio, which is pending.  _(src: GZ4LEQorUu8)_
 - Topic (SEBI change to option expiries) known only from the title; no details visible.  _(src: GZ4LEQorUu8)_
 - Re-extract when audio is available; it is a regulatory news item, not a trading rule.  _(src: GZ4LEQorUu8)_
@@ -1555,6 +1589,10 @@
 - Whether wicks or only bodies must be engulfed is not stated; diagram shows bodies without wicks.  _(src: H74WxnxakFE)_
 - Audio not available; spoken content unknown.  _(src: HaC91AZ2-IY)_
 - Motivational/cinematic content only; no setups, levels or rules.  _(src: HaC91AZ2-IY)_
+- Frames only; audio not available, so confirmation, entry, stop and target rules are missing.  _(src: HBxbNT54F9Y)_
+- Wick/body ratio is not stated; only inferred from the drawing.  _(src: HBxbNT54F9Y)_
+- Animation starts with a red body that turns green; whether body colour matters is not stated on screen.  _(src: HBxbNT54F9Y)_
+- Diagram only; no real chart example or performance evidence. Ends with a promotional card.  _(src: HBxbNT54F9Y)_
 - Audio not available; only one- or two-word Hindi captions visible, so the advice cannot be reconstructed.  _(src: hlw_ka_-NEw)_
 - Student mentions losses after a breakout (00:03-00:09) but the setup is not shown.  _(src: hlw_ka_-NEw)_
 - No charts, levels or trade rules shown; ends with 'Follow for more' card.  _(src: hlw_ka_-NEw)_
@@ -1608,6 +1646,8 @@
 - EMA period not specified (200 MA mentioned).  _(src: iTWMIaqYLJg)_
 - Dates in captions ('22 Sept 2026', video shot 21 Oct) may be mis-transcribed.  _(src: iTWMIaqYLJg)_
 - Heavy promotion: Lemon broker, pridepool.in giveaway, VIP (claimed SEBI-registered) channel, Telegram PDF.  _(src: iTWMIaqYLJg)_
+- Frames only; audio not available, so trend context and trade rules are missing.  _(src: j5ng9AGXpd4)_
+- 'Long' and 'small' are not quantified.  _(src: j5ng9AGXpd4)_
 - Audio unavailable; only drawn levels and short caption fragments visible.  _(src: jGIOQgidfAw)_
 - Only level identification is shown; no entry, stop or target rules.  _(src: jGIOQgidfAw)_
 - Captions mention the stock 'falling' and 'not falling' at 100, and 'not able to' go past 200; precise wording/meaning is incomplete without audio.  _(src: jGIOQgidfAw)_
@@ -1651,6 +1691,8 @@
 - Ends with 'Check Out the Related Video' promo card.  _(src: kHysJTpsid8)_
 - Audio not available; content reconstructed from burned-in Hinglish captions.  _(src: KOqbBGP4_nc)_
 - General life motivation, not trading-specific; no market, chart or rule shown.  _(src: KOqbBGP4_nc)_
+- Gap below candle 1 and close above candle 1 open are read from the drawing, not stated in the caption; candle 3 close drawn slightly above candle 1 open.  _(src: kQzxPfL_YQU)_
+- 'Downtrend' is not defined; body/wick sizes not quantified; middle candle colour (green) may not matter.  _(src: kQzxPfL_YQU)_
 - Frames only; audio not available, so bearish/bullish meaning, trend context and trade rules are not confirmed.  _(src: L02muS6W6VM)_
 - 'Very similar highs' tolerance and 'strong shift in momentum' are not quantified.  _(src: L02muS6W6VM)_
 - Audio not available; RSI threshold, RSI period and exits not shown.  _(src: lacdrZUn-tY)_
@@ -1678,6 +1720,9 @@
 - Stop-loss buffer amounts are in gold $ points and given ad hoc.  _(src: mb0AeY9YyPg)_
 - Win-rate claims (8/10 vs 6/10) are illustrative statements, not backtested.  _(src: mb0AeY9YyPg)_
 - Contains broker promotion (account opening for Zoom classes/VIP trades) and a claim of making $1 lakh on a live stream.  _(src: mb0AeY9YyPg)_
+- Frames only; audio not available, so trade rules are missing.  _(src: mbe5QvhHncc)_
+- Both candles drawn red, but caption says they can be any basic candles.  _(src: mbe5QvhHncc)_
+- Trend context for 'continuation' is not defined.  _(src: mbe5QvhHncc)_
 - Audio not available; content from whiteboard drawings and burned-in Hinglish captions only.  _(src: mlrWUBI_Bp8)_
 - No stop-loss, target, timeframe or candle-size definitions are visible.  _(src: mlrWUBI_Bp8)_
 - The breakout of the sideways box (01:01-01:10, captions 'buy karna hai kya?', 'ho buy but make', '4-4 touch upar', 'isko bolenge') includes a drawn candle with red and green and green wavy lines along both box edges; the rule being made is unclear without audio.  _(src: mlrWUBI_Bp8)_
@@ -1697,6 +1742,8 @@
 - Stop-loss placement and target come only from the diagram; no target rule or risk-reward ratio is stated.  _(src: Mu5LM_akbrI)_
 - Example charts are illustrative animations (NIFTY 50 15m/5m labels), not documented real trades.  _(src: Mu5LM_akbrI)_
 - Ends with promotion for a 'Super Trades' channel.  _(src: Mu5LM_akbrI)_
+- Wick and body sizes are not quantified; 'end of the downtrend' is not defined.  _(src: N-Vo-lQyBl0)_
+- Body drawn green; whether colour matters is not stated on screen.  _(src: N-Vo-lQyBl0)_
 - Audio not available; content from text cards and burned-in captions only.  _(src: N1arMmZpS2M)_
 - No chart, setup, entry, stop or target shown; terms (order blocks, breaker, mitigation) are named but not defined on screen.  _(src: N1arMmZpS2M)_
 - Promotional ending: prop firm 'Funded Friday' ($5K one-step challenge, $70 fee, 80% split, 10% target, 3% daily loss, 6% max drawdown, up to 1:100 leverage) with discount code; these are product terms, not trading rules.  _(src: N1arMmZpS2M)_
@@ -1759,6 +1806,8 @@
 - Audio not available; only fragmentary one-to-three word captions are visible, so the actual argument is unknown.  _(src: pdIYcSNLMaE)_
 - No trading charts or rules; mostly faces and generic AI/stock images (cartoon, banknote, trader at monitors).  _(src: pdIYcSNLMaE)_
 - Ends with a 'Follow for more! @anishsinghthakur' / Booming Bulls Academy card (promotional).  _(src: pdIYcSNLMaE)_
+- Downtrend is not defined or quantified on screen.  _(src: pKjubyD6Y6Q)_
+- Diagram only (bodies drawn without wicks); no real chart example or performance evidence.  _(src: pKjubyD6Y6Q)_
 - Audio not available; rules taken from drawn necklines and red/green trade boxes only.  _(src: PKVViULXzvU)_
 - Exact stop distance, target size, timeframe, confirmation (close vs wick) and pattern tolerances are not shown.  _(src: PKVViULXzvU)_
 - Charts are stylised/animated, not real instruments.  _(src: PKVViULXzvU)_
@@ -1774,6 +1823,8 @@
 - Audio not available; rules inferred only from drawn zones, trendline, position tool and positions panel.  _(src: Q3yz3jpf3a8)_
 - Exact entry trigger, how the zone and trendline are drawn, and how the three losing entries relate to the setup are not visible.  _(src: Q3yz3jpf3a8)_
 - Mostly a profit showcase; profit figure is in account currency shown on the panel and unverified.  _(src: Q3yz3jpf3a8)_
+- The black line is drawn at about the middle of the red body; an exact 50% rule is not written on screen.  _(src: QgW2EmAMCmA)_
+- Downtrend is not defined; diagram only, no real chart example or performance evidence.  _(src: QgW2EmAMCmA)_
 - Primarily a promo for a long-form masterclass video; the chart example is a brief teaser with no entry/stop rules.  _(src: qHXvKjr9APE)_
 - Hindi Whisper speech is garbled at [00:12-00:17] (possibly 'order block' / 'support' in brackets) and has no transcription for [00:17.5-00:47.6], which covers the whole chart drawing; that part relies on burned-in captions and frames.  _(src: qHXvKjr9APE)_
 - VAL and profile are drawn by hand; exact volume-profile settings not shown.  _(src: qHXvKjr9APE)_
@@ -1827,6 +1878,8 @@
 - Ends with promo for 'Learn Investing 2026' video.  _(src: Sa8q2sY8174)_
 - Audio not available; any question/answer is spoken only.  _(src: sDHm3ysfw-k)_
 - Entertainment/promo clip with no visible trading content.  _(src: sDHm3ysfw-k)_
+- Containment of the middle candles within the first candle's range and the final close below bar1 close are read from the drawing, not stated in the caption.  _(src: SfdhuRLpT3Q)_
+- 'Long' and 'shorter' are not quantified; trend not defined.  _(src: SfdhuRLpT3Q)_
 - Examples are on-screen in a PDF; specific example dates (e.g. '4 June 2026' as captioned, 6 October) not verifiable from transcript.  _(src: T04vDiuAG4w)_
 - Stop-loss rule never explicitly stated.  _(src: T04vDiuAG4w)_
 - Promotes broker (account opening for free VIP Telegram, brokerage pool, laptop giveaway) and Telegram channel.  _(src: T04vDiuAG4w)_
@@ -1857,6 +1910,10 @@
 - No audio; caption 'Trading is RISKY but......' implies a risk/reward message that is not visible.  _(src: tp7JlCvO-no)_
 - Chart long box labels (target ~5.3%, stop <1%, RR ~5) are blurry and approximate.  _(src: tp7JlCvO-no)_
 - Content is result display and channel promotion; no entry/exit rules.  _(src: tp7JlCvO-no)_
+- Frames only; audio not available. Most of the video is face-to-camera, so the full reasoning is missing.  _(src: TtboAdRE3hY)_
+- 'Consolidation', 'pullback' and 'overextends' are not quantified.  _(src: TtboAdRE3hY)_
+- The example chart is a generic animation with no symbol, timeframe or prices; the purpose of the yellow 'Target' line is unclear without audio.  _(src: TtboAdRE3hY)_
+- No explicit alternative entry (e.g. retest) is shown on screen.  _(src: TtboAdRE3hY)_
 - Promotional teaser; the actual strategy is deferred to a related video.  _(src: tTtwhV2u5Kg)_
 - Chart symbol is not legible; trade examples show only the outcome boxes, not why the entry was taken.  _(src: tTtwhV2u5Kg)_
 - Charts are dated May 2026; displayed trades are selected winners.  _(src: tTtwhV2u5Kg)_
@@ -1866,6 +1923,8 @@
 - Short-side use at VAH is not shown.  _(src: TvWTYw5nONI)_
 - FRVP volume-at-price can only be approximated from OHLCV bars.  _(src: TvWTYw5nONI)_
 - 01:02 onward promotes the 'Market Genius' app and 'Direct Trades' VIP signals (Nasdaq, gold, BTC, USOIL posts); results shown are unverified.  _(src: TvWTYw5nONI)_
+- Unlike the other patterns in this series, the caption does not say it must follow a downtrend.  _(src: TWjjBqtpXRg)_
+- Whether candle 2 must engulf the full range or only the body is not stated; drawing shows bodies only, no wicks.  _(src: TWjjBqtpXRg)_
 - Audio not available; the meaning of the two candle icons (full-body vs long-lower-wick) and the trading rule are not visible.  _(src: u-hGa87NL8E)_
 - The stop-hunt chart is a schematic animation with no instrument, timeframe or entry/stop/target labels.  _(src: u-hGa87NL8E)_
 - Rule in strategies is reconstructed from the animation only; parameters are not given.  _(src: u-hGa87NL8E)_
@@ -2054,6 +2113,9 @@
 - 'X' next to 'Sharp fall level' may mean that level is rejected; not confirmed without audio.  _(src: BByidbsPEEI)_
 - No entry trigger, stop-loss or target rule is written; the sketch only shows the expected price path.  _(src: BByidbsPEEI)_
 - Single cherry-picked example on 1-minute gold.  _(src: BByidbsPEEI)_
+- Frames only; audio not available. The topic seems to be commentary (podcast controversy, money, years), but this cannot be confirmed without audio.  _(src: byVvT25d-SU)_
+- Title promises a breakout strategy, but no chart, level or trading rule is shown anywhere in the video.  _(src: byVvT25d-SU)_
+- Captions ('ka', 'pais', 'a nhi hota', 'Jayega') are Hindi fragments and do not form a rule.  _(src: byVvT25d-SU)_
 - Audio not available and no captions; trade rules inferred from sketches only.  _(src: cIJgPj7Dhtc)_
 - Handwritten labels partly illegible (RR label near target arrow, 'S - 1..' note).  _(src: cIJgPj7Dhtc)_
 - [00:07] board shows '(1 Jan - 2027)', a crossed-out amount and '1 month', apparently an offer/promo unrelated to the strategy.  _(src: cIJgPj7Dhtc)_
@@ -2075,6 +2137,10 @@
 - Sketches are ambiguous: one path shows price bouncing into the target then falling below the box; it is unclear whether this is the favoured or the failure scenario.  _(src: EwtqjsJSe1I)_
 - Position box has no visible stop/target numbers.  _(src: EwtqjsJSe1I)_
 - Measured pullback values (-0.14% to -0.18%) are descriptive measurements, not a stated rule.  _(src: EwtqjsJSe1I)_
+- Frames only; audio not available, so the explanation of each point is missing.  _(src: feiV_HtpG-Q)_
+- The handwritten notes from 00:44 onward (amounts, arrows, words like 'GOT', 'need', '1 Cr') are mostly illegible and are not recorded as rules.  _(src: feiV_HtpG-Q)_
+- No chart setup or trade rule is shown; the chart is only a writing background.  _(src: feiV_HtpG-Q)_
+- Ends with a promo for the speaker's 'GOT' program and Stock Learners social accounts.  _(src: feiV_HtpG-Q)_
 - Frames only; audio not available. No entry, stop-loss or target rule is shown; the role of each line is inferred from where it is drawn.  _(src: gERFBOAiTh4)_
 - Meaning of 'pov destiny' label and the handwritten 'St' mark is not explained on screen.  _(src: gERFBOAiTh4)_
 - Not testable as a strategy without entry and stop rules.  _(src: gERFBOAiTh4)_
@@ -2089,6 +2155,9 @@
 - Position box appears to be placed after the move (box starts around 22:30), so it may be illustrative rather than a live trade.  _(src: iQVScfMkweU)_
 - Entry and stop rules are not readable or stated.  _(src: iQVScfMkweU)_
 - Single example on 1-minute gold; the middle-line pullback scenario is a drawn projection, not a shown outcome.  _(src: iQVScfMkweU)_
+- Frames only; audio not available. The whiteboard notes (60 sec, (60+30)/2, 200, 25, 9) are fragments of an explanation that cannot be reconstructed without audio.  _(src: ival0cWJFhA)_
+- No explicit EMA crossover, touch or trend rule is written on screen.  _(src: ival0cWJFhA)_
+- Video description promotes offshore broker affiliate codes, a referral app and a paid mentorship.  _(src: ival0cWJFhA)_
 - Audio not available; rules reconstructed from chart drawings only. No burned-in captions besides the title banner.  _(src: K_BbhZoUM7c)_
 - Meaning of the X drawn on the BTC chart (00:00) is not explained on screen.  _(src: K_BbhZoUM7c)_
 - Exact entry trigger, whether a close back inside the level is required, and target choice are not stated.  _(src: K_BbhZoUM7c)_
@@ -2324,6 +2393,11 @@
 - Entry came near the top of the breakout and sat in a large drawdown; adding to a losing position is visible but not explained.  _(src: 1qvDjEFpHiE)_
 - Relationship between the first range chart (two pink zones) and the breakout trade is unclear.  _(src: 1qvDjEFpHiE)_
 - Single trade; persistent 'Full video on YouTube' promo banner.  _(src: 1qvDjEFpHiE)_
+- Frames only; audio not available, so the reason for entry, stop and exit is unknown.  _(src: 3ZiURi-UFMg)_
+- The moving average types and lengths are not labelled.  _(src: 3ZiURi-UFMg)_
+- Only the second trade (21700 PUT) is shown on the chart; the first (21800 PUT) appears only in the order book and P&L table.  _(src: 3ZiURi-UFMg)_
+- Profit screenshots are a single winning day and say nothing about the method's win rate.  _(src: 3ZiURi-UFMg)_
+- Overlays say 'Full video on YouTube' and 'educational purpose only'; ends with Telegram, YouTube and WhatsApp promo.  _(src: 3ZiURi-UFMg)_
 - Audio not available; the strategy is presumably explained verbally.  _(src: 6HMQaVlXgEA)_
 - Chart on laptop is too small/blurry to read instrument, timeframe, levels or the meaning of the shaded box and red line.  _(src: 6HMQaVlXgEA)_
 - '3.38lakh' profit claim is only a caption; not verifiable from frames.  _(src: 6HMQaVlXgEA)_
@@ -2463,6 +2537,10 @@
 - Audio not available; 'small risk' is claimed in the title but no stop is shown.  _(src: TSJKiefX1p0)_
 - Day includes a -96,172.50 losing trade not explained.  _(src: TSJKiefX1p0)_
 - Timeframe and EMA lengths not readable; zones hand-drawn.  _(src: TSJKiefX1p0)_
+- Frames only; audio not available, so the entry trigger and zone logic are unknown.  _(src: urM9bzeHbrg)_
+- Chart numbers on the shorts are low resolution; stop/target sizes and the risk/reward ratio are approximate readings.  _(src: urM9bzeHbrg)_
+- At 00:21-00:30 the short put briefly shows an open loss before working; how this was managed is not explained.  _(src: urM9bzeHbrg)_
+- One winning trade; no evidence of win rate.  _(src: urM9bzeHbrg)_
 - Audio not available, but the visuals are purely a before/after lifestyle story; no charts, levels or rules appear.  _(src: VYIn8xBCqJo)_
 - Implied message that trading led to wealth is promotional and unverified.  _(src: VYIn8xBCqJo)_
 - Audio not available; rule reconstructed from chart visuals and title only.  _(src: xMuD2ueoN-8)_
