@@ -124,6 +124,7 @@ JOBS = [
 ]
 
 # long-running child processes kept alive: name, argv, log file, process marker, re-check hours after a clean finish
+NORMAL_PRIORITY = {"shorts_audio"}
 VIDEOS_PER_DAY = os.getenv("VIDEOS_PER_DAY", "100")     # ~1.5 MB per Short -> ~150 MB/day (internet is mobile data)
 SERVICES = [
     ("web_dashboard", [PY, "-m", "uvicorn", "app.main:app", "--app-dir", str(ROOT / "backend"), "--host", "127.0.0.1",
@@ -220,7 +221,9 @@ def ensure_services(children: dict) -> None:
             s["backoff_until"] = time.time() + 120          # crash: no restart loop faster than every 2 min
         out = open(LOGS / logname, "a", encoding="utf-8")
         # below-normal CPU priority: the user's other projects on this PC keep precedence
-        flags = (subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS) if os.name == "nt" else 0
+        # (user choice 2026-11-29: local Whisper runs at normal priority, everything else below normal)
+        prio = 0 if name in NORMAL_PRIORITY else subprocess.BELOW_NORMAL_PRIORITY_CLASS
+        flags = (subprocess.CREATE_NO_WINDOW | prio) if os.name == "nt" else 0
         children[name] = subprocess.Popen(argv, cwd=str(ROOT), stdout=out, stderr=subprocess.STDOUT, creationflags=flags,
                                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         s.update(running=True, pid=children[name].pid, started=datetime.now(timezone.utc).isoformat())
