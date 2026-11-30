@@ -20,6 +20,15 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 VDIR = ROOT / "data" / "knowledge" / "visual"
+# Netscape-format YouTube cookies exported from the user's browser (gitignored). Used when present,
+# so YouTube treats downloads as a signed-in user instead of answering "confirm you're not a bot".
+COOKIES_FILE = ROOT / "youtube_cookies.txt"
+
+
+def _with_cookies(opts: dict) -> dict:
+    if COOKIES_FILE.exists() and COOKIES_FILE.stat().st_size > 0:
+        opts["cookiefile"] = str(COOKIES_FILE)
+    return opts
 
 
 def video_id(s: str) -> str:
@@ -33,7 +42,7 @@ def download(vid: str, out: Path, max_h: int) -> dict:
         "format": f"bv*[height<={max_h}][ext=mp4]/bv*[height<={max_h}]/b[height<={max_h}]/bv*/b",
         "outtmpl": str(out / "video.%(ext)s"), "quiet": True, "no_warnings": True,
     }
-    with yt_dlp.YoutubeDL(opts) as y:
+    with yt_dlp.YoutubeDL(_with_cookies(opts)) as y:
         info = y.extract_info(f"https://www.youtube.com/watch?v={vid}", download=True)
     return {"id": vid, "title": info.get("title"), "channel": info.get("channel"),
             "duration": info.get("duration"), "description": (info.get("description") or "")[:1500]}
@@ -90,7 +99,7 @@ def sheets(fdir: Path, out: Path, per: int = 6, cols: int = 3, cell_w: int = 420
 
 def download_audio(vid: str, out: Path) -> Path:
     opts = {"format": "ba[ext=m4a]/ba/b", "outtmpl": str(out / "audio.%(ext)s"), "quiet": True, "no_warnings": True}
-    with yt_dlp.YoutubeDL(opts) as y:
+    with yt_dlp.YoutubeDL(_with_cookies(opts)) as y:
         y.download([f"https://www.youtube.com/watch?v={vid}"])
     return next(out.glob("audio.*"))
 

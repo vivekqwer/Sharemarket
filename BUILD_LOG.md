@@ -118,3 +118,9 @@
 - Session restart mid-batch: unfinished rounds trimmed to missing videos and relaunched (no duplicates).
 - Notable new testable rules: 9/15 EMA steep cross (NIFTY 5m), NIFTY+BANKNIFTY same-candle level break after 10:00, flag/ascending-triangle 5m breakouts, liquidity sweep below equal lows, Type-2 range FVG retest, third-touch level entry.
 - System ideas collected: daily max-loss kill switch, news-calendar filter + news-bar slippage, STT hike (fut 0.05%, opt 0.15%), NSE 3:30 closing auction / F&O till 3:40.
+
+## 2026-11-30 — learning progress + cookies support
+- 1,019/3,522 videos learned (boomingbulls 848, gautammjhaa 59, learner_gautammm 37, thetraderoomsss 75); 577 rules, 346 testable. Rounds up to 201 merged.
+- Workers started from a Claude session were found SUSPENDED after that session ended; restarted via scheduled task `TradeSignalWorkers`.
+- YouTube bot-block ("Sign in to confirm you're not a bot") now hits most frame downloads. `--cookies-from-browser edge` fails (DPAPI / app-bound encryption).
+- learning/visual.py: uses `youtube_cookies.txt` (project root, gitignored) for video + audio downloads when the file exists. Waiting on the user to export it from Edge.

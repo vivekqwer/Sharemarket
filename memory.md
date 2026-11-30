@@ -75,6 +75,11 @@
 - Gotcha (2026-11-30): workers started from a Claude session (Start-Process) get SUSPENDED when that Claude session
   ends (all threads "Suspended", status.json stops updating). Fix: Stop-Process only the Sharemarket worker scripts,
   then `Start-ScheduledTask TradeSignalWorkers` (runs outside the Claude session). Always start workers via the task.
+- Cookies (2026-11-30): user offered Edge. `--cookies-from-browser edge` FAILS ("Failed to decrypt with DPAPI",
+  app-bound encryption, yt-dlp issue 10927); no Firefox installed. Route: user exports youtube.com cookies from Edge
+  with a cookies.txt extension to D:\Sharemarket\youtube_cookies.txt (gitignored). learning/visual.py and
+  data_pipeline/youtube.py both use that file automatically when present. Advise a secondary Google account.
+  Do not try player-client spoofing to dodge the bot check.
 - 2026-11-29 22:45: YouTube now bot-blocks frame downloads too ("Sign in to confirm you're not a bot", ~60% fail).
   User chose option 2: keep running slowly as-is (no WiFi change, no cookies). 817/3522 learned at that point.
 - Caveat: make_rounds.py marks videos as claimed when it writes round files. If a session stops before launching
