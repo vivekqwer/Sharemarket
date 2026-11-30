@@ -70,6 +70,10 @@
 - USER ORDER (2026-11-29 23:45): everything learned must become dashboard FUNCTIONALITY, all in one place, implemented
   properly (not just a list). After learning: backtest each testable rule vs matched random, wire only proven ones into
   signals/alerts; risk tools (position sizer, daily kill switch, news/CPI filter, STT costs), knowledge browser per channel.
+- BACKTEST FINDING (2026-11-30): coded + tested the newly-learned patterns (engulfing, pin bar, star3, fvg_retest,
+  fake_breakout, inside_bar_breakout, + trend-filtered variants) in learning/strategies.py. On NSE(473)+US(499) daily,
+  NONE beat random. SGX(30) "wins" are noise (contradicted by the big samples). Only weekly_200ma_touch and intraday
+  index sweep hold. => dashboard signals must use ONLY backtest-passing strategies, never raw video patterns.
 - USER SPEC (2026-11-30): main screen = type a share name -> system checks ALL parameters + all learned knowledge ->
   tells in real time WHEN to buy / WHEN to sell (entry, stop, targets, reason). Builds on research/engine.py.
 - Gotcha (2026-11-30): workers started from a Claude session (Start-Process) get SUSPENDED when that Claude session
