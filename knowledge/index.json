@@ -3255,6 +3255,34 @@
   "usefulness": 3
  },
  {
+  "name": "Gold 11:30-12:30 range Fibonacci entry levels",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "15m"
+  ],
+  "indicators": [
+   "Fibonacci retracement/extension"
+  ],
+  "concepts": [
+   "time-window range",
+   "fib extension breakout",
+   "session high/low"
+  ],
+  "setup": "On Gold (XAUUSD) intraday, mark the HIGH and LOW of the price range formed between 11:30 and 12:30 (session time, likely IST). Apply the Fibonacci tool across that high-low range.",
+  "entry": "Two projected levels from the fib: 'Bearish Entry Level' at fib -1 (above the range) = sell trigger; 'Bullish Entry Level' at fib 2 (below the range) = buy trigger. Example executed a SELL when price reached the upper (-1) level.",
+  "stop_loss": "Not stated numerically; drawn only as a zone above the sell entry on the chart.",
+  "target": "Not stated numerically; shown as a lower zone ('TARGET HIT'); app feed mentions multiple targets ('First Target', '2nd Target'). Exact RR not given.",
+  "filters": "Time filter: range is defined strictly by the 11:30-12:30 window; levels are only valid once that window closes.",
+  "testable": true,
+  "code_hint": "window = bars with time in [11:30,12:30]; H=max(high), L=low=min(low), R=H-L; with fib drawn 0=H,1=L: bearish_level = H + R (fib -1), bullish_level = L - R (fib 2). After 12:30, SELL when price touches bearish_level, BUY when price touches bullish_level. Target/stop undefined by OHLCV alone -> would need assumed RR; backtest with e.g. stop = 0.5R, targets at intermediate fib levels.",
+  "claimed_performance": "Implied wins via app posts 'Hope we made money together', 'First/2nd Target Hit'; no win-rate or verified stats shown.",
+  "timestamp": "[00:35]",
+  "source": "boomingbulls__BIH0cG948gg",
+  "source_title": "Gold #trading",
+  "usefulness": 3
+ },
+ {
   "name": "Double bottom long at second-bottom rejection",
   "style": "intraday",
   "timeframes": [
@@ -4140,6 +4168,31 @@
   "source": "boomingbulls__Dturyxk-2mw",
   "source_title": "Learn The Tools That Real Traders Actually Use 📈",
   "usefulness": 3
+ },
+ {
+  "name": "Gold (XAU/USD) scaled short managed with a risk calculator",
+  "style": "intraday",
+  "timeframes": [
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "scaling into shorts",
+   "fixed risk per trade via risk calculator",
+   "stop-loss exits"
+  ],
+  "setup": "A 'Sell in Gold' plan is broadcast; price shown spiking up into a marked zone before shorting.",
+  "entry": "Multiple XAU/USD sell entries layered around 4,075-4,471 price area (several open sell tickets at different prices shown).",
+  "stop_loss": "Set via the platform's Risk calculator (Stop Loss field); several closed trades show 'Stop Loss' as the close reason.",
+  "target": "Take Profit field in risk calculator; specific numeric TP not clearly stated on screen.",
+  "filters": "Prop-firm live account; multi-asset desk (forex, commodities, US indices/stocks).",
+  "testable": false,
+  "code_hint": "Entry trigger (the Gold short) and exact SL/TP distances are not specified numerically; discretionary multi-entry management, not reproducible from OHLCV.",
+  "claimed_performance": "Closed-trade panel shows mixed outcomes (e.g., +554.92, -45.47, -75.92, -6.33) and a total P&L around +58,366 USD; another panel ~+11,898 USD across Nov 21-Dec 2 trades.",
+  "timestamp": "[00:35]",
+  "source": "boomingbulls__dwckTrpJ7IE",
+  "source_title": "Live Trading at the Trading Floor!",
+  "usefulness": 1
  },
  {
   "name": "Short the retest of a prior multi-touch high zone",
@@ -9512,6 +9565,57 @@
   "timestamp": "[00:00]-[00:49]",
   "source": "boomingbulls__rYSU3VC_lZc",
   "source_title": "You don’t always need to pyramid to make more from a trade. #trading",
+  "usefulness": 2
+ },
+ {
+  "name": "NIFTY swing short on red candle breaking below marked zone",
+  "style": "swing",
+  "timeframes": [
+   "15m",
+   "1h"
+  ],
+  "indicators": [],
+  "concepts": [
+   "supply/resistance zone",
+   "breakdown confirmation",
+   "candle close below zone"
+  ],
+  "setup": "Price trades up into a pre-marked horizontal supply/resistance zone (purple line on NIFTY DEC FUT / spot chart).",
+  "entry": "Sell/short entry when a strong red candle closes below the marked zone. Channel's stated NIFTY swing levels: Entry 26069.",
+  "stop_loss": "SL 26205.75 (above the marked zone).",
+  "target": "Target 1 25927, Target 2 25824, Target 3 25709. Book 1/3 at Target 1 and shift SL to breakeven to make the trade risk-free.",
+  "filters": "Minimum capital stated: without hedge 2.5L+, with hedge 1.5L+. Keep NIFTY DEC FUT on watchlist. Described as high reward-low winrate.",
+  "testable": true,
+  "code_hint": "Define resistance zone from prior swing highs; short when a candle closes below zone low after tagging the zone; SL above zone; TP1/TP2/TP3 at fixed point distances; move SL to BE after TP1. Exact zone definition is visual/discretionary, so results approximate.",
+  "claimed_performance": "Screenshots claim NIFTY Target 1 Hit (140+ points running), then 'Heading towards Target 2', then 'Final Target Hit'; SBIN Target 1 Hit. Broker screens show +11,54,940 and +75,723.75 total P&L.",
+  "timestamp": "[00:56]",
+  "source": "boomingbulls__ryXnt77BQyM",
+  "source_title": "Stock Market #trading learnings",
+  "usefulness": 2
+ },
+ {
+  "name": "SBIN swing short on red candle below zone",
+  "style": "swing",
+  "timeframes": [
+   "15m",
+   "1h"
+  ],
+  "indicators": [],
+  "concepts": [
+   "supply/resistance zone",
+   "breakdown confirmation"
+  ],
+  "setup": "SBIN trades up into a marked zone.",
+  "entry": "Short entry if a good red candle forms/closes below the marked zone.",
+  "stop_loss": "Not shown numerically; implied above the zone.",
+  "target": "Book partial profits at Target 1 and shift SL to breakeven; exact SBIN target levels not shown.",
+  "filters": "Same channel risk-management note as the NIFTY call.",
+  "testable": false,
+  "code_hint": "Levels not fully specified on screen; zone is discretionary.",
+  "claimed_performance": "Screenshot claims SBIN Swing Target 1 Hit.",
+  "timestamp": "[00:54]",
+  "source": "boomingbulls__ryXnt77BQyM",
+  "source_title": "Stock Market #trading learnings",
   "usefulness": 2
  },
  {

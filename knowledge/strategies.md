@@ -1,6 +1,6 @@
 # Strategy Knowledge Base
 
-Extracted from 1123 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 1136 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
 ## Liquidity Sweep (33)
 ### Gold London-high liquidity sweep into bearish FVG short (Negative RRR)
@@ -2668,6 +2668,55 @@ Extracted from 1123 transcripts. Claims are hypotheses until backtested (see `kn
 - **Claimed:** One example shown: +5.10% bounce in 15 daily bars from the 3,509 level (02:58-03:10).
 - **Source:** [How Price Action Actually Works | Deep Explanation #trading ](https://www.youtube.com/watch?v=gYD-3OP6GMw) [00:00-03:10]
 
+## Supply/Resistance Zone (4)
+### NIFTY swing short on red candle breaking below marked zone
+- **Style / TF:** swing · 15m, 1h
+- **Indicators / concepts:** supply/resistance zone, breakdown confirmation, candle close below zone
+- **Setup:** Price trades up into a pre-marked horizontal supply/resistance zone (purple line on NIFTY DEC FUT / spot chart).
+- **Entry:** Sell/short entry when a strong red candle closes below the marked zone. Channel's stated NIFTY swing levels: Entry 26069.
+- **Stop loss:** SL 26205.75 (above the marked zone).
+- **Target:** Target 1 25927, Target 2 25824, Target 3 25709. Book 1/3 at Target 1 and shift SL to breakeven to make the trade risk-free.
+- **Filters:** Minimum capital stated: without hedge 2.5L+, with hedge 1.5L+. Keep NIFTY DEC FUT on watchlist. Described as high reward-low winrate.
+- **Testable:** True — Define resistance zone from prior swing highs; short when a candle closes below zone low after tagging the zone; SL above zone; TP1/TP2/TP3 at fixed point distances; move SL to BE after TP1. Exact zone definition is visual/discretionary, so results approximate.
+- **Claimed:** Screenshots claim NIFTY Target 1 Hit (140+ points running), then 'Heading towards Target 2', then 'Final Target Hit'; SBIN Target 1 Hit. Broker screens show +11,54,940 and +75,723.75 total P&L.
+- **Source:** [Stock Market #trading learnings](https://www.youtube.com/watch?v=ryXnt77BQyM&t=56s) [00:56]
+
+### SBIN swing short on red candle below zone
+- **Style / TF:** swing · 15m, 1h
+- **Indicators / concepts:** supply/resistance zone, breakdown confirmation
+- **Setup:** SBIN trades up into a marked zone.
+- **Entry:** Short entry if a good red candle forms/closes below the marked zone.
+- **Stop loss:** Not shown numerically; implied above the zone.
+- **Target:** Book partial profits at Target 1 and shift SL to breakeven; exact SBIN target levels not shown.
+- **Filters:** Same channel risk-management note as the NIFTY call.
+- **Testable:** False — Levels not fully specified on screen; zone is discretionary.
+- **Claimed:** Screenshot claims SBIN Swing Target 1 Hit.
+- **Source:** [Stock Market #trading learnings](https://www.youtube.com/watch?v=ryXnt77BQyM&t=54s) [00:54]
+
+### NIFTY short on red candle below marked zone after opening spike
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** supply/resistance zone, opening spike rejection, red candle confirmation below zone, two targets, partial profit and stop to breakeven
+- **Setup:** A horizontal zone is pre-marked above the previous session's price (blue line on the laptop chart, purple band on the Telegram charts). At the open (Mon 01 Dec '25) NIFTY spikes up into/through the zone and falls back.
+- **Entry:** Telegram text: 'NIFTY - Sell Entry might come if we get a good red candle below the zone.' followed by 'NIFTY - Entry activated'. On the chart the short-position tool starts at about 09:25 just below the blue line after the rejection candles.
+- **Stop loss:** Red box above the entry extending above the blue zone line to roughly the opening spike high; price not readable.
+- **Target:** Two targets marked on the Telegram chart. Messages: 'TARGET 1 HIT - Book some partial profits and shift your SL to breakeven to make this trade risk free now', then 'Heading towards TARGET 2', then 'Final Target Hit - Book your profits'. On the laptop chart the green target box is visibly larger than the red stop box (roughly 1.4:1) and is reached around 11:55.
+- **Filters:** Entry only if a 'good' red candle forms below the zone (size not defined). Trade taken in the first 15 minutes after the open.
+- **Testable:** False — Zone construction is not shown, so not codable as-is. Proxy: zone = prior-day high band (or first-candle high); if price trades into zone after open and a bearish candle with body > k*ATR closes below zone low -> short at close; sl = session high; tp1 = 1R (close half, sl to entry); tp2 = ~1.4-2R.
+- **Claimed:** Broker screen for the day: NIFTY 2nd DEC 26400 PE +1,03,203.75, NIFTY 9th DEC 24600 PE +11.25, NIFTY DEC FUT -23,385.00, Total P&L +79,830.00 (single day, no win-rate claim).
+- **Source:** [Trading Skill Set!! #trading](https://www.youtube.com/watch?v=wFRofNAwXAo) [01:07]-[01:40]
+
+### Rejection at resistance zone + trendline, buy put on 1m support break
+- **Style / TF:** scalping · 5m, 1m
+- **Indicators / concepts:** two moving averages (settings not shown), supply/resistance zone, rising trendline, support break, option buying
+- **Setup:** 5m NIFTY futures: price rallies into an upper pink resistance zone that coincides with a rising trendline; red candles appear at the zone.
+- **Entry:** 1m NIFTY futures: price drops below a small shaded support zone (~21,650-21,655) and below the moving averages; buy the NIFTY 21700 PUT (near ATM).
+- **Stop loss:** Not stated; a horizontal line on the put chart near 176.60 sits under the entry line at ~182.90 (likely stop, not confirmed).
+- **Target:** Not stated; exits were roughly 8-9 option points per trade (199.09 vs 190.76; 192.04 vs 182.88).
+- **Filters:** Morning session (title 'Morning quick scalp').
+- **Testable:** False — Zones and trendline are hand-drawn; no rule for drawing them or for exit is given. Approximation: on 5m, high touches prior swing-high zone and closes red; then on 1m, close < recent consolidation low and close < both MAs -> short NIFTY / long put proxy; exit at fixed points (undefined).
+- **Claimed:** Two winning put trades shown: +29,985 and +33,000, total +62,985 (3,600 qty).
+- **Source:** [Morning quick scalp 🔥🔥#banknifty #nifty #intradaytrading #sharemarket #stockmarket](https://www.youtube.com/watch?v=cBJ9iXA8h7M) [00:00]-[00:28]
+
 ## Liquidity Levels (4)
 ### Post-fall pause levels with sweep-and-retest (visual only)
 - **Style / TF:** intraday · 1m
@@ -3609,6 +3658,31 @@ Extracted from 1123 transcripts. Claims are hypotheses until backtested (see `kn
 - **Claimed:** None
 - **Source:** [Day 51: Rejection Candle Vs Power Candle In Breakouts 📊](https://www.youtube.com/watch?v=mlrWUBI_Bp8) [00:44-01:01]
 
+## Time-Window Range (2)
+### Gold 11:30-12:30 range Fibonacci entry levels
+- **Style / TF:** intraday · 5m, 15m
+- **Indicators / concepts:** Fibonacci retracement/extension, time-window range, fib extension breakout, session high/low
+- **Setup:** On Gold (XAUUSD) intraday, mark the HIGH and LOW of the price range formed between 11:30 and 12:30 (session time, likely IST). Apply the Fibonacci tool across that high-low range.
+- **Entry:** Two projected levels from the fib: 'Bearish Entry Level' at fib -1 (above the range) = sell trigger; 'Bullish Entry Level' at fib 2 (below the range) = buy trigger. Example executed a SELL when price reached the upper (-1) level.
+- **Stop loss:** Not stated numerically; drawn only as a zone above the sell entry on the chart.
+- **Target:** Not stated numerically; shown as a lower zone ('TARGET HIT'); app feed mentions multiple targets ('First Target', '2nd Target'). Exact RR not given.
+- **Filters:** Time filter: range is defined strictly by the 11:30-12:30 window; levels are only valid once that window closes.
+- **Testable:** True — window = bars with time in [11:30,12:30]; H=max(high), L=low=min(low), R=H-L; with fib drawn 0=H,1=L: bearish_level = H + R (fib -1), bullish_level = L - R (fib 2). After 12:30, SELL when price touches bearish_level, BUY when price touches bullish_level. Target/stop undefined by OHLCV alone -> would need assumed RR; backtest with e.g. stop = 0.5R, targets at intermediate fib levels.
+- **Claimed:** Implied wins via app posts 'Hope we made money together', 'First/2nd Target Hit'; no win-rate or verified stats shown.
+- **Source:** [Gold #trading](https://www.youtube.com/watch?v=BIH0cG948gg&t=35s) [00:35]
+
+### 11:30-12:30 Fib range trap-reversal (giveaway winner)
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** Fibonacci (levels 2, 1.62, 1.27, 1, 0.5, 0, -0.62, -1), LuxAlgo Sessions, time-window range, Tokyo-London session overlap, trap (false break), reversal
+- **Setup:** Draw the 'special Fib tool' from the high to the low of the 11:30 AM-12:30 PM range; watch the Tokyo-London overlap that follows.
+- **Entry:** On-screen rule ends with 'TRAP - REVERSAL': schematic shows price pushing beyond the Fib range extreme (trap) and then reversing; trade is entered in the reversal direction. Gold examples show longs at the range low area after a dip and shorts near highs after a push up. Exact trigger candle/level not stated.
+- **Stop loss:** Red stop zone beyond the trap extreme in the examples; exact rule not readable.
+- **Target:** Teal target zone; chart named 'BTC FINAL 1:3' suggests 1:3 risk-reward, and gold example boxes carry risk/reward labels (values not legible).
+- **Filters:** Time window 11:30 AM-12:30 PM for the range; trade during the Tokyo-London overlap (sessions shown as Tokyo 0000-0900, London 0700-1600 in the indicator legend, timezone of settings not confirmed).
+- **Testable:** True — rng_hi/rng_lo = high/low of 5m bars 11:30-12:30; fib(k) = rng_lo + k*(rng_hi-rng_lo) for k in [-1,-0.62,0,0.5,1,1.27,1.62,2]. After 12:30 during overlap window: if low < rng_lo (or < fib(-0.62)) and a later close back > rng_lo -> long, SL = trap low, TP = entry + 3*risk; mirror for shorts above rng_hi. Trap depth and confirmation are assumptions to tune, not stated.
+- **Claimed:** None
+- **Source:** [Giveaway Winner Trading Strategy Revealed! #trading](https://www.youtube.com/watch?v=EmTO1owrs5E) [00:12]-[01:38]
+
 ## Stop Hunt (2)
 ### Liquidity sweep of obvious previous high + reversal
 - **Style / TF:** intraday · 
@@ -4183,31 +4257,6 @@ Extracted from 1123 transcripts. Claims are hypotheses until backtested (see `kn
 - **Testable:** True — res = rolling max(high, n)[1]; breakout = close > res; direct = breakout reached after m consecutive bars with no range compression (e.g. ATR(m) >= k*ATR(n)) and no lower close (no pullback) -> flag breakout as untrusted; n, m, k undefined in video
 - **Claimed:** None
 - **Source:** [How to Identify Fake Breakouts? || Booming Bulls #shorts](https://www.youtube.com/watch?v=TtboAdRE3hY) [00:13]-[00:51]
-
-## Supply/Resistance Zone (2)
-### NIFTY short on red candle below marked zone after opening spike
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** supply/resistance zone, opening spike rejection, red candle confirmation below zone, two targets, partial profit and stop to breakeven
-- **Setup:** A horizontal zone is pre-marked above the previous session's price (blue line on the laptop chart, purple band on the Telegram charts). At the open (Mon 01 Dec '25) NIFTY spikes up into/through the zone and falls back.
-- **Entry:** Telegram text: 'NIFTY - Sell Entry might come if we get a good red candle below the zone.' followed by 'NIFTY - Entry activated'. On the chart the short-position tool starts at about 09:25 just below the blue line after the rejection candles.
-- **Stop loss:** Red box above the entry extending above the blue zone line to roughly the opening spike high; price not readable.
-- **Target:** Two targets marked on the Telegram chart. Messages: 'TARGET 1 HIT - Book some partial profits and shift your SL to breakeven to make this trade risk free now', then 'Heading towards TARGET 2', then 'Final Target Hit - Book your profits'. On the laptop chart the green target box is visibly larger than the red stop box (roughly 1.4:1) and is reached around 11:55.
-- **Filters:** Entry only if a 'good' red candle forms below the zone (size not defined). Trade taken in the first 15 minutes after the open.
-- **Testable:** False — Zone construction is not shown, so not codable as-is. Proxy: zone = prior-day high band (or first-candle high); if price trades into zone after open and a bearish candle with body > k*ATR closes below zone low -> short at close; sl = session high; tp1 = 1R (close half, sl to entry); tp2 = ~1.4-2R.
-- **Claimed:** Broker screen for the day: NIFTY 2nd DEC 26400 PE +1,03,203.75, NIFTY 9th DEC 24600 PE +11.25, NIFTY DEC FUT -23,385.00, Total P&L +79,830.00 (single day, no win-rate claim).
-- **Source:** [Trading Skill Set!! #trading](https://www.youtube.com/watch?v=wFRofNAwXAo) [01:07]-[01:40]
-
-### Rejection at resistance zone + trendline, buy put on 1m support break
-- **Style / TF:** scalping · 5m, 1m
-- **Indicators / concepts:** two moving averages (settings not shown), supply/resistance zone, rising trendline, support break, option buying
-- **Setup:** 5m NIFTY futures: price rallies into an upper pink resistance zone that coincides with a rising trendline; red candles appear at the zone.
-- **Entry:** 1m NIFTY futures: price drops below a small shaded support zone (~21,650-21,655) and below the moving averages; buy the NIFTY 21700 PUT (near ATM).
-- **Stop loss:** Not stated; a horizontal line on the put chart near 176.60 sits under the entry line at ~182.90 (likely stop, not confirmed).
-- **Target:** Not stated; exits were roughly 8-9 option points per trade (199.09 vs 190.76; 192.04 vs 182.88).
-- **Filters:** Morning session (title 'Morning quick scalp').
-- **Testable:** False — Zones and trendline are hand-drawn; no rule for drawing them or for exit is given. Approximation: on 5m, high touches prior swing-high zone and closes red; then on 1m, close < recent consolidation low and close < both MAs -> short NIFTY / long put proxy; exit at fixed points (undefined).
-- **Claimed:** Two winning put trades shown: +29,985 and +33,000, total +62,985 (3,600 qty).
-- **Source:** [Morning quick scalp 🔥🔥#banknifty #nifty #intradaytrading #sharemarket #stockmarket](https://www.youtube.com/watch?v=cBJ9iXA8h7M) [00:00]-[00:28]
 
 ## Change Of Character (2)
 ### CHoCH: break of last lower high, target the next higher lower high
@@ -5220,6 +5269,19 @@ Extracted from 1123 transcripts. Claims are hypotheses until backtested (see `kn
 - **Claimed:** None
 - **Source:** [On what basis do I take a trade?  #trading](https://www.youtube.com/watch?v=dKDQmpvOgQo) [00:05]-[00:19]
 
+## Scaling Into Shorts (1)
+### Gold (XAU/USD) scaled short managed with a risk calculator
+- **Style / TF:** intraday · 15m
+- **Indicators / concepts:** scaling into shorts, fixed risk per trade via risk calculator, stop-loss exits
+- **Setup:** A 'Sell in Gold' plan is broadcast; price shown spiking up into a marked zone before shorting.
+- **Entry:** Multiple XAU/USD sell entries layered around 4,075-4,471 price area (several open sell tickets at different prices shown).
+- **Stop loss:** Set via the platform's Risk calculator (Stop Loss field); several closed trades show 'Stop Loss' as the close reason.
+- **Target:** Take Profit field in risk calculator; specific numeric TP not clearly stated on screen.
+- **Filters:** Prop-firm live account; multi-asset desk (forex, commodities, US indices/stocks).
+- **Testable:** False — Entry trigger (the Gold short) and exact SL/TP distances are not specified numerically; discretionary multi-entry management, not reproducible from OHLCV.
+- **Claimed:** Closed-trade panel shows mixed outcomes (e.g., +554.92, -45.47, -75.92, -6.33) and a total P&L around +58,366 USD; another panel ~+11,898 USD across Nov 21-Dec 2 trades.
+- **Source:** [Live Trading at the Trading Floor!](https://www.youtube.com/watch?v=dwckTrpJ7IE&t=35s) [00:35]
+
 ## Resistance Level (1)
 ### Short the retest of a prior multi-touch high zone
 - **Style / TF:** intraday · 5m (Change interval dialog appears to show 5 minutes; unconfirmed)
@@ -5284,19 +5346,6 @@ Extracted from 1123 transcripts. Claims are hypotheses until backtested (see `kn
 - **Testable:** True — On 1H: range = rolling(high,n).max()-rolling(low,n).min(); consolidation if range < k*ATR after a downtrend. Bullish FVG: low[i] > high[i-2]. Enter long when price retraces into the FVG zone; stop = FVG low - small buffer (~0.17%); target = entry + ~8R. n, k and lower-TF logic not given.
 - **Claimed:** One BTCUSD buy 10.56 lots: +7,096.22 (62,722.95 to 63,394.94, 2026-07-14 11:15 to 12:39); RR 7.93 'All targets smashed'.
 - **Source:** [CPI Data in #trading gold](https://www.youtube.com/watch?v=elf9nd8qpXI) [00:50]-[01:05]
-
-## Time-Window Range (1)
-### 11:30-12:30 Fib range trap-reversal (giveaway winner)
-- **Style / TF:** intraday · 5m
-- **Indicators / concepts:** Fibonacci (levels 2, 1.62, 1.27, 1, 0.5, 0, -0.62, -1), LuxAlgo Sessions, time-window range, Tokyo-London session overlap, trap (false break), reversal
-- **Setup:** Draw the 'special Fib tool' from the high to the low of the 11:30 AM-12:30 PM range; watch the Tokyo-London overlap that follows.
-- **Entry:** On-screen rule ends with 'TRAP - REVERSAL': schematic shows price pushing beyond the Fib range extreme (trap) and then reversing; trade is entered in the reversal direction. Gold examples show longs at the range low area after a dip and shorts near highs after a push up. Exact trigger candle/level not stated.
-- **Stop loss:** Red stop zone beyond the trap extreme in the examples; exact rule not readable.
-- **Target:** Teal target zone; chart named 'BTC FINAL 1:3' suggests 1:3 risk-reward, and gold example boxes carry risk/reward labels (values not legible).
-- **Filters:** Time window 11:30 AM-12:30 PM for the range; trade during the Tokyo-London overlap (sessions shown as Tokyo 0000-0900, London 0700-1600 in the indicator legend, timezone of settings not confirmed).
-- **Testable:** True — rng_hi/rng_lo = high/low of 5m bars 11:30-12:30; fib(k) = rng_lo + k*(rng_hi-rng_lo) for k in [-1,-0.62,0,0.5,1,1.27,1.62,2]. After 12:30 during overlap window: if low < rng_lo (or < fib(-0.62)) and a later close back > rng_lo -> long, SL = trap low, TP = entry + 3*risk; mirror for shorts above rng_hi. Trap depth and confirmation are assumptions to tune, not stated.
-- **Claimed:** None
-- **Source:** [Giveaway Winner Trading Strategy Revealed! #trading](https://www.youtube.com/watch?v=EmTO1owrs5E) [00:12]-[01:38]
 
 ## Risk-Reward Position Tool (1)
 ### Unspecified 'new forex strategy' (position-tool boxes on chart)
