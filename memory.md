@@ -76,9 +76,12 @@
   index sweep hold. => dashboard signals must use ONLY backtest-passing strategies, never raw video patterns.
 - USER SPEC (2026-11-30): main screen = type a share name -> system checks ALL parameters + all learned knowledge ->
   tells in real time WHEN to buy / WHEN to sell (entry, stop, targets, reason). Builds on research/engine.py.
-- Gotcha (2026-11-30): workers started from a Claude session (Start-Process) get SUSPENDED when that Claude session
-  ends (all threads "Suspended", status.json stops updating). Fix: Stop-Process only the Sharemarket worker scripts,
-  then `Start-ScheduledTask TradeSignalWorkers` (runs outside the Claude session). Always start workers via the task.
+- FREEZE FIX (2026-11-30): supervisor + workers kept getting fully SUSPENDED (~hourly, all threads "Suspended",
+  status.json stale) even when task-launched — it was Windows power-throttling (EcoQoS) suspending hidden below-normal
+  background processes. Fix committed in workers/supervisor.py: `_no_throttle(pid)` calls SetProcessInformation
+  (ProcessPowerThrottling, EXECUTION_SPEED off) for the supervisor itself and every child it spawns. If it ever
+  freezes again: Stop-Process the Sharemarket worker scripts, then `Start-ScheduledTask TradeSignalWorkers`. Always
+  start via the task, not Start-Process from a Claude session.
 - Cookies (2026-11-30): user offered Edge. `--cookies-from-browser edge` FAILS ("Failed to decrypt with DPAPI",
   app-bound encryption, yt-dlp issue 10927); no Firefox installed. Route: user exports youtube.com cookies from Edge
   with a cookies.txt extension to D:\Sharemarket\youtube_cookies.txt (gitignored). learning/visual.py and
