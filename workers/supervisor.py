@@ -27,6 +27,37 @@ for p in (ROOT, ROOT / "data_pipeline", ROOT / "learning"):
 
 import psutil  # noqa: E402
 
+
+def _no_throttle(pid: int | None = None) -> None:
+    """Tell Windows NOT to power-throttle (EcoQoS-suspend) this process. Hidden below-normal background
+    processes were being fully suspended by power management, freezing the supervisor/workers. Best-effort."""
+    if os.name != "nt":
+        return
+    try:
+        import ctypes
+        from ctypes import wintypes
+        PROC_POWER_THROTTLING = 4
+        EXECUTION_SPEED = 0x1
+
+        class STATE(ctypes.Structure):
+            _fields_ = [("Version", wintypes.ULONG), ("ControlMask", wintypes.ULONG), ("StateMask", wintypes.ULONG)]
+        k = ctypes.WinDLL("kernel32", use_last_error=True)
+        if pid is None:
+            h = k.GetCurrentProcess()
+            close = False
+        else:
+            h = k.OpenProcess(0x0200, False, pid)   # PROCESS_SET_INFORMATION
+            close = True
+        if not h:
+            return
+        st = STATE(1, EXECUTION_SPEED, 0)            # ControlMask set + StateMask 0 = throttling OFF
+        k.SetProcessInformation(h, PROC_POWER_THROTTLING, ctypes.byref(st), ctypes.sizeof(st))
+        if close:
+            k.CloseHandle(h)
+    except Exception:
+        pass
+
+
 WDIR = ROOT / "data" / "workers"
 WDIR.mkdir(parents=True, exist_ok=True)
 LOGS = ROOT / "logs"
@@ -239,6 +270,7 @@ def ensure_services(children: dict) -> None:
         children[name] = subprocess.Popen(argv, cwd=str(ROOT), stdout=out, stderr=subprocess.STDOUT, creationflags=flags,
                                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         s.update(running=True, pid=children[name].pid, started=datetime.now(timezone.utc).isoformat())
+        _no_throttle(children[name].pid)            # keep Windows from power-suspending this worker
         log(f"SERVICE started {name} pid={children[name].pid}")
     save_status()
 
@@ -272,6 +304,7 @@ def main():
         psutil.Process().nice(psutil.BELOW_NORMAL_PRIORITY_CLASS if os.name == "nt" else 10)
     except Exception:
         pass
+    _no_throttle()                                  # stop Windows power-suspending the supervisor itself
     log(f"supervisor up pid={os.getpid()} helpers={HELPERS} heavy={HEAVY_SLOTS}")
     now = time.time()
     for name, interval, fn, heavy, delay in JOBS:
