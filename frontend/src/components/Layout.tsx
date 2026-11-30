@@ -4,8 +4,10 @@ import { useAuth } from "../auth";
 
 const NAV = [
   { to: "/", label: "Dashboard", icon: "◧" },
+  { to: "/picks", label: "Picks", icon: "✓" },
   { to: "/signals", label: "Signals", icon: "⚡" },
   { to: "/watchlist", label: "Watchlist", icon: "★" },
+  { to: "/track-record", label: "Track record", icon: "◷" },
   { to: "/news", label: "News", icon: "▤" },
   { to: "/knowledge", label: "Knowledge", icon: "◎" },
 ];

@@ -9,6 +9,8 @@ import News from "./pages/News";
 import Watchlist from "./pages/Watchlist";
 import Admin from "./pages/Admin";
 import Knowledge from "./pages/Knowledge";
+import Picks from "./pages/Picks";
+import TrackRecord from "./pages/TrackRecord";
 import { ReactNode } from "react";
 
 function Protected({ children, admin }: { children: ReactNode; admin?: boolean }) {
@@ -25,6 +27,8 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/" element={<Protected><Dashboard /></Protected>} />
+      <Route path="/picks" element={<Protected><Picks /></Protected>} />
+      <Route path="/track-record" element={<Protected><TrackRecord /></Protected>} />
       <Route path="/signals" element={<Protected><Signals /></Protected>} />
       <Route path="/stock/:ticker" element={<Protected><Stock /></Protected>} />
       <Route path="/news" element={<Protected><News /></Protected>} />

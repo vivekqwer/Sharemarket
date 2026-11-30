@@ -46,3 +46,42 @@ export const timeAgo = (iso: string | null) => {
   if (s < 86400) return `${Math.round(s / 3600)}h ago`;
   return `${Math.round(s / 86400)}d ago`;
 };
+
+// ---- Research engine (gated per-stock verdict) ----
+export type Check = { key: string; label: string; status: "pass" | "fail" | "na"; detail: string; mandatory: boolean };
+export type Plan = {
+  entry: number; stop: number; stop_basis?: string; target1: number; target1_basis?: string;
+  target2?: number; rr: number; risk_pct: number; horizon_days: number;
+} | null;
+export type Learned = { name: string; title: string; rule: string; avg_r: number; edge_r: number; trades: number };
+export type Research = {
+  ok: boolean; ticker: string; symbol: string; name: string; market: string; currency?: string; industry?: string | null;
+  asof: string; close: number; change_pct: number;
+  verdict: "BUY" | "WATCH" | "HOLD" | "EXIT" | "AVOID"; conviction: number; headline: string;
+  checks: Check[]; checks_summary: { pass: number; known: number; total: number }; blockers: string[];
+  plan: Plan; scores: Record<string, number>;
+  regime: { label: string; score: number; detail?: string[]; vix?: number | null };
+  news: { available: boolean; n: number; score: number; red_flags: { title: string }[];
+          items?: { title: string; link: string; source: string; published: string | null }[] };
+  fundamentals: { available: boolean; score: number; confidence: number; notes: string[] };
+  learned: { active: Learned[]; fired: { side: number }[] };
+  evidence: { track_record: { resolved: number; win_rate: number | null; avg_r: number | null; alpha_pct: number | null; reliable: boolean }; notes: string[] };
+  earnings_in_days: number | null; disclaimer: string;
+};
+export type Pick = {
+  ticker: string; symbol: string; name: string; market: string; verdict: string; conviction: number;
+  close: number; change_pct: number; headline: string; plan: Plan;
+  checks_summary: { pass: number; known: number; total: number }; blockers: string[]; news_n: number; news_score: number;
+};
+export type Picks = { generated: string | null; items: Pick[]; counts: Record<string, number>;
+  regimes: Record<string, { label: string; score: number }> };
+export type Position = {
+  id: number; ticker: string; name: string; market: string; verdict: string; conviction: number;
+  entry: number; stop: number; target: number; status: string; r: number | null; ret_pct: number | null;
+  bench_ret_pct: number | null; created: string; asof: string; exit_date: string | null;
+};
+export type TrackRecord = {
+  total: number; open: number; resolved: number; min_samples: number; reliable: boolean;
+  win_rate?: number | null; avg_r?: number | null; alpha_pct?: number | null;
+  open_positions: Position[]; recent: Position[];
+};

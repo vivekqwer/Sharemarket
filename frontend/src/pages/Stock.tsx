@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { api, fmt, NewsItem, Signal, timeAgo } from "../api";
 import PriceChart, { Candle } from "../components/PriceChart";
+import Verdict from "../components/Verdict";
 import { Change, ErrorBox, Loading, ScoreBar, SignalBadge } from "../components/ui";
 
 type Detail = { info: Signal; candles: Candle[]; news: NewsItem[] };
@@ -45,6 +46,8 @@ export default function Stock() {
         </div>
         <button className="btn ghost sm" onClick={toggleWatch}>{watched ? "★ Watching" : "☆ Watch"}</button>
       </div>
+
+      <Verdict ticker={ticker} />
 
       <div className="grid-stock">
         <section className="card">
