@@ -271,6 +271,34 @@
   "usefulness": 4
  },
  {
+  "name": "Gold London-high liquidity sweep into bearish FVG short (Negative RRR)",
+  "style": "intraday",
+  "timeframes": [
+   "1h",
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "liquidity sweep",
+   "fair value gap (FVG)",
+   "London high",
+   "New York session",
+   "negative risk-reward (large size, tight stop)"
+  ],
+  "setup": "Price trading above the London session highs; multiple liquidity sweeps during the New York session; price visits/returns into a bearish FVG (shown on the 'GOLD Trade Logic' card).",
+  "entry": "Enter short on the new lows of the previous candle after price retraces into the bearish FVG, triggering the start of bearish movement.",
+  "stop_loss": "Not stated numerically (implied tight stop above the sweep per 'Negative RRR' framing).",
+  "target": "Target 'smashed in a single candle'; chat claims first target hit, 60+ pips down from entry, then move to risk-free, 100+ pips captured. No numeric RR shown.",
+  "filters": "New York session; requires prior London-high sweep.",
+  "testable": false,
+  "code_hint": "Concepts (FVG, liquidity sweep, London high, NY session) could be approximated from OHLCV, but the card gives no precise definitions, levels, stop or target, and the key evidence is screen text / chat screenshots, not quantified rules.",
+  "claimed_performance": "On-screen: '$8000+ Profit in Gold Trading'; chat tiles: 'Gold First Target Hit', '60++ Pips down from our entry', '100++ Pips captured'; a visible profit tile shows $275.00.",
+  "timestamp": "[00:44]",
+  "source": "boomingbulls__0nYpFoCTA1Q",
+  "source_title": "$8000+ Booked in Gold Trading on Telegram Channel #trading",
+  "usefulness": 1
+ },
+ {
   "name": "Gold order-block long confirmed with COMEX volume footprint",
   "style": "intraday",
   "timeframes": [
@@ -3800,6 +3828,38 @@
   "source": "boomingbulls__CQcarKy6Xfk",
   "source_title": "Forex Trading Secrets",
   "usefulness": 2
+ },
+ {
+  "name": "Daily order-block + trendline confluence long after liquidity sweep",
+  "style": "swing",
+  "timeframes": [
+   "1d",
+   "4h"
+  ],
+  "indicators": [
+   "trendline",
+   "horizontal support/level"
+  ],
+  "concepts": [
+   "order block",
+   "trendline confluence",
+   "double bottom",
+   "liquidity sweep of recent lows/levels",
+   "all-time-high breakout",
+   "trailing stop"
+  ],
+  "setup": "On the daily timeframe, price sits at a bullish order block that coincides with an ascending trendline (confluence). On the 4h a double-bottom forms over the same zone. Context is an uptrend near/at all-time highs.",
+  "entry": "Long entry 'activated after a sweep of recent levels' (price dips below a recent low/level to grab liquidity, then reclaims) at the daily order-block / trendline confluence; shown fill ~4206.2 on XAUUSD",
+  "stop_loss": "Below the order block / swept low (implied by the red zone of the TradingView long position tool; exact value not legible)",
+  "target": "Ride the move toward and beyond the prior all-time high with a trailing exit ('Trailing Exit Done'); shown exit ~4323.7 for +2.79%",
+  "filters": "Multi-timeframe confluence required (daily OB+trendline AND 4h double bottom); trade taken in the direction of the prevailing uptrend",
+  "testable": true,
+  "code_hint": "Approximate: define daily bullish order block (last down candle before a strong up move). Require an up trendline through recent swing lows passing through that zone. On 4h detect double bottom near the zone. Trigger long when price wicks below the most recent swing low (liquidity sweep) then closes back above it while inside the OB. Stop below the swept low; trail stop under swing lows (e.g., prior candle low or a short EMA) until stopped. Order-block identification and 'sweep' are discretionary, so results will be sensitive to the exact definitions.",
+  "claimed_performance": "Single example trade shown: XAUUSD buy 0.38 lot, 4206.248 -> 4323.651, +2.79% (+117403 points), profit 4,461.32, held ~6 days (2025.12.09 to 2025.12.15)",
+  "timestamp": "[00:24]-[01:14]",
+  "source": "boomingbulls__cSul_y7-dTk",
+  "source_title": "#trading Small Capital",
+  "usefulness": 3
  },
  {
   "name": "Silver/gold relative strength as risk-appetite gauge",
@@ -8010,6 +8070,33 @@
   "usefulness": 2
  },
  {
+  "name": "Supply-zone short on NIFTY with staged profit booking",
+  "style": "swing",
+  "timeframes": [
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "supply zone",
+   "order block",
+   "bearish order block",
+   "multi-target exit",
+   "move to breakeven (risk-free)"
+  ],
+  "setup": "Price trades up into a marked red supply / 'Bear' order-block zone (shown near NIFTY ~26,000) after a prior rally.",
+  "entry": "Short when price enters the drawn supply zone (entry drawn at the zone; exact trigger candle not stated).",
+  "stop_loss": "Just above the supply zone; on-screen Stop 137.30 points = 0.527% of price.",
+  "target": "Staged targets TARGET 1 / 2 / 3; main target shown 359.60 points = 1.379%, giving Risk/Reward Ratio 2.62. Telegram posts show booking ~1/3 of position at each target and moving the trade to risk-free (SL to entry) after Target 2.",
+  "filters": "None stated; zone is drawn manually on the chart.",
+  "testable": false,
+  "code_hint": "Not reliably codable from OHLCV alone: the supply zone / order block is drawn subjectively on the chart; only the fixed SL (~0.53%) and target (~1.38%, RR 2.62) and staggered 1/3 booking are quantified.",
+  "claimed_performance": "Screenshots imply large wins (NIFTY Swing 'TARGET 2 HIT, 240+ points running'; portfolio Total P&L +13,43,512.40) but no verified win-rate.",
+  "timestamp": "[00:13]-[00:52]",
+  "source": "boomingbulls__ODBCxXqvhE0",
+  "source_title": "#trading Tuesday",
+  "usefulness": 2
+ },
+ {
   "name": "High risk-reward long on gold after level break",
   "style": "intraday",
   "timeframes": [],
@@ -8109,6 +8196,31 @@
   "timestamp": "[00:00]-[00:12]",
   "source": "boomingbulls__oJ87nNXRKTY",
   "source_title": "Learn how to Trail #trading",
+  "usefulness": 2
+ },
+ {
+  "name": "Favorable risk-reward with small, fixed stop (discretionary SMC-style trades)",
+  "style": "intraday",
+  "timeframes": [
+   "1m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "risk-reward ratio",
+   "defined stop-loss",
+   "process over outcome"
+  ],
+  "setup": "Discretionary setups on Gold and Bitcoin; exact entry condition not shown on screen.",
+  "entry": "Not specified on screen; entries shown as already-placed long/short positions with risk (red) and target (green) boxes.",
+  "stop_loss": "Small, pre-defined stop above/below entry (one Gold trade labeled 'SMALL SL'); SL was hit on the BTCUSDT trade.",
+  "target": "Target set to give high reward-to-risk (risk/reward box shows ratios such as ~6.7:1 on the Gold trade).",
+  "filters": "None shown.",
+  "testable": false,
+  "code_hint": "Entry trigger not defined from the frames; only post-hoc R:R boxes are visible, so the rule cannot be coded from OHLCV alone.",
+  "claimed_performance": "No explicit win-rate; narrative is that some trades lose (SL hit, 'very bad day') but the process wins overall. Winning Gold trade shows profits 6,820 and 12,610 (account currency).",
+  "timestamp": "[00:00]-[00:53]",
+  "source": "boomingbulls__ojXFUd2JiOQ",
+  "source_title": "Trading isn't about being right but about trusting a proven process.",
   "usefulness": 2
  },
  {
@@ -8389,6 +8501,36 @@
   "source": "boomingbulls__P484n3fGrEI",
   "source_title": "Gold Strategy!  Telegram Link in Instagram BIO - Follow Anish Singh Thakur Instagram",
   "usefulness": 3
+ },
+ {
+  "name": "Fibonacci extension + liquidity targets on Gold/US30 (hinted, not fully specified)",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "15m",
+   "30m"
+  ],
+  "indicators": [
+   "Fibonacci extension (0.5, 1.27, 1.42, 1.62, 2.0)",
+   "EMA (unspecified length)"
+  ],
+  "concepts": [
+   "liquidity",
+   "swing high/low",
+   "position sizing via long/short tool"
+  ],
+  "setup": "A prior swing is used to draw Fibonacci levels; a 'Liquidity' level is marked above/below price; entry zone near a swing low with an EMA beneath.",
+  "entry": "Not explicitly stated in frames; a long-position tool is placed from a swing-low area.",
+  "stop_loss": "Red box below entry on the position tool (exact level not legible).",
+  "target": "Green box toward higher Fibonacci extensions / liquidity (First Target then Final Target per Telegram), RR not stated.",
+  "filters": "None stated beyond intraday US-session index/gold trading.",
+  "testable": false,
+  "code_hint": "Entry/stop/target levels and exact Fib anchors and EMA length are not legible or stated; cannot be coded faithfully from frames.",
+  "claimed_performance": "'Dow Jones First Target Hit', 'Dow Jones Final Target Smashed' (promotional, verbatim meaning)",
+  "timestamp": "[00:26]-[00:59]",
+  "source": "boomingbulls__P5MJ8_405fo",
+  "source_title": "Live Trading Profit in NASDAQ! Shared in telegram!",
+  "usefulness": 1
  },
  {
   "name": "Special candles: power candle and price-rejection (LPR/HPR) candle",
@@ -10816,6 +10958,32 @@
   "source": "boomingbulls__w-IkjviCscc",
   "source_title": "When should you Pyramid your Trade? #trading",
   "usefulness": 3
+ },
+ {
+  "name": "Advisory-posted intraday NIFTY spot short (specific call, not a general rule)",
+  "style": "intraday",
+  "timeframes": [
+   "5m",
+   "15m"
+  ],
+  "indicators": [],
+  "concepts": [
+   "support/resistance zone",
+   "partial booking",
+   "move stop to breakeven"
+  ],
+  "setup": "NIFTY near a marked zone; channel states 'long for swing point of view and short for intraday'.",
+  "entry": "NIFTY SPOT short Entry: 26291 (entry activated in the posted call).",
+  "stop_loss": "SL: 26326.30 (above entry).",
+  "target": "Target 1: 26264, Target 2: 26236 (downside targets; ~RR ~0.76:1 to T1, ~1.56:1 to T2 vs the 35.3-pt stop).",
+  "filters": "Intraday only; the same instrument is held long for swing, short for intraday per the channel note.",
+  "testable": false,
+  "code_hint": "Not a coded strategy - these are discrete advisory numbers for one session, not a condition set derivable from OHLCV. The only generalizable rule is the trade-management step: on Target 1 hit, book partial profit and shift SL to breakeven ('risk-free').",
+  "claimed_performance": "'Booking 220+ points on NIFTY spot'; 'NIFTY - TARGET 1 HIT', 'Heading towards TARGET 2', 'Final Target Hit - book your profits' (channel's own claims).",
+  "timestamp": "[00:14]-[01:12]",
+  "source": "boomingbulls__W_XdD2EYftA",
+  "source_title": "#trading Indian Market",
+  "usefulness": 2
  },
  {
   "name": "Dow Jones short after spike consolidation (signal example)",

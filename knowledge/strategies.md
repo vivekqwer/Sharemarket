@@ -1,8 +1,20 @@
 # Strategy Knowledge Base
 
-Extracted from 1087 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
+Extracted from 1123 transcripts. Claims are hypotheses until backtested (see `knowledge/backtests.md`).
 
-## Liquidity Sweep (32)
+## Liquidity Sweep (33)
+### Gold London-high liquidity sweep into bearish FVG short (Negative RRR)
+- **Style / TF:** intraday · 1h, 15m
+- **Indicators / concepts:** liquidity sweep, fair value gap (FVG), London high, New York session, negative risk-reward (large size, tight stop)
+- **Setup:** Price trading above the London session highs; multiple liquidity sweeps during the New York session; price visits/returns into a bearish FVG (shown on the 'GOLD Trade Logic' card).
+- **Entry:** Enter short on the new lows of the previous candle after price retraces into the bearish FVG, triggering the start of bearish movement.
+- **Stop loss:** Not stated numerically (implied tight stop above the sweep per 'Negative RRR' framing).
+- **Target:** Target 'smashed in a single candle'; chat claims first target hit, 60+ pips down from entry, then move to risk-free, 100+ pips captured. No numeric RR shown.
+- **Filters:** New York session; requires prior London-high sweep.
+- **Testable:** False — Concepts (FVG, liquidity sweep, London high, NY session) could be approximated from OHLCV, but the card gives no precise definitions, levels, stop or target, and the key evidence is screen text / chat screenshots, not quantified rules.
+- **Claimed:** On-screen: '$8000+ Profit in Gold Trading'; chat tiles: 'Gold First Target Hit', '60++ Pips down from our entry', '100++ Pips captured'; a visible profit tile shows $275.00.
+- **Source:** [$8000+ Booked in Gold Trading on Telegram Channel #trading](https://www.youtube.com/watch?v=0nYpFoCTA1Q&t=44s) [00:44]
+
 ### Half stop-loss cut on failed sweep short (NQ 1m)
 - **Style / TF:** scalping · 1m
 - **Indicators / concepts:** liquidity sweep, support near entry
@@ -387,7 +399,19 @@ Extracted from 1087 transcripts. Claims are hypotheses until backtested (see `kn
 - **Claimed:** None
 - **Source:** [Nifty Secret Revealed](https://www.youtube.com/watch?v=qx16jIz1qjo) [00:13]-[01:16]
 
-## Liquidity (25)
+## Liquidity (26)
+### Fibonacci extension + liquidity targets on Gold/US30 (hinted, not fully specified)
+- **Style / TF:** intraday · 5m, 15m, 30m
+- **Indicators / concepts:** Fibonacci extension (0.5, 1.27, 1.42, 1.62, 2.0), EMA (unspecified length), liquidity, swing high/low, position sizing via long/short tool
+- **Setup:** A prior swing is used to draw Fibonacci levels; a 'Liquidity' level is marked above/below price; entry zone near a swing low with an EMA beneath.
+- **Entry:** Not explicitly stated in frames; a long-position tool is placed from a swing-low area.
+- **Stop loss:** Red box below entry on the position tool (exact level not legible).
+- **Target:** Green box toward higher Fibonacci extensions / liquidity (First Target then Final Target per Telegram), RR not stated.
+- **Filters:** None stated beyond intraday US-session index/gold trading.
+- **Testable:** False — Entry/stop/target levels and exact Fib anchors and EMA length are not legible or stated; cannot be coded faithfully from frames.
+- **Claimed:** 'Dow Jones First Target Hit', 'Dow Jones Final Target Smashed' (promotional, verbatim meaning)
+- **Source:** [Live Trading Profit in NASDAQ! Shared in telegram!](https://www.youtube.com/watch?v=P5MJ8_405fo) [00:26]-[00:59]
+
 ### Horizontal-level breakdown short (liquidity sweep then sell)
 - **Style / TF:** scalping · 5m
 - **Indicators / concepts:** liquidity, support/resistance level, breakdown, horizontal level mark
@@ -688,7 +712,7 @@ Extracted from 1087 transcripts. Claims are hypotheses until backtested (see `kn
 - **Claimed:** Speaker claims 'god level' accuracy and 'god level' risk-reward; example RR 1:4.82.
 - **Source:** [Liquidity Sikh Lo Guys!](https://www.youtube.com/watch?v=UK6IBnhRUek&t=12s) [00:12]
 
-## Order Block (20)
+## Order Block (21)
 ### Gold order-block long confirmed with COMEX volume footprint
 - **Style / TF:** intraday · 5m
 - **Indicators / concepts:** Volume footprint (ATR 14, buy and sell), Delta / total volume per bar, Volume histogram, order block, COMEX futures volume as confirmation for spot gold, tight stop high risk-reward
@@ -724,6 +748,18 @@ Extracted from 1087 transcripts. Claims are hypotheses until backtested (see `kn
 - **Testable:** True — Define OB = range of last bearish candle before an impulsive rally (e.g. rally > k*ATR). When later price trades into OB and a bullish candle with body > m*ATR closes inside/above OB -> long at close; SL = OB low - buffer; TP1 = mid swing, TP2 = prior swing high. Parameters k, m are not stated and must be chosen.
 - **Claimed:** Chart labelled 'ALL TARGETS SMASHED'; single example only.
 - **Source:** [#trading Gold with Market Genius App signals](https://www.youtube.com/watch?v=a_QX2BRDBN0) [00:25]-[01:17]
+
+### Daily order-block + trendline confluence long after liquidity sweep
+- **Style / TF:** swing · 1d, 4h
+- **Indicators / concepts:** trendline, horizontal support/level, order block, trendline confluence, double bottom, liquidity sweep of recent lows/levels, all-time-high breakout, trailing stop
+- **Setup:** On the daily timeframe, price sits at a bullish order block that coincides with an ascending trendline (confluence). On the 4h a double-bottom forms over the same zone. Context is an uptrend near/at all-time highs.
+- **Entry:** Long entry 'activated after a sweep of recent levels' (price dips below a recent low/level to grab liquidity, then reclaims) at the daily order-block / trendline confluence; shown fill ~4206.2 on XAUUSD
+- **Stop loss:** Below the order block / swept low (implied by the red zone of the TradingView long position tool; exact value not legible)
+- **Target:** Ride the move toward and beyond the prior all-time high with a trailing exit ('Trailing Exit Done'); shown exit ~4323.7 for +2.79%
+- **Filters:** Multi-timeframe confluence required (daily OB+trendline AND 4h double bottom); trade taken in the direction of the prevailing uptrend
+- **Testable:** True — Approximate: define daily bullish order block (last down candle before a strong up move). Require an up trendline through recent swing lows passing through that zone. On 4h detect double bottom near the zone. Trigger long when price wicks below the most recent swing low (liquidity sweep) then closes back above it while inside the OB. Stop below the swept low; trail stop under swing lows (e.g., prior candle low or a short EMA) until stopped. Order-block identification and 'sweep' are discretionary, so results will be sensitive to the exact definitions.
+- **Claimed:** Single example trade shown: XAUUSD buy 0.38 lot, 4206.248 -> 4323.651, +2.79% (+117403 points), profit 4,461.32, held ~6 days (2025.12.09 to 2025.12.15)
+- **Source:** [#trading Small Capital](https://www.youtube.com/watch?v=cSul_y7-dTk) [00:24]-[01:14]
 
 ### BTC FVG pullback - entry on new high (as shown)
 - **Style / TF:** intraday · 1h
@@ -929,7 +965,7 @@ Extracted from 1087 transcripts. Claims are hypotheses until backtested (see `kn
 - **Claimed:** Example wins (~60,000 across two brokers on a live gold trade; ~$10k-ish on breaker short) and one loss on identical setup.
 - **Source:** [Gold Price Prediction This Week || Trade Logic Series](https://www.youtube.com/watch?v=ZCioXqVCP9c) [01:01]-[03:03], [07:08]
 
-## Supply Zone (12)
+## Supply Zone (13)
 ### Long into overhead supply zone as magnet (gold)
 - **Style / TF:** scalping · 1m, 5m
 - **Indicators / concepts:** rising trendline, supply zone, magnet / liquidity draw, trendline support
@@ -1013,6 +1049,18 @@ Extracted from 1087 transcripts. Claims are hypotheses until backtested (see `kn
 - **Testable:** False — Zone is hand-drawn. Approximation: after a bearish break below N-bar low, short on first pullback into the last pre-break consolidation range; stop above range high; target 2-4.6R.
 - **Claimed:** 4 trades, 4 green; $32,000+ booked (title/overlay).
 - **Source:** [4 Trades, 4 Green ✅ Booked $32,000+ #trading #gold #forex #crypto #stockmarket](https://www.youtube.com/watch?v=nPjIQcMSNhk) [00:04-00:32]
+
+### Supply-zone short on NIFTY with staged profit booking
+- **Style / TF:** swing · 15m
+- **Indicators / concepts:** supply zone, order block, bearish order block, multi-target exit, move to breakeven (risk-free)
+- **Setup:** Price trades up into a marked red supply / 'Bear' order-block zone (shown near NIFTY ~26,000) after a prior rally.
+- **Entry:** Short when price enters the drawn supply zone (entry drawn at the zone; exact trigger candle not stated).
+- **Stop loss:** Just above the supply zone; on-screen Stop 137.30 points = 0.527% of price.
+- **Target:** Staged targets TARGET 1 / 2 / 3; main target shown 359.60 points = 1.379%, giving Risk/Reward Ratio 2.62. Telegram posts show booking ~1/3 of position at each target and moving the trade to risk-free (SL to entry) after Target 2.
+- **Filters:** None stated; zone is drawn manually on the chart.
+- **Testable:** False — Not reliably codable from OHLCV alone: the supply zone / order block is drawn subjectively on the chart; only the fixed SL (~0.53%) and target (~1.38%, RR 2.62) and staggered 1/3 booking are quantified.
+- **Claimed:** Screenshots imply large wins (NIFTY Swing 'TARGET 2 HIT, 240+ points running'; portfolio Total P&L +13,43,512.40) but no verified win-rate.
+- **Source:** [#trading Tuesday](https://www.youtube.com/watch?v=ODBCxXqvhE0) [00:13]-[00:52]
 
 ### Gold 1m short below supply zone (high RR)
 - **Style / TF:** scalping · 1m
@@ -2866,6 +2914,43 @@ Extracted from 1087 transcripts. Claims are hypotheses until backtested (see `kn
 - **Claimed:** 60-70-80% probability claimed for the top divergence + low break setup; 'not 100%'.
 - **Source:** [How to Use Order Flow in Trading? || Masterclass](https://www.youtube.com/watch?v=ieZ--wMeSxE) [07:08]-[09:09], [18:19]-[21:23]
 
+## Support/Resistance Zone (3)
+### Breakout-retest of horizontal resistance zone (long)
+- **Style / TF:** intraday · 
+- **Indicators / concepts:** support/resistance zone, breakout, retest, role reversal (resistance becomes support), trapped short sellers, short covering
+- **Setup:** A horizontal zone where price previously stalled and traders shorted; price then breaks out above the zone.
+- **Entry:** When price pulls back to the broken zone after the breakout (retest), expect buying from short covering, new investors adding, old investors adding on the pullback and late buyers; drawing shows price bouncing up from the zone.
+- **Stop loss:** Not shown on screen (audio pending).
+- **Target:** Not shown; drawing shows continuation upward to a new high after the retest.
+- **Filters:** None shown.
+- **Testable:** True — zone_top = rolling max(high, N) prior swing high; breakout = close > zone_top; then within K bars low <= zone_top*(1+tol) and close > zone_top -> long next bar open. Stop/target must be chosen by tester (not stated), e.g. stop below zone bottom.
+- **Claimed:** None
+- **Source:** [Day 88: Retest Trading Explained Simply](https://www.youtube.com/watch?v=dMQJgSv_NPI) [00:09.5]-[01:18.5]
+
+### BankNifty 5m level/box break with 1:2 RR, executed as hedged option selling
+- **Style / TF:** intraday · 5m
+- **Indicators / concepts:** one slow line overlay on the chart (looks like VWAP or a moving average; name/setting not readable), TradingView long/short position tool, TradingView price alert on a horizontal ray, support/resistance zone, consolidation box breakout, breakdown below range, credit spread (short option + far OTM hedge), fixed risk-reward
+- **Setup:** On the NIFTY BANK 5m chart mark a horizontal zone (Trade 1: about 43655-43662; Trade 2: about 43680-43698) or a tight rectangle around several small candles (Trade 3: about 43740). Wait for price to break away from that zone/box.
+- **Entry:** Bearish: after a 5m candle breaks below the marked zone (Trade 1 entry about 43553; Trade 2 entry about 43615) sell a near-the-money weekly CE and buy a CE 2000 points higher as hedge (sold 43300 CE + bought 45300 CE; sold 43600 CE + bought 45600 CE). Bullish: after a 5m candle breaks above the consolidation box (Trade 3 entry about 43794) sell a near-the-money weekly PE and buy a PE 2000 points lower (sold 43800 PE + bought 41800 PE). Orders are fired together from a Kite basket.
+- **Stop loss:** Index-based stop just beyond the broken zone/box: Trade 1 stop about 43666 (113.35 points, 0.26%); Trade 2 stop about 43724 (about 109 points); Trade 3 stop about 43715 (about 80 points). A TradingView alert ('BANKNIFTY, 5 Crossing Horizontal Ray') is set at the level and the option position is closed manually.
+- **Target:** About twice the risk on the index: Trade 1 target about 43327 (226.70 points, 0.52%, tool shows Risk/Reward Ratio 2); Trade 2 target about 43414; Trade 3 target about 43940-43955. Trade 1 was actually closed near the entry level at about 14:25 after price reversed from near the target; Trade 3 was closed at about 43948 near the target.
+- **Filters:** Trades shown were opened between about 09:35 and 12:10 and closed the same day (MIS product). Weekly expiry options (1st June series) one week out.
+- **Testable:** True — Approximation only (zones are hand-drawn): on 5m BANKNIFTY, box = high/low of last N (about 5-8) small-range candles; long if close > box_high, short if close < box_low; stop = opposite side of box (about 80-115 points); target = entry +/- 2*risk; exit at stop, target or end of day. Option-leg P&L needs option price data; index-only backtest tests the directional rule.
+- **Claimed:** No claims on screen. Observed P&L: Trade 1 +89,888.75 (peak open profit about +2.65 lakh); Trade 2 -1,36,860; Trade 3 +1,29,823.75 on the short PE; day total on 26 May shown as -8,827.50.
+- **Source:** [Learn Trading Options || Live Trading || Anish Singh Thakur || Booming Bulls](https://www.youtube.com/watch?v=uw8ZCpr3wGE) [01:54]-[06:43]
+
+### Advisory-posted intraday NIFTY spot short (specific call, not a general rule)
+- **Style / TF:** intraday · 5m, 15m
+- **Indicators / concepts:** support/resistance zone, partial booking, move stop to breakeven
+- **Setup:** NIFTY near a marked zone; channel states 'long for swing point of view and short for intraday'.
+- **Entry:** NIFTY SPOT short Entry: 26291 (entry activated in the posted call).
+- **Stop loss:** SL: 26326.30 (above entry).
+- **Target:** Target 1: 26264, Target 2: 26236 (downside targets; ~RR ~0.76:1 to T1, ~1.56:1 to T2 vs the 35.3-pt stop).
+- **Filters:** Intraday only; the same instrument is held long for swing, short for intraday per the channel note.
+- **Testable:** False — Not a coded strategy - these are discrete advisory numbers for one session, not a condition set derivable from OHLCV. The only generalizable rule is the trade-management step: on Target 1 hit, book partial profit and shift SL to breakeven ('risk-free').
+- **Claimed:** 'Booking 220+ points on NIFTY spot'; 'NIFTY - TARGET 1 HIT', 'Heading towards TARGET 2', 'Final Target Hit - book your profits' (channel's own claims).
+- **Source:** [#trading Indian Market](https://www.youtube.com/watch?v=W_XdD2EYftA) [00:14]-[01:12]
+
 ## Retracement (3)
 ### Fibonacci 50-61.8% retracement after a sharp drop
 - **Style / TF:** intraday · 5m
@@ -3623,31 +3708,6 @@ Extracted from 1087 transcripts. Claims are hypotheses until backtested (see `kn
 - **Testable:** True — After price breaks above a swing high and falls back, buy on the subsequent pullback low holding above PDL; SL 20 pts; TP 43 pts.
 - **Claimed:** None
 - **Source:** [Gold & Bitcoin Analysis for This Week || Trade Logic Series](https://www.youtube.com/watch?v=kE4g95uzqTc) [09:08]-[10:09]
-
-## Support/Resistance Zone (2)
-### Breakout-retest of horizontal resistance zone (long)
-- **Style / TF:** intraday · 
-- **Indicators / concepts:** support/resistance zone, breakout, retest, role reversal (resistance becomes support), trapped short sellers, short covering
-- **Setup:** A horizontal zone where price previously stalled and traders shorted; price then breaks out above the zone.
-- **Entry:** When price pulls back to the broken zone after the breakout (retest), expect buying from short covering, new investors adding, old investors adding on the pullback and late buyers; drawing shows price bouncing up from the zone.
-- **Stop loss:** Not shown on screen (audio pending).
-- **Target:** Not shown; drawing shows continuation upward to a new high after the retest.
-- **Filters:** None shown.
-- **Testable:** True — zone_top = rolling max(high, N) prior swing high; breakout = close > zone_top; then within K bars low <= zone_top*(1+tol) and close > zone_top -> long next bar open. Stop/target must be chosen by tester (not stated), e.g. stop below zone bottom.
-- **Claimed:** None
-- **Source:** [Day 88: Retest Trading Explained Simply](https://www.youtube.com/watch?v=dMQJgSv_NPI) [00:09.5]-[01:18.5]
-
-### BankNifty 5m level/box break with 1:2 RR, executed as hedged option selling
-- **Style / TF:** intraday · 5m
-- **Indicators / concepts:** one slow line overlay on the chart (looks like VWAP or a moving average; name/setting not readable), TradingView long/short position tool, TradingView price alert on a horizontal ray, support/resistance zone, consolidation box breakout, breakdown below range, credit spread (short option + far OTM hedge), fixed risk-reward
-- **Setup:** On the NIFTY BANK 5m chart mark a horizontal zone (Trade 1: about 43655-43662; Trade 2: about 43680-43698) or a tight rectangle around several small candles (Trade 3: about 43740). Wait for price to break away from that zone/box.
-- **Entry:** Bearish: after a 5m candle breaks below the marked zone (Trade 1 entry about 43553; Trade 2 entry about 43615) sell a near-the-money weekly CE and buy a CE 2000 points higher as hedge (sold 43300 CE + bought 45300 CE; sold 43600 CE + bought 45600 CE). Bullish: after a 5m candle breaks above the consolidation box (Trade 3 entry about 43794) sell a near-the-money weekly PE and buy a PE 2000 points lower (sold 43800 PE + bought 41800 PE). Orders are fired together from a Kite basket.
-- **Stop loss:** Index-based stop just beyond the broken zone/box: Trade 1 stop about 43666 (113.35 points, 0.26%); Trade 2 stop about 43724 (about 109 points); Trade 3 stop about 43715 (about 80 points). A TradingView alert ('BANKNIFTY, 5 Crossing Horizontal Ray') is set at the level and the option position is closed manually.
-- **Target:** About twice the risk on the index: Trade 1 target about 43327 (226.70 points, 0.52%, tool shows Risk/Reward Ratio 2); Trade 2 target about 43414; Trade 3 target about 43940-43955. Trade 1 was actually closed near the entry level at about 14:25 after price reversed from near the target; Trade 3 was closed at about 43948 near the target.
-- **Filters:** Trades shown were opened between about 09:35 and 12:10 and closed the same day (MIS product). Weekly expiry options (1st June series) one week out.
-- **Testable:** True — Approximation only (zones are hand-drawn): on 5m BANKNIFTY, box = high/low of last N (about 5-8) small-range candles; long if close > box_high, short if close < box_low; stop = opposite side of box (about 80-115 points); target = entry +/- 2*risk; exit at stop, target or end of day. Option-leg P&L needs option price data; index-only backtest tests the directional rule.
-- **Claimed:** No claims on screen. Observed P&L: Trade 1 +89,888.75 (peak open profit about +2.65 lakh); Trade 2 -1,36,860; Trade 3 +1,29,823.75 on the short PE; day total on 26 May shown as -8,827.50.
-- **Source:** [Learn Trading Options || Live Trading || Anish Singh Thakur || Booming Bulls](https://www.youtube.com/watch?v=uw8ZCpr3wGE) [01:54]-[06:43]
 
 ## Trendline Support (2)
 ### Rising trendline / parallel channel support buy
@@ -5978,6 +6038,19 @@ Extracted from 1087 transcripts. Claims are hypotheses until backtested (see `kn
 - **Testable:** False — Not codable as shown: level selection, timeframe, entry trigger and RR value are not readable/explained without audio.
 - **Claimed:** Broker panel shows open P/L of +3,917.32 USD on the gold position (single trade).
 - **Source:** [Low capital isn't the issue. High RRR and quality setups grow small accounts. #trading #gold](https://www.youtube.com/watch?v=OFp56xKfktQ) [00:19-00:40]
+
+## Risk-Reward Ratio (1)
+### Favorable risk-reward with small, fixed stop (discretionary SMC-style trades)
+- **Style / TF:** intraday · 1m
+- **Indicators / concepts:** risk-reward ratio, defined stop-loss, process over outcome
+- **Setup:** Discretionary setups on Gold and Bitcoin; exact entry condition not shown on screen.
+- **Entry:** Not specified on screen; entries shown as already-placed long/short positions with risk (red) and target (green) boxes.
+- **Stop loss:** Small, pre-defined stop above/below entry (one Gold trade labeled 'SMALL SL'); SL was hit on the BTCUSDT trade.
+- **Target:** Target set to give high reward-to-risk (risk/reward box shows ratios such as ~6.7:1 on the Gold trade).
+- **Filters:** None shown.
+- **Testable:** False — Entry trigger not defined from the frames; only post-hoc R:R boxes are visible, so the rule cannot be coded from OHLCV alone.
+- **Claimed:** No explicit win-rate; narrative is that some trades lose (SL hit, 'very bad day') but the process wins overall. Winning Gold trade shows profits 6,820 and 12,610 (account currency).
+- **Source:** [Trading isn't about being right but about trusting a proven process.](https://www.youtube.com/watch?v=ojXFUd2JiOQ) [00:00]-[00:53]
 
 ## Resistance Breakout (1)
 ### Horizontal level / trendline breakout watchlist (visual only)
