@@ -237,6 +237,103 @@ def intraday_random(df, every=12, rr=RR):
     return _both(_frame(m & up, 1, df.close - 1.5 * a, df.close, rr), _frame(m & ~up, -1, df.close + 1.5 * a, df.close, rr))
 
 
+# ---------------------------------------------------------------- candlestick & structure families (learned rounds 60-202)
+def _parts(df):
+    """body, abs body, range, upper wick, lower wick."""
+    body = df.close - df.open
+    ab = body.abs()
+    rng = (df.high - df.low).replace(0, np.nan)
+    uw = df.high - df[["open", "close"]].max(axis=1)
+    lw = df[["open", "close"]].min(axis=1) - df.low
+    return body, ab, rng, uw, lw
+
+
+def _pullback_up(df):
+    """In a longer uptrend (close>200MA) but pulled back below the 20MA: where reversal LONGS are taught to work."""
+    return (df.close > df.close.rolling(200).mean()) & (df.close < df.close.rolling(20).mean())
+
+
+def _pullback_dn(df):
+    return (df.close < df.close.rolling(200).mean()) & (df.close > df.close.rolling(20).mean())
+
+
+def engulfing(df, rr=RR, trend=False):
+    """Bullish/bearish engulfing candle. Stop beyond the engulfing bar, target 2R.
+    Sources (visual): candlestick pack taught across boomingbulls Shorts (rounds 63-68)."""
+    a = atr(df)
+    body = df.close - df.open
+    pbody = body.shift()
+    bull = (pbody < 0) & (body > 0) & (df.close >= df.open.shift()) & (df.open <= df.close.shift())
+    bear = (pbody > 0) & (body < 0) & (df.close <= df.open.shift()) & (df.open >= df.close.shift())
+    if trend:
+        bull &= _pullback_up(df)
+        bear &= _pullback_dn(df)
+    return _both(_frame(bull, 1, df.low - 0.1 * a, df.close, rr), _frame(bear, -1, df.high + 0.1 * a, df.close, rr))
+
+
+def pin_bar(df, rr=RR, trend=False):
+    """Hammer (long lower wick) long / shooting star (long upper wick) short; wick >= 2x body, small opposite wick."""
+    _, ab, rng, uw, lw = _parts(df)
+    a = atr(df)
+    hammer = (lw >= 2 * ab) & (uw <= 0.4 * lw) & (rng > 0.5 * a)
+    star = (uw >= 2 * ab) & (lw <= 0.4 * uw) & (rng > 0.5 * a)
+    if trend:
+        hammer &= _pullback_up(df)
+        star &= _pullback_dn(df)
+    return _both(_frame(hammer, 1, df.low - 0.1 * a, df.close, rr), _frame(star, -1, df.high + 0.1 * a, df.close, rr))
+
+
+def star3(df, rr=RR):
+    """Morning star (3-bar bullish) / evening star (bearish): big bar, small star, strong close past bar-1 midpoint."""
+    a = atr(df)
+    b = df.close - df.open
+    ab = b.abs()
+    big1 = ab.shift(2) > 0.6 * a
+    small2 = ab.shift(1) < 0.4 * a
+    mid1 = (df.open.shift(2) + df.close.shift(2)) / 2
+    morning = big1 & small2 & (b.shift(2) < 0) & (b > 0) & (df.close > mid1)
+    evening = big1 & small2 & (b.shift(2) > 0) & (b < 0) & (df.close < mid1)
+    lo2 = df[["low"]].join(df[["low"]].shift(1), rsuffix="1").min(axis=1)
+    hi2 = df[["high"]].join(df[["high"]].shift(1), rsuffix="1").max(axis=1)
+    return _both(_frame(morning, 1, lo2 - 0.1 * a, df.close, rr), _frame(evening, -1, hi2 + 0.1 * a, df.close, rr))
+
+
+def fvg_retest(df, wait=15, rr=RR):
+    """Fair value gap: a 3-bar gap (bar1 high < bar3 low = bullish). Enter when price later retraces into the
+    gap and closes back in trend direction. Stop beyond the far edge, target 2R. Sources: FVG/IFVG Shorts."""
+    a = atr(df)
+    bull_gap = df.low > df.high.shift(2)                  # bullish FVG confirmed at this bar
+    bear_gap = df.high < df.low.shift(2)
+    gtop = df.low.where(bull_gap).ffill(limit=wait)       # gap zone = [high[-2], low] carried forward
+    gbot = df.high.shift(2).where(bull_gap).ffill(limit=wait)
+    long_m = ~bull_gap & (df.low <= gtop) & (df.close >= gbot) & (df.close > df.open)
+    sbot = df.high.where(bear_gap).ffill(limit=wait)
+    stop_zone = df.low.shift(2).where(bear_gap).ffill(limit=wait)
+    short_m = ~bear_gap & (df.high >= sbot) & (df.close <= stop_zone) & (df.close < df.open)
+    return _both(_frame(long_m, 1, gbot - 0.1 * a, df.close, rr), _frame(short_m, -1, stop_zone + 0.1 * a, df.close, rr))
+
+
+def fake_breakout(df, look=20, rr=RR):
+    """Bull trap: price breaks the N-bar high but closes back below it -> short. Mirror bear trap -> long.
+    Sources: 'don't trust direct breakouts', bull-trap Shorts (rounds 68, 96, 169)."""
+    a = atr(df)
+    hh = df.high.rolling(look).max().shift()
+    ll = df.low.rolling(look).min().shift()
+    short_m = (df.high > hh) & (df.close < hh) & (df.close < df.open)
+    long_m = (df.low < ll) & (df.close > ll) & (df.close > df.open)
+    return _both(_frame(long_m, 1, df.low - 0.1 * a, df.close, rr), _frame(short_m, -1, df.high + 0.1 * a, df.close, rr))
+
+
+def inside_bar_breakout(df, rr=RR):
+    """Inside bar (range within the prior bar), then a close beyond the mother bar -> go with the break."""
+    a = atr(df)
+    inside = (df.high.shift() <= df.high.shift(2)) & (df.low.shift() >= df.low.shift(2))   # bar-1 inside bar-2
+    long_m = inside & (df.close > df.high.shift(2))
+    short_m = inside & (df.close < df.low.shift(2))
+    return _both(_frame(long_m, 1, df.low.shift(2) - 0.1 * a, df.close, rr),
+                 _frame(short_m, -1, df.high.shift(2) + 0.1 * a, df.close, rr))
+
+
 META = {
     "pdl_sweep_reversal": {
         "title": "Previous-day high/low liquidity sweep",
@@ -279,6 +376,40 @@ META = {
         "title": "Intraday PDH/PDL sweep + VWAP side filter",
         "rule": "Same as intraday sweep, but longs only above VWAP and shorts only below VWAP.",
         "sources": ["T04vDiuAG4w", "iTWMIaqYLJg"]},
+    "engulfing": {
+        "title": "Engulfing candle (anywhere)",
+        "rule": "Bullish/bearish engulfing bar. Stop beyond the engulfing bar, target 2R.",
+        "sources": ["candlestick pack (rounds 63-68)"]},
+    "engulfing_trend": {
+        "title": "Engulfing at a pullback in trend",
+        "rule": "Engulfing bar only when price is pulled back (below 20MA) inside a longer trend (200MA): the channels say "
+                "patterns only work at a level in a trend, not anywhere.",
+        "sources": ["candlestick pack + 'pattern needs context'"]},
+    "pin_bar": {
+        "title": "Hammer / shooting-star pin bar",
+        "rule": "Long lower wick (hammer) long / long upper wick (shooting star) short; wick >= 2x body. Stop beyond the wick, 2R.",
+        "sources": ["candlestick pack"]},
+    "pin_bar_trend": {
+        "title": "Pin bar at a pullback in trend",
+        "rule": "Hammer/shooting star only on a pullback inside a longer trend.",
+        "sources": ["candlestick pack + context"]},
+    "star3": {
+        "title": "Morning / evening star (3 bar)",
+        "rule": "Big bar, small star, strong reversal bar closing past the first bar's midpoint. Stop beyond the 2-bar extreme, 2R.",
+        "sources": ["candlestick pack (Morning/Evening Star Shorts)"]},
+    "fvg_retest": {
+        "title": "Fair value gap retest",
+        "rule": "A 3-bar gap (bar-1 high < bar-3 low = bullish). Enter when price later retraces into the gap and closes "
+                "back in the gap's direction. Stop beyond the far edge, 2R.",
+        "sources": ["FVG / IFVG Shorts (rounds 117-191)"]},
+    "fake_breakout": {
+        "title": "Fake breakout / trap (fade the failed break)",
+        "rule": "Price breaks the 20-bar high but closes back below it -> short (bull trap). Mirror bear trap -> long.",
+        "sources": ["'don't trust direct breakouts', bull-trap Shorts (rounds 68, 96, 169)"]},
+    "inside_bar_breakout": {
+        "title": "Inside-bar breakout",
+        "rule": "Inside bar (range within the prior bar), then a close beyond the mother bar -> trade the break.",
+        "sources": ["inside-candle breakout (round 149)"]},
 }
 
 DAILY = {
@@ -290,6 +421,14 @@ DAILY = {
     "fib_golden_zone": fib_golden_zone,
     "breakout_retest": breakout_retest,
     "direct_breakout": direct_breakout,
+    "engulfing": engulfing,
+    "engulfing_trend": lambda df: engulfing(df, trend=True),
+    "pin_bar": pin_bar,
+    "pin_bar_trend": lambda df: pin_bar(df, trend=True),
+    "star3": star3,
+    "fvg_retest": fvg_retest,
+    "fake_breakout": fake_breakout,
+    "inside_bar_breakout": inside_bar_breakout,
 }
 
 INTRADAY = {

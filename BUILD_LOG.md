@@ -124,3 +124,12 @@
 - Workers started from a Claude session were found SUSPENDED after that session ended; restarted via scheduled task `TradeSignalWorkers`.
 - YouTube bot-block ("Sign in to confirm you're not a bot") now hits most frame downloads. `--cookies-from-browser edge` fails (DPAPI / app-bound encryption).
 - learning/visual.py: uses `youtube_cookies.txt` (project root, gitignored) for video + audio downloads when the file exists. Waiting on the user to export it from Edge.
+
+## 2026-11-30 — backtested the newly-learned patterns (honest verdict)
+Coded 8 new families from rounds 60-202 into learning/strategies.py: engulfing, engulfing_trend, pin_bar,
+pin_bar_trend, star3 (morning/evening star), fvg_retest, fake_breakout, inside_bar_breakout. Tested vs random_baseline
+on NSE Nifty500 (473), US S&P500 (499), SGX STI (30), daily since 2015, entry next-open, 0.05% cost, 20-bar horizon.
+Result: on the two large samples (NSE + US) NONE beat random (edges -0.07..+0.02, avg R ~0). SGX showed +0.04..+0.09
+"wins" but only 30 tickers and contradicted by NSE+US -> treated as noise, NOT wired into signals.
+Confirms: candlestick/FVG/trap/inside-bar = no predictive edge at scale. Robust edges remain weekly_200ma_touch and
+(tentatively, small sample) intraday index PDL/PDH sweep. The channels' value is risk/discipline, not entry prediction.
