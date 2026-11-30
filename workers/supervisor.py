@@ -125,8 +125,8 @@ JOBS = [
 
 # long-running child processes kept alive: name, argv, log file, process marker, re-check hours after a clean finish
 NORMAL_PRIORITY = {"shorts_audio"}
-FRAME_HELPERS = int(os.getenv("FRAME_HELPERS", "3"))        # user: keep 3 Shorts helpers (2026-11-29)
-FRAME_PAUSE = os.getenv("FRAME_PAUSE", "8")                  # seconds between videos
+FRAME_HELPERS = int(os.getenv("FRAME_HELPERS", "2"))        # user: 2 workers, slow but reliable (2026-11-30)
+FRAME_PAUSE = os.getenv("FRAME_PAUSE", "15")                 # seconds between videos (gentler on a slow link)
 VIDEOS_PER_DAY = os.getenv("VIDEOS_PER_DAY", "100")     # ~1.5 MB per Short -> ~150 MB/day (internet is mobile data)
 SERVICES = [
     ("web_dashboard", [PY, "-m", "uvicorn", "app.main:app", "--app-dir", str(ROOT / "backend"), "--host", "127.0.0.1",
@@ -143,9 +143,11 @@ SERVICES = [
        f"video_pipeline.py --shorts-only --no-audio --shard {k}/{FRAME_HELPERS}", 6) for k in range(FRAME_HELPERS)],
     # one long video at a time (user: "ek badi wali video"): strategy videos 3-20 min first, frame every 10 s at 480p.
     # ~20-60 MB per video on mobile data. Audio for long videos still comes from captions only.
-    ("video_long", [PY, "-W", "ignore", str(ROOT / "learning" / "video_pipeline.py"), "--priority", "--tier", "2",
-                    "--no-audio", "--pause", "30"], "video_long.log",
-     "video_pipeline.py --priority --tier 2 --no-audio", 6),
+    # long-video downloads are huge (20-60 MB) and fail on the current slow/blocked link; paused so the 2 Shorts
+    # workers get the full bandwidth. Re-enable later with RUN_LONG=1 once the connection/cookies are sorted.
+    *([("video_long", [PY, "-W", "ignore", str(ROOT / "learning" / "video_pipeline.py"), "--priority", "--tier", "2",
+                       "--no-audio", "--pause", "30"], "video_long.log",
+       "video_pipeline.py --priority --tier 2 --no-audio", 6)] if os.getenv("RUN_LONG") == "1" else []),
     # local Whisper for priority Shorts whose captions are blocked (tiny audio downloads)
     ("shorts_audio", [PY, "-W", "ignore", str(ROOT / "learning" / "audio_shorts.py")], "audio_worker.log",
      str(ROOT / "learning" / "audio_shorts.py"), 6),
